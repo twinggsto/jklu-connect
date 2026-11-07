@@ -1,50 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login – Alumni Connect</title>
+  <title>Login – JKLU CONNECT</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
-<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: radial-gradient(circle at 50% 0%, #f3e8ff 0%, #f8fafc 80%); padding: 1.5rem;">
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem;">
 
-  <div class="card" style="width: 100%; max-width: 440px; padding: 2.5rem; box-shadow: var(--shadow-xl);">
+  <!-- Official JKLU Brand Preloader -->
+  <div id="jklu-preloader" class="jklu-preloader">
+    <div class="jklu-loader-content">
+      <div class="jklu-dots-stage">
+        <div class="jklu-dots-spinner">
+          <div class="jklu-dot-blue"></div>
+          <div class="jklu-dot-orange"></div>
+        </div>
+      </div>
+      <div class="jklu-loader-text" id="jkluLoaderTitle">JK Lakshmipat University, Jaipur</div>
+      <div class="jklu-loader-subtext" id="jkluLoaderSubtext" style="display: none;"></div>
+    </div>
+  </div>
+
+  <div class="card" style="width: 100%; max-width: 440px; padding: 2.5rem; position: relative;">
     
     <div style="text-align: center; margin-bottom: 2rem;">
-      <div class="sidebar-brand-icon" style="margin: 0 auto 1rem; width: 50px; height: 50px; font-size: 1.4rem;">
-        <i class="fa-solid fa-graduation-cap"></i>
+      <div style="margin: 0 auto 1.25rem;">
+        <img src="jklu-logo.png" alt="JKLU Logo" style="height: 68px; width: auto; object-fit: contain;">
       </div>
-      <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main);">Alumni Connect</h2>
+      <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: 0.04em;">JKLU CONNECT</h2>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Match • Mentor • Grow</p>
     </div>
 
-    <!-- Role Switcher Tabs -->
+    <!-- Role Switcher Pills -->
     <div class="role-switcher-pills" style="margin-bottom: 1.5rem; display: flex; justify-content: center;">
-      <button type="button" class="role-pill active" id="tabStudent" onclick="switchLoginRole('student')">
-        <i class="fa-solid fa-user-graduate"></i> Student
+      <button type="button" class="role-pill active" id="tabLoginStudent" onclick="toggleLoginRole('student')">
+        <i class="fa-solid fa-user-graduate"></i> I'm a Student
       </button>
-      <button type="button" class="role-pill" id="tabAlumni" onclick="switchLoginRole('alumni')">
-        <i class="fa-solid fa-user-tie"></i> Alumni
+      <button type="button" class="role-pill" id="tabLoginAlumni" onclick="toggleLoginRole('alumni')">
+        <i class="fa-solid fa-user-tie"></i> I'm an Alumni
       </button>
     </div>
 
-    <form onsubmit="handleStandaloneLogin(event)">
-      <input type="hidden" id="activeRole" value="student">
-      
-      <div class="form-group">
-        <label class="form-label">Full Name</label>
-        <input type="text" id="standaloneName" class="form-control" value="Priyanshi Sharma" placeholder="Enter your full name" required />
-      </div>
+    <form onsubmit="handleStandaloneLogin(event)" autocomplete="off">
+      <input type="hidden" id="loginRole" value="student">
 
       <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input type="email" id="standaloneEmail" class="form-control" value="priyanshi.sharma@college.edu" placeholder="Enter your email" required />
+        <label class="form-label" id="loginInputLabel">Email Address or Name</label>
+        <input 
+          type="text" 
+          id="standaloneEmail" 
+          name="alum_standalone_email" 
+          class="form-control" 
+          placeholder="Enter your registered email or name" 
+          autocomplete="off" 
+          autocorrect="off" 
+          autocapitalize="off" 
+          spellcheck="false" 
+          required 
+        />
       </div>
 
       <div class="form-group">
         <label class="form-label">Password</label>
-        <input type="password" class="form-control" value="••••••••" required />
+        <input 
+          type="password" 
+          id="standalonePassword" 
+          name="alum_standalone_password" 
+          class="form-control" 
+          placeholder="Enter your password" 
+          autocomplete="new-password" 
+          required 
+        />
       </div>
 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.85rem;">
@@ -55,11 +84,17 @@
       </div>
 
       <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem;">
-        <i class="fa-solid fa-right-to-bracket"></i> Login to Demo Account
+        <i class="fa-solid fa-right-to-bracket"></i> Login
       </button>
     </form>
 
-    <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); text-align: center;">
+    <div style="margin-top: 1.25rem; text-align: center; font-size: 0.85rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+      <a href="signup.html?role=student" style="color: var(--text-muted); font-weight: 600;">Student Sign Up</a>
+      <span style="color: var(--border);">|</span>
+      <a href="alumni-signup.html" style="color: #E63946; font-weight: 700;">Join as Alumni Mentor &rarr;</a>
+    </div>
+
+    <div style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); text-align: center;">
       <p style="font-size: 0.8rem; color: var(--text-muted);">
         <i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> 
         Frontend Mock Demo – No backend auth required.
@@ -74,38 +109,62 @@
   <script src="js/mock-data.js"></script>
   <script src="js/app.js"></script>
   <script>
-    function switchLoginRole(role) {
-      document.getElementById('activeRole').value = role;
-      document.querySelectorAll('.role-pill').forEach(btn => btn.classList.remove('active'));
-      
-      const nameInput = document.getElementById('standaloneName');
-      const emailInput = document.getElementById('standaloneEmail');
-
+    function toggleLoginRole(role) {
+      document.getElementById('loginRole').value = role;
+      document.querySelectorAll('.role-pill').forEach(b => b.classList.remove('active'));
       if (role === 'student') {
-        document.getElementById('tabStudent').classList.add('active');
-        if (nameInput) nameInput.value = 'Priyanshi Sharma';
-        if (emailInput) emailInput.value = 'priyanshi.sharma@college.edu';
+        document.getElementById('tabLoginStudent').classList.add('active');
       } else {
-        document.getElementById('tabAlumni').classList.add('active');
-        if (nameInput) nameInput.value = 'Neha Rastogi';
-        if (emailInput) emailInput.value = 'neha.rastogi@gmail.com';
+        document.getElementById('tabLoginAlumni').classList.add('active');
       }
+    }
+
+    function quickFillLogin(email) {
+      const emailInput = document.getElementById('standaloneEmail');
+      if (emailInput) emailInput.value = email;
     }
 
     function handleStandaloneLogin(event) {
       event.preventDefault();
-      const role = document.getElementById('activeRole').value;
-      const name = document.getElementById('standaloneName').value || (role === 'student' ? 'Priyanshi Sharma' : 'Aarav Mehta');
-      const email = document.getElementById('standaloneEmail').value;
+      const rawInput = (document.getElementById('standaloneEmail')?.value || '').trim();
+      const selectedRole = document.getElementById('loginRole')?.value || 'student';
+      const db = typeof getDB === 'function' ? getDB() : null;
 
-      if (role === 'student') {
-        setCurrentUserRole('student', 101, name, email);
-        showToast(`Welcome back, ${name.split(' ')[0]}! Redirecting to Student Dashboard...`, 'success');
-        setTimeout(() => window.location.href = 'student-dashboard.html', 800);
-      } else {
-        setCurrentUserRole('alumni', 201, name, email);
-        showToast(`Welcome back, ${name.split(' ')[0]}! Redirecting to Alumni Dashboard...`, 'success');
+      const inputLower = rawInput.toLowerCase();
+      const isEmail = rawInput.includes('@');
+
+      const matchedAlumni = db?.alumni ? db.alumni.find(a => 
+        (a.email && a.email.toLowerCase() === inputLower) ||
+        (a.name && a.name.toLowerCase() === inputLower) ||
+        (!isEmail && a.name && a.name.toLowerCase().startsWith(inputLower)) ||
+        (!isEmail && a.name && a.name.toLowerCase().split(' ')[0] === inputLower)
+      ) : null;
+
+      const matchedStudent = db?.students ? db.students.find(s => 
+        (s.email && s.email.toLowerCase() === inputLower) ||
+        (s.name && s.name.toLowerCase() === inputLower) ||
+        (!isEmail && s.name && s.name.toLowerCase().startsWith(inputLower)) ||
+        (!isEmail && s.name && s.name.toLowerCase().split(' ')[0] === inputLower)
+      ) : null;
+
+      const effectiveRole = (selectedRole === 'alumni' && !matchedStudent) || (matchedAlumni && selectedRole !== 'student') ? 'alumni' : 'student';
+
+      if (effectiveRole === 'alumni') {
+        const alumniName = matchedAlumni ? matchedAlumni.name : (isEmail ? (typeof formatNameFromEmail === 'function' ? formatNameFromEmail(rawInput) : rawInput.split('@')[0]) : (rawInput.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') || 'Alumni Mentor'));
+        const alumniEmail = matchedAlumni ? matchedAlumni.email : (isEmail ? rawInput : `${alumniName.toLowerCase().replace(/\s+/g, '.')}@gmail.com`);
+        const alumniId = matchedAlumni ? matchedAlumni.alumni_id : null;
+
+        setCurrentUserRole('alumni', alumniId, alumniName, alumniEmail);
+        showToast(`Welcome back, ${alumniName.split(' ')[0]}! Redirecting to Alumni Dashboard...`, 'success');
         setTimeout(() => window.location.href = 'alumni-dashboard.html', 800);
+      } else {
+        const studentName = matchedStudent ? matchedStudent.name : (isEmail ? (typeof formatNameFromEmail === 'function' ? formatNameFromEmail(rawInput) : rawInput.split('@')[0]) : (rawInput.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') || 'Student'));
+        const studentEmail = matchedStudent ? matchedStudent.email : (isEmail ? rawInput : `${studentName.toLowerCase().replace(/[\s\.]+/g, '')}@jklu.edu.in`);
+        const studentId = matchedStudent ? matchedStudent.student_id : null;
+
+        setCurrentUserRole('student', studentId, studentName, studentEmail);
+        showToast(`Welcome back, ${studentName.split(' ')[0]}! Redirecting to Student Dashboard...`, 'success');
+        setTimeout(() => window.location.href = 'student-dashboard.html', 800);
       }
     }
   </script>

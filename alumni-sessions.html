@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alumni Sessions – Alumni Connect</title>
+  <title>Alumni Sessions – JKLU CONNECT</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
+
+  <!-- Official JKLU Brand Preloader -->
+  <div id="jklu-preloader" class="jklu-preloader">
+    <div class="jklu-loader-content">
+      <div class="jklu-dots-stage">
+        <div class="jklu-dots-spinner">
+          <div class="jklu-dot-blue"></div>
+          <div class="jklu-dot-orange"></div>
+        </div>
+      </div>
+      <div class="jklu-loader-text" id="jkluLoaderTitle">JK Lakshmipat University, Jaipur</div>
+      <div class="jklu-loader-subtext" id="jkluLoaderSubtext" style="display: none;"></div>
+    </div>
+  </div>
 
   <div class="app-container">
     
     <aside class="sidebar">
       <div class="sidebar-header">
-        <div class="sidebar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <img src="jklu-logo.png" alt="JKLU Logo" class="brand-logo-img">
         <div>
-          <div class="sidebar-brand-title">Alumni Connect</div>
+          <div class="sidebar-brand-title">JKLU CONNECT</div>
           <div class="sidebar-brand-tag">Alumni Portal</div>
         </div>
       </div>
@@ -37,7 +52,7 @@
 
       <div class="sidebar-footer">
         <div class="user-badge-container">
-          <div class="user-avatar-sm" style="background: #e0e7ff; color: #4338ca;">AM</div>
+          <div class="user-avatar-sm">AM</div>
           <div class="user-info-text">
             <div class="user-info-name">Aarav Mehta</div>
             <div class="user-info-role">Alumni (Google)</div>
@@ -56,17 +71,11 @@
           <h1 id="alumniSessionsGreeting">My Alumni Sessions Schedule</h1>
           <span id="alumniSessionsSubheader" class="header-sub">Upcoming scheduled 1-on-1 mentorship calls</span>
         </div>
-
         <div class="header-actions">
-          <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--surface); padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
-            <label for="switchAlumniAccountSelect" style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); white-space: nowrap;">
-              <i class="fa-solid fa-user-gear" style="color: var(--primary);"></i> Alumni Profile:
-            </label>
-            <select id="switchAlumniAccountSelect" onchange="switchAlumniAccount(this.value)" style="border: none; background: transparent; font-weight: 700; color: var(--text-main); font-size: 0.85rem; cursor: pointer; outline: none;">
-              <!-- Populated dynamically via app.js -->
-            </select>
-          </div>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon"></i></button>
         </div>
+
+
       </header>
 
       <div class="content-area">
@@ -74,10 +83,17 @@
         <div class="card">
           <div class="card-header-flex">
             <div>
-              <h2 class="card-title">Scheduled Sessions (SESSIONS Entity)</h2>
+              <h2 class="card-title">Scheduled Sessions</h2>
               <p style="color: var(--text-muted); font-size: 0.85rem;">Sessions automatically populated after request acceptance</p>
             </div>
-            <span class="badge badge-accepted"><i class="fa-solid fa-calendar-days"></i> Active Schedule</span>
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <button id="btnFilterAllSessions" class="btn btn-primary btn-sm" onclick="filterAlumniSessionsScope('all')">
+                <i class="fa-solid fa-list-check"></i> All Scheduled Sessions
+              </button>
+              <button id="btnFilterMySessions" class="btn btn-outline-primary btn-sm" onclick="filterAlumniSessionsScope('mine')">
+                <i class="fa-solid fa-user-tie"></i> My Sessions Only
+              </button>
+            </div>
           </div>
 
           <div class="table-responsive">
@@ -85,8 +101,9 @@
               <thead>
                 <tr>
                   <th>Student Name</th>
+                  <th>Mentor Name</th>
                   <th>Field / Topic</th>
-                  <th>Date</th>
+                  <th>Scheduled Date</th>
                   <th>Time Slot</th>
                   <th>Duration</th>
                   <th>Status</th>
@@ -102,7 +119,7 @@
       </div>
 
       <footer class="main-footer">
-        <div>Alumni Connect • Alumni Network & Mentorship Matching Platform</div>
+        <div>JKLU CONNECT • Alumni Network & Mentorship Matching Platform</div>
         <div>Tagline: <strong>Match • Mentor • Grow</strong></div>
       </footer>
 

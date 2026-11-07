@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Requests – Alumni Connect</title>
+  <title>My Requests – JKLU CONNECT</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
+
+  <!-- Official JKLU Brand Preloader -->
+  <div id="jklu-preloader" class="jklu-preloader">
+    <div class="jklu-loader-content">
+      <div class="jklu-dots-stage">
+        <div class="jklu-dots-spinner">
+          <div class="jklu-dot-blue"></div>
+          <div class="jklu-dot-orange"></div>
+        </div>
+      </div>
+      <div class="jklu-loader-text" id="jkluLoaderTitle">JK Lakshmipat University, Jaipur</div>
+      <div class="jklu-loader-subtext" id="jkluLoaderSubtext" style="display: none;"></div>
+    </div>
+  </div>
 
   <div class="app-container">
     
     <aside class="sidebar">
       <div class="sidebar-header">
-        <div class="sidebar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <img src="jklu-logo.png" alt="JKLU Logo" class="brand-logo-img">
         <div>
-          <div class="sidebar-brand-title">Alumni Connect</div>
+          <div class="sidebar-brand-title">JKLU CONNECT</div>
           <div class="sidebar-brand-tag">Student Portal</div>
         </div>
       </div>
@@ -43,9 +58,9 @@
 
       <div class="sidebar-footer">
         <div class="user-badge-container">
-          <div class="user-avatar-sm">PS</div>
+          <div class="user-avatar-sm">PA</div>
           <div class="user-info-text">
-            <div class="user-info-name">Priyanshi Sharma</div>
+            <div class="user-info-name">Priyanshi Agnani</div>
             <div class="user-info-role">Student (2026)</div>
           </div>
         </div>
@@ -64,6 +79,7 @@
         </div>
 
         <div class="header-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon"></i></button>
           <a href="student-dashboard.html" class="btn btn-primary btn-sm">
             <i class="fa-solid fa-plus"></i> New Request
           </a>
@@ -75,7 +91,7 @@
         <div class="card">
           <div class="card-header-flex">
             <div>
-              <h2 class="card-title">Submitted Requests (MENTORSHIP_REQUESTS Entity)</h2>
+              <h2 class="card-title">Submitted Requests</h2>
               <p style="color: var(--text-muted); font-size: 0.85rem;">Status updates reflect live alumni acceptances</p>
             </div>
             <span class="badge badge-accepted"><i class="fa-solid fa-sync fa-spin"></i> Live Status</span>
@@ -87,7 +103,7 @@
                 <tr>
                   <th>Request ID</th>
                   <th>Field</th>
-                  <th>Mentor & Query Message</th>
+                  <th>Mentor</th>
                   <th>Date Submitted</th>
                   <th>Status</th>
                   <th>Action</th>
@@ -103,7 +119,7 @@
       </div>
 
       <footer class="main-footer">
-        <div>Alumni Connect • Alumni Network & Mentorship Matching Platform</div>
+        <div>JKLU CONNECT • Alumni Network & Mentorship Matching Platform</div>
         <div>Tagline: <strong>Match • Mentor • Grow</strong></div>
       </footer>
 
@@ -133,7 +149,8 @@
 
         <div class="form-group">
           <label class="form-label">Session Date</label>
-          <input type="date" id="schDate" class="form-control" value="2026-10-10" required />
+          <div id="schDateHelper" style="margin-bottom: 0.5rem;"></div>
+          <input type="date" id="schDate" class="form-control" required />
         </div>
 
         <div class="form-group">

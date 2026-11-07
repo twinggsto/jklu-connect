@@ -1,10 +1,10 @@
-# 🎓 ALUMNI CONNECT – Alumni Network & Mentorship Matching Platform
+# 🎓 JKLU CONNECT – Alumni Network & Mentorship Matching Platform
 > **Tagline:** Match • Mentor • Grow
 
 ---
 
 ## 📌 Project Overview
-**Alumni Connect** is a web-based mentorship matching platform. It connects college students with experienced alumni for 1-on-1 technical mentorship, project guidance, career counseling, and mock interviews.
+**JKLU CONNECT** is a web-based mentorship matching platform. It connects college students with experienced alumni for 1-on-1 technical mentorship, project guidance, career counseling, and mock interviews.
 
 This repository provides a complete, modern **Frontend Demonstration** designed for college project submission and viva presentation.
 
@@ -37,7 +37,8 @@ The system is built on **6 Core Relational Entities**:
 
 | File | Page Name | Purpose & Key Features |
 |---|---|---|
-| `index.html` | **Landing / Home** | Hero banner, live stats counters, 4-step workflow, featured alumni mentors, login modal. |
+| `index.html` | **Landing / Home** | Hero banner, live stats counters, 4-step workflow, core objectives box, login modal. |
+| `alumni-signup.html` | **Alumni Community Portal** | Dedicated split-screen onboarding page for JKLU Alumni Association with campus photo and registration modal. |
 | `login.html` | **Login Portal** | Standalone login page with Student and Alumni account selection tabs. |
 | `signup.html` | **Account Registration** | New user sign-up page for registering brand new Students or Alumni Mentors. |
 | `student-dashboard.html` | **Student Dashboard** | Dashboard metrics, domain filter, mentor match search (ordered by highest rating), request modal. |
@@ -53,7 +54,7 @@ The system is built on **6 Core Relational Entities**:
 ## ⚡ Mock & Frontend Interactions Implemented
 
 1. **Role Switcher & Authentication Demo:**  
-   Clicking **Login** or switching roles instantly loads mock profiles (e.g. Student *Priyanshi Sharma* or Alumni *Aarav Mehta*).
+   Clicking **Login** or switching roles instantly loads mock profiles (e.g. Student *Priyanshi Agnani* or Alumni *Aarav Mehta*).
 2. **Mentor Matching & Sorting:**  
    Selecting a field (e.g. **Database & Systems**) filters active alumni and orders them by **highest star rating first** (*Aarav Mehta (4.8)*, *Arjun Kapoor (4.7)*, *Priya Singh (4.6)*).
 3. **Request Submission:**  
@@ -149,11 +150,12 @@ Replace functions in `js/app.js` with `fetch()` calls targeting PHP endpoints:
 ---
 
 ## 🎨 Technology Stack
-- **HTML5 & CSS3** (Vanilla CSS with Custom CSS Variables & SaaS Layout)
+- **HTML5 & CSS3** (Vanilla CSS with Custom CSS Variables)
 - **JavaScript (ES6+)** (DOM Manipulation & LocalStorage Persistence)
 - **FontAwesome 6** (Modern Scalable Vector Icons)
-- **Google Fonts** (*Plus Jakarta Sans*)
+- **Google Fonts** (*Roboto*)
+- **Theme:** JKLU brand colours (orange `#FF6600`, blue `#0099FF`, periwinkle `#6686C6`, plum `#A04E7D`) with a light / dark mode toggle (`js/theme.js`, saved in `localStorage`)
 
 ---
 
-*Alumni Connect Platform Documentation*
+*JKLU CONNECT Platform Documentation*

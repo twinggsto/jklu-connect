@@ -1,7 +1,7 @@
 {
-  "name": "alumni-connect",
+  "name": "jklu-connect",
   "version": "1.0.0",
-  "description": "ALUMNI CONNECT - Alumni Network & Mentorship Matching Platform",
+  "description": "JKLU CONNECT - Alumni Network & Mentorship Matching Platform",
   "main": "index.html",
   "scripts": {
     "dev": "npx serve -l 3000 ."

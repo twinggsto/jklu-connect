@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Session Feedback – Alumni Connect</title>
+  <title>Session Feedback – JKLU CONNECT</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
+
+  <!-- Official JKLU Brand Preloader -->
+  <div id="jklu-preloader" class="jklu-preloader">
+    <div class="jklu-loader-content">
+      <div class="jklu-dots-stage">
+        <div class="jklu-dots-spinner">
+          <div class="jklu-dot-blue"></div>
+          <div class="jklu-dot-orange"></div>
+        </div>
+      </div>
+      <div class="jklu-loader-text" id="jkluLoaderTitle">JK Lakshmipat University, Jaipur</div>
+      <div class="jklu-loader-subtext" id="jkluLoaderSubtext" style="display: none;"></div>
+    </div>
+  </div>
 
   <div class="app-container">
     
     <aside class="sidebar">
       <div class="sidebar-header">
-        <div class="sidebar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <img src="jklu-logo.png" alt="JKLU Logo" class="brand-logo-img">
         <div>
-          <div class="sidebar-brand-title">Alumni Connect</div>
+          <div class="sidebar-brand-title">JKLU CONNECT</div>
           <div class="sidebar-brand-tag">Student Portal</div>
         </div>
       </div>
@@ -43,9 +58,9 @@
 
       <div class="sidebar-footer">
         <div class="user-badge-container">
-          <div class="user-avatar-sm">PS</div>
+          <div class="user-avatar-sm">PA</div>
           <div class="user-info-text">
-            <div class="user-info-name">Priyanshi Sharma</div>
+            <div class="user-info-name">Priyanshi Agnani</div>
             <div class="user-info-role">Student (2026)</div>
           </div>
         </div>
@@ -60,7 +75,10 @@
       <header class="top-header">
         <div class="header-title-box">
           <h1>Rate & Review Completed Sessions</h1>
-          <span class="header-sub">Help maintain quality alumni mentorship (FEEDBACK Entity)</span>
+          <span class="header-sub">Help maintain quality alumni mentorship</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon"></i></button>
         </div>
       </header>
 
@@ -78,7 +96,7 @@
       </div>
 
       <footer class="main-footer">
-        <div>Alumni Connect • Alumni Network & Mentorship Matching Platform</div>
+        <div>JKLU CONNECT • Alumni Network & Mentorship Matching Platform</div>
         <div>Tagline: <strong>Match • Mentor • Grow</strong></div>
       </footer>
 

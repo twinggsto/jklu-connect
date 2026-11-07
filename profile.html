@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>User Profile – Alumni Connect</title>
+  <title>User Profile – JKLU CONNECT</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
+
+  <!-- Official JKLU Brand Preloader -->
+  <div id="jklu-preloader" class="jklu-preloader">
+    <div class="jklu-loader-content">
+      <div class="jklu-dots-stage">
+        <div class="jklu-dots-spinner">
+          <div class="jklu-dot-blue"></div>
+          <div class="jklu-dot-orange"></div>
+        </div>
+      </div>
+      <div class="jklu-loader-text" id="jkluLoaderTitle">JK Lakshmipat University, Jaipur</div>
+      <div class="jklu-loader-subtext" id="jkluLoaderSubtext" style="display: none;"></div>
+    </div>
+  </div>
 
   <div class="app-container">
     
     <aside class="sidebar">
       <div class="sidebar-header">
-        <div class="sidebar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <img src="jklu-logo.png" alt="JKLU Logo" class="brand-logo-img">
         <div>
-          <div class="sidebar-brand-title">Alumni Connect</div>
+          <div class="sidebar-brand-title">JKLU CONNECT</div>
           <div class="sidebar-brand-tag">User Portal</div>
         </div>
       </div>
@@ -40,9 +55,9 @@
 
       <div class="sidebar-footer">
         <div class="user-badge-container">
-          <div class="user-avatar-sm">PS</div>
+          <div class="user-avatar-sm">PA</div>
           <div class="user-info-text">
-            <div class="user-info-name">Priyanshi Sharma</div>
+            <div class="user-info-name">Priyanshi Agnani</div>
             <div class="user-info-role">Student (2026)</div>
           </div>
         </div>
@@ -57,42 +72,53 @@
       <header class="top-header">
         <div class="header-title-box">
           <h1>My Profile Settings</h1>
-          <span class="header-sub">View and manage profile parameters (STUDENTS / ALUMNI Entity)</span>
+          <span class="header-sub">View and manage profile parameters</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon"></i></button>
         </div>
       </header>
 
-      <div class="content-area" style="max-width: 750px;">
+      <div class="content-area">
         
-        <div class="card">
-          <div style="display: flex; align-items: center; gap: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
-            <div class="user-avatar-sm" style="width: 72px; height: 72px; font-size: 1.75rem;">PS</div>
-            <div>
-              <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <h2 id="profileName" style="font-size: 1.4rem; font-weight: 800;">Priyanshi Sharma</h2>
-                <span id="profileRoleBadge" class="badge badge-accepted">STUDENT</span>
+        <!-- Profile Overview Card matching the official Dashboard Theme -->
+        <div class="card" style="margin-bottom: 2rem; border-left: 4px solid var(--accent); padding: 1.75rem 2rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+              <div id="profileAvatarBig" class="user-avatar-sm" style="width: 72px; height: 72px; font-size: 1.75rem; font-weight: 800; background: var(--peri-bg); color: var(--peri-ink); border: 2px solid var(--peri-border); flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;">PA</div>
+              <div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                  <h2 id="profileName" style="font-size: 1.5rem; font-weight: 800; color: var(--heading); margin: 0;">Priyanshi Agnani</h2>
+                  <span id="profileRoleBadge" class="badge badge-accepted">STUDENT</span>
+                  <span class="badge" style="background: var(--success-bg); color: var(--success-ink); border: 1px solid var(--success-border); font-size: 0.78rem;">
+                    <i class="fa-solid fa-circle-check"></i> Verified Enrolled
+                  </span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1.25rem; margin-top: 0.45rem; color: var(--text-muted); font-size: 0.875rem; flex-wrap: wrap;">
+                  <div><i class="fa-solid fa-envelope" style="color: var(--primary); margin-right: 0.35rem;"></i> <span id="profileEmail">priyanshiagnani@jklu.edu.in</span></div>
+                  <div><i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 0.35rem;"></i> <span id="profileLocationHeader">Jaipur, Rajasthan, India</span></div>
+                  <div><i class="fa-solid fa-graduation-cap" style="color: var(--primary); margin-right: 0.35rem;"></i> <span id="profileInstituteHeader">Institute of Engineering & Technology (IET)</span></div>
+                </div>
               </div>
-              <p id="profileEmail" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">priyanshi.sharma@college.edu</p>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; align-items: center;">
+              <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary); background: var(--primary-light); border: 1px solid var(--primary-border); padding: 0.45rem 1rem; border-radius: var(--radius-sm);">
+                <i class="fa-solid fa-building-columns" style="margin-right: 0.35rem;"></i> JK Lakshmipat University
+              </span>
             </div>
           </div>
+        </div>
 
-          <form onsubmit="event.preventDefault(); showToast('Profile details updated successfully!', 'success');">
-            
-            <div id="profileExtraDetails">
-              <!-- Dynamically populated via app.js -->
-            </div>
-
-            <div style="text-align: right; margin-top: 1rem;">
-              <button type="submit" class="btn btn-primary">
-                <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
-              </button>
-            </div>
-          </form>
+        <!-- Full-Page Dynamic Content (Stats Row, Academic, Contact, Verification Cards) -->
+        <div id="profileExtraDetails">
+          <!-- Dynamically populated via app.js -->
         </div>
 
       </div>
 
       <footer class="main-footer">
-        <div>Alumni Connect • Alumni Network & Mentorship Matching Platform</div>
+        <div>JKLU CONNECT • Alumni Network & Mentorship Matching Platform</div>
         <div>Tagline: <strong>Match • Mentor • Grow</strong></div>
       </footer>
 

@@ -1,22 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Dashboard – Alumni Connect</title>
+  <title>Student Dashboard – JKLU CONNECT</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
+
+  <!-- Official JKLU Brand Preloader -->
+  <div id="jklu-preloader" class="jklu-preloader">
+    <div class="jklu-loader-content">
+      <div class="jklu-dots-stage">
+        <div class="jklu-dots-spinner">
+          <div class="jklu-dot-blue"></div>
+          <div class="jklu-dot-orange"></div>
+        </div>
+      </div>
+      <div class="jklu-loader-text" id="jkluLoaderTitle">JK Lakshmipat University, Jaipur</div>
+      <div class="jklu-loader-subtext" id="jkluLoaderSubtext" style="display: none;"></div>
+    </div>
+  </div>
 
   <div class="app-container">
     
     <!-- Sidebar Navigation -->
     <aside class="sidebar">
       <div class="sidebar-header">
-        <div class="sidebar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <img src="jklu-logo.png" alt="JKLU Logo" class="brand-logo-img">
         <div>
-          <div class="sidebar-brand-title">Alumni Connect</div>
+          <div class="sidebar-brand-title">JKLU CONNECT</div>
           <div class="sidebar-brand-tag">Student Portal</div>
         </div>
       </div>
@@ -44,9 +59,9 @@
 
       <div class="sidebar-footer">
         <div class="user-badge-container">
-          <div class="user-avatar-sm">PS</div>
+          <div class="user-avatar-sm">PA</div>
           <div class="user-info-text">
-            <div class="user-info-name">Priyanshi Sharma</div>
+            <div class="user-info-name">Priyanshi Agnani</div>
             <div class="user-info-role">Student (2026)</div>
           </div>
         </div>
@@ -62,11 +77,12 @@
       <!-- Top Sticky Header -->
       <header class="top-header">
         <div class="header-title-box">
-          <h1>Good afternoon, Priyanshi 👋</h1>
+          <h1 id="studentGreeting">Good afternoon, Student 👋</h1>
           <span class="header-sub">Student Dashboard • Mentorship Matching System</span>
         </div>
 
         <div class="header-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon"></i></button>
           <a href="requests.html" class="btn btn-primary btn-sm">
             <i class="fa-solid fa-paper-plane"></i> My Requests
           </a>
@@ -114,26 +130,55 @@
           </div>
 
           <form onsubmit="event.preventDefault(); findMatchingMentors();">
-            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.25rem;">
-              <div class="form-group">
-                <label class="form-label">Select Field / Domain</label>
-                <select id="fieldSelect" class="form-select" onchange="findMatchingMentors()">
-                  <option value="Database & Systems" selected>Database & Systems Engineering</option>
-                  <option value="Data Science">Data Science</option>
-                  <option value="Web Development">Web Development</option>
-                  <option value="Management">Management</option>
-                  <option value="Career Guidance">Career Guidance</option>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="font-weight: 600; font-size: 0.85rem;">Select Field / Domain</label>
+                <select id="fieldSelect" class="form-select">
+                  <option value="" disabled selected>-- Select Field / Domain --</option>
                   <option value="ALL">Show All Fields</option>
+                  <optgroup label="Engineering & Technology (IET)">
+                    <option value="Database & Systems">Database & Systems Engineering</option>
+                    <option value="Web Development">Full Stack & Web Development</option>
+                    <option value="AI & Machine Learning">Artificial Intelligence & Machine Learning</option>
+                    <option value="Data Science">Data Science & Big Data Analytics</option>
+                    <option value="Cloud & DevOps">Cloud Computing & DevOps Architecture</option>
+                    <option value="Cyber Security">Cybersecurity & Ethical Hacking</option>
+                    <option value="Mobile Development">Mobile Application Development</option>
+                  </optgroup>
+                  <optgroup label="Design & Creative (IOD - Institute of Design)">
+                    <option value="UI/UX Design">UI/UX & Product Design</option>
+                    <option value="Visual Communication">Visual Communication & Graphic Design</option>
+                    <option value="Industrial Design">Industrial & Hardware Product Design</option>
+                  </optgroup>
+                  <optgroup label="Management & Business (IM)">
+                    <option value="Product Management">Product Management (PM) & Strategy</option>
+                    <option value="Management">Business Strategy & Operations Management</option>
+                    <option value="Finance & Banking">Corporate Finance, FinTech & Banking</option>
+                    <option value="Marketing & Growth">Digital Marketing, Branding & Growth</option>
+                    <option value="Entrepreneurship">Entrepreneurship & Startups</option>
+                  </optgroup>
+                  <optgroup label="Career & Professional Growth">
+                    <option value="Career Guidance">Career Guidance & Mock Interviews</option>
+                    <option value="Higher Education">Higher Studies & Study Abroad (MS / MBA)</option>
+                  </optgroup>
                 </select>
               </div>
 
-              <div class="form-group">
-                <label class="form-label">What do you need help with?</label>
-                <textarea id="helpTextArea" class="form-control" style="height: 48px;" placeholder="e.g. Need assistance with SQL query optimization, database design, or system architecture..."></textarea>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="font-weight: 600; font-size: 0.85rem;">Mentorship Goal / Focus Topic</label>
+                <select id="focusSelect" class="form-select">
+                  <option value="ALL" selected>All Guidance Types</option>
+                  <option value="Placement & Job Interview Prep">Placement & Job Interview Prep</option>
+                  <option value="Technical Project Guidance">Technical Project & Architecture Guidance</option>
+                  <option value="Resume & Portfolio Review">Resume, Portfolio & Profile Review</option>
+                  <option value="Higher Studies & Study Abroad">Higher Studies & Study Abroad (MS / MBA)</option>
+                  <option value="Startup & Entrepreneurship">Startup & Entrepreneurship Mentoring</option>
+                  <option value="Career Transition & Roadmap">Career Roadmap & Industry Guidance</option>
+                </select>
               </div>
             </div>
 
-            <div style="text-align: right; margin-top: 0.5rem;">
+            <div style="text-align: right; margin-top: 1rem;">
               <button type="submit" class="btn btn-primary">
                 <i class="fa-solid fa-sliders"></i> Find Matching Mentors
               </button>
@@ -142,10 +187,10 @@
         </section>
 
         <!-- Matching Alumni Cards -->
-        <section>
+        <section id="matchingMentorsSection" style="display: none; margin-top: 1.5rem; animation: fadeIn 0.3s ease-in-out;">
           <div class="card-header-flex">
             <h3 style="font-size: 1.15rem; font-weight: 800;">Available Alumni Mentors</h3>
-            <span style="font-size: 0.85rem; color: var(--text-muted);">Sorted by Highest Rated</span>
+            <span id="matchingMentorsSubtitle" style="font-size: 0.85rem; color: var(--text-muted);">Sorted by Highest Rated</span>
           </div>
 
           <div id="matchingMentorsContainer" class="mentors-grid">
@@ -157,7 +202,7 @@
 
       <!-- App Footer -->
       <footer class="main-footer">
-        <div>Alumni Connect • Alumni Network & Mentorship Matching Platform</div>
+        <div>JKLU CONNECT • Alumni Network & Mentorship Matching Platform</div>
         <div>Tagline: <strong>Match • Mentor • Grow</strong></div>
       </footer>
 

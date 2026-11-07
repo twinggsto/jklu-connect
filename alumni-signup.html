@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Alumni Community • JK Lakshmipat University</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+
+  <style>
+    /* Specific Alumni Portal Landing Styles - Light JKLU Theme */
+    body.alumni-portal-page {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #F8F9FA;
+      color: #1E293B;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .alumni-portal-header {
+      height: 78px;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3.5rem;
+      position: relative;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .alumni-portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      text-decoration: none;
+    }
+
+    .alumni-brand-logo {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .alumni-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .alumni-univ-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+
+    .alumni-univ-sub {
+      font-size: 0.75rem;
+      color: #64748B;
+      letter-spacing: 0.04em;
+    }
+
+    .alumni-brand-divider {
+      width: 1.5px;
+      height: 34px;
+      background-color: #CBD5E1;
+      margin: 0 0.25rem;
+    }
+
+    .alumni-assoc-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: #B71C1C;
+      line-height: 1.25;
+    }
+
+    .alumni-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .student-portal-link {
+      color: #1E293B;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 1.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .student-portal-link:hover {
+      color: #1B43BD;
+      border-color: #1B43BD;
+      background-color: rgba(27, 67, 189, 0.06);
+    }
+
+    .alumni-nav-auth-link {
+      color: #0F172A;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      background: none;
+      border: none;
+      padding: 0.25rem 0.5rem;
+    }
+    .alumni-nav-auth-link:hover {
+      color: #B71C1C;
+    }
+
+    .alumni-nav-auth-sep {
+      color: #94A3B8;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin: 0 0.15rem;
+    }
+
+    /* Split Screen Hero */
+    .alumni-hero-split {
+      display: grid;
+      grid-template-columns: 46% 54%;
+      min-height: calc(100vh - 78px);
+      width: 100%;
+    }
+
+    .alumni-hero-left {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-right: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 4rem 3.5rem 4rem 4rem;
+      box-sizing: border-box;
+    }
+
+    .alumni-hero-inner {
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .alumni-hero-title {
+      font-family: 'Roboto', 'Montserrat', -apple-system, sans-serif;
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      color: #B71C1C; /* JKLU Crimson Accent */
+      margin: 0 0 1.75rem 0;
+      text-transform: uppercase;
+    }
+
+    .alumni-hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #475569;
+      margin: 0 0 2.5rem 0;
+      font-weight: 400;
+    }
+    .alumni-hero-desc strong {
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .btn-alumni-register {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #B71C1C;
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.95rem 2.25rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 14px rgba(183, 28, 28, 0.28);
+      text-decoration: none;
+    }
+    .btn-alumni-register:hover {
+      background-color: #991B1B;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(183, 28, 28, 0.4);
+      color: #FFFFFF;
+    }
+
+    .alumni-hero-right {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      min-height: calc(100vh - 78px);
+      background-color: #0F172A;
+    }
+
+    .alumni-campus-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .campus-caption-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      padding: 0.55rem 1.25rem;
+      border-radius: 24px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Modal Form Overlay */
+    .alumni-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      padding: 1.5rem;
+    }
+    .alumni-modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .alumni-modal-card {
+      background: #ffffff;
+      color: #1e293b;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      padding: 2.25rem;
+    }
+
+    .alumni-modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: #f1f5f9;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .alumni-modal-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    @media (max-width: 992px) {
+      .alumni-portal-header {
+        padding: 0 1.5rem;
+      }
+      .alumni-hero-split {
+        grid-template-columns: 1fr;
+      }
+      .alumni-hero-left {
+        justify-content: center;
+        padding: 3rem 1.5rem;
+      }
+      .alumni-hero-title {
+        font-size: 2.35rem;
+      }
+      .alumni-hero-right {
+        min-height: 380px;
+      }
+    }
+  </style>
+</head>
+<body class="alumni-portal-page">
+
+  <!-- Official JKLU Brand Preloader -->
+  <div id="jklu-preloader" class="jklu-preloader">
+    <div class="jklu-loader-content">
+      <div class="jklu-dots-stage">
+        <div class="jklu-dots-spinner">
+          <div class="jklu-dot-blue"></div>
+          <div class="jklu-dot-orange"></div>
+        </div>
+      </div>
+      <div class="jklu-loader-text" id="jkluLoaderTitle">JK Lakshmipat University, Jaipur</div>
+      <div class="jklu-loader-subtext" id="jkluLoaderSubtext" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- Top Header matching REVA Reference (Clean, without unwanted subnavbar) -->
+  <header class="alumni-portal-header">
+    <a href="index.html" class="alumni-portal-brand">
+      <img src="jklu-logo.png" alt="JKLU Logo" class="alumni-brand-logo">
+      <div class="alumni-brand-text">
+        <span class="alumni-univ-title">JK LAKSHMIPAT UNIVERSITY</span>
+        <span class="alumni-univ-sub">Jaipur, India</span>
+      </div>
+      <div class="alumni-brand-divider"></div>
+      <div class="alumni-assoc-text">
+        <span>ALUMNI</span>
+        <span>ASSOCIATION</span>
+      </div>
+    </a>
+
+    <div class="alumni-header-actions">
+      <a href="signup.html?role=student" class="student-portal-link">
+        <i class="fa-solid fa-graduation-cap"></i> Student Sign Up
+      </a>
+      <button type="button" class="alumni-nav-auth-link" onclick="openAlumniRegistrationModal()">REGISTER</button>
+      <span class="alumni-nav-auth-sep">::</span>
+      <button type="button" class="alumni-nav-auth-link" onclick="openAlumniLoginModal()">LOGIN</button>
+    </div>
+  </header>
+
+  <!-- Split Screen Hero matching Reference Image -->
+  <main class="alumni-hero-split">
+    <!-- Left Hero: Join Alumni Community -->
+    <div class="alumni-hero-left">
+      <div class="alumni-hero-inner">
+        <h1 class="alumni-hero-title">
+          JOIN ALUMNI<br>
+          COMMUNITY
+        </h1>
+        
+        <p class="alumni-hero-desc">
+          Welcome to the Alumni Portal of <strong>JK Lakshmipat University</strong>.<br>
+          Join hands with us now to be a part of this dynamic community and to stay connected with your fellow JKLUites, friends, and members of JKLU Family.
+        </p>
+
+        <button type="button" class="btn-alumni-register" onclick="openAlumniRegistrationModal()">
+          Register Now &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Hero: JK Lakshmipat University Campus Photo -->
+    <div class="alumni-hero-right">
+      <img src="jklu-campus.webp" alt="JK Lakshmipat University Campus" class="alumni-campus-img">
+      <div class="campus-caption-badge">
+        <i class="fa-solid fa-building-columns" style="color: #ff6600;"></i>
+        <span>JK Lakshmipat University, Jaipur</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Alumni Registration Modal Form -->
+  <div id="alumniRegModal" class="alumni-modal-overlay">
+    <div class="alumni-modal-card">
+      <button type="button" class="alumni-modal-close" onclick="closeAlumniRegistrationModal()" title="Close">&times;</button>
+      
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <img src="jklu-logo.png" alt="JKLU Logo" style="height: 54px; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0;">JKLU Alumni Registration</h2>
+        <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.25rem;">Join 34+ Active Alumni Mentors guiding JKLU students</p>
+      </div>
+
+      <form id="alumniRegForm" onsubmit="handleAlumniPortalSubmit(event)">
+        <!-- Row 1: Credentials -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+              <span style="color: #dc2626;">*</span> FULL NAME
+            </label>
+            <input type="text" id="alumniName" class="form-control" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+              <span style="color: #dc2626;">*</span> EMAIL ADDRESS
+            </label>
+            <input type="email" id="alumniEmail" class="form-control" placeholder="Enter your email address" required />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+              <span style="color: #dc2626;">*</span> PASSWORD
+            </label>
+            <input type="password" id="alumniPassword" class="form-control" placeholder="Create strong password" required />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+              <span style="color: #dc2626;">*</span> DATE OF BIRTH (DOB)
+            </label>
+            <input type="date" id="alumniDob" class="form-control" max="2005-12-31" min="1960-01-01" required />
+          </div>
+        </div>
+
+        <!-- Row 2: Mobile & Location -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+              <span style="color: #dc2626;">*</span> MOBILE NUMBER
+            </label>
+            <div style="display: flex; gap: 0.5rem;">
+              <select id="alumniCountryCode" class="form-select" style="width: 86px; flex-shrink: 0;">
+                <option value="+91" selected>+91</option>
+              </select>
+              <input type="tel" id="alumniMobile" class="form-control" placeholder="10-digit mobile" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+              <span style="color: #dc2626;">*</span> CURRENT CITY & STATE
+            </label>
+            <input type="text" id="alumniCity" class="form-control" placeholder="Enter current city & state" value="Jaipur, Rajasthan" required />
+          </div>
+        </div>
+
+        <!-- Row 3: JKLU Academic Background -->
+        <div style="border-top: 1px solid #e2e8f0; padding-top: 1rem; margin-top: 1rem; margin-bottom: 1rem;">
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">
+            <i class="fa-solid fa-graduation-cap" style="color: #ff6600; margin-right: 0.35rem;"></i> JKLU Education & Passing Details
+          </h4>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+                <span style="color: #dc2626;">*</span> JKLU INSTITUTE & DEGREE
+              </label>
+              <select id="alumniDegree" class="form-select" required>
+                <optgroup label="Engineering & Technology (IET)">
+                  <option value="B.Tech" selected>B.Tech (Bachelor of Technology)</option>
+                  <option value="M.Tech">M.Tech (Master of Technology)</option>
+                  <option value="Ph.D">Ph.D in Engineering</option>
+                </optgroup>
+                <optgroup label="Institute of Design (IOD)">
+                  <option value="B.Des">B.Des (Bachelor of Design)</option>
+                  <option value="M.Des">M.Des (Master of Design)</option>
+                </optgroup>
+                <optgroup label="Institute of Management (IM)">
+                  <option value="BBA">BBA (Bachelor of Business Admin)</option>
+                  <option value="MBA">MBA (Master of Business Admin)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+                <span style="color: #dc2626;">*</span> PASSING / GRADUATION YEAR
+              </label>
+              <select id="alumniGradYear" class="form-select" required>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021" selected>2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2017">2017</option>
+                <option value="2016">2016</option>
+                <option value="2015">2015</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Professional & Mentorship Field -->
+        <div style="border-top: 1px solid #e2e8f0; padding-top: 1rem; margin-top: 1rem; margin-bottom: 1.25rem;">
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">
+            <i class="fa-solid fa-briefcase" style="color: #1b43bd; margin-right: 0.35rem;"></i> Professional Details & Mentorship Area
+          </h4>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+                <span style="color: #dc2626;">*</span> CURRENT ROLE & COMPANY
+              </label>
+              <input type="text" id="alumniJobTitle" class="form-control" placeholder="Enter current role & company" required />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+                <span style="color: #dc2626;">*</span> PRIMARY MENTORSHIP DOMAIN
+              </label>
+              <select id="alumniFieldName" class="form-select" required>
+                <optgroup label="Engineering & Technology (IET)">
+                  <option value="Database & Systems" selected>Database & Systems Engineering</option>
+                  <option value="Web Development">Full Stack & Web Development</option>
+                  <option value="AI & Machine Learning">Artificial Intelligence & ML</option>
+                  <option value="Data Science">Data Science & Big Data</option>
+                  <option value="Cloud & DevOps">Cloud & DevOps Architecture</option>
+                  <option value="Cyber Security">Cybersecurity & Ethical Hacking</option>
+                </optgroup>
+                <optgroup label="Design (IOD - Institute of Design)">
+                  <option value="UI/UX Design">UI/UX & Product Design</option>
+                  <option value="Visual Communication">Visual Communication Design</option>
+                  <option value="Industrial Design">Industrial Product Design</option>
+                </optgroup>
+                <optgroup label="Management (IM)">
+                  <option value="Product Management">Product Management (PM)</option>
+                  <option value="Finance & Banking">Corporate Finance & FinTech</option>
+                  <option value="Marketing & Growth">Marketing & Brand Growth</option>
+                </optgroup>
+                <optgroup label="General Mentorship">
+                  <option value="Career Guidance">Career Guidance & Mock Interviews</option>
+                  <option value="Higher Education">Higher Studies (MS / MBA)</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">
+              BRIEF BIO / HOW YOU CAN HELP STUDENTS
+            </label>
+            <textarea id="alumniBio" class="form-control" style="height: 60px;" placeholder="Share how you can assist and guide JKLU students..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem; font-weight: 800; border-radius: 6px; background-color: #E63946; border: none;">
+          <i class="fa-solid fa-check"></i> Complete Alumni Registration & Enter Portal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Alumni Login Modal -->
+  <div id="alumniLoginModal" class="alumni-modal-overlay">
+    <div class="alumni-modal-card" style="max-width: 440px;">
+      <button type="button" class="alumni-modal-close" onclick="closeAlumniLoginModal()" title="Close">&times;</button>
+      
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <img src="jklu-logo.png" alt="JKLU Logo" style="height: 52px; margin-bottom: 0.5rem;">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin: 0;">Alumni Mentor Login</h2>
+        <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.25rem;">Welcome back to JKLU CONNECT</p>
+      </div>
+
+      <form onsubmit="handleAlumniPortalLogin(event)">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">REGISTERED EMAIL / NAME</label>
+          <input type="text" id="portalLoginInput" class="form-control" placeholder="Enter registered email or name" required />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label class="form-label" style="font-weight: 700; font-size: 0.8rem; color: #1e293b;">PASSWORD</label>
+          <input type="password" id="portalLoginPassword" class="form-control" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-size: 0.95rem; font-weight: 800; border-radius: 6px; background-color: #1b43bd; border: none;">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Alumni Portal
+        </button>
+
+        <div style="text-align: center; margin-top: 1.25rem; font-size: 0.85rem; color: #64748b;">
+          New to JKLU Alumni Network? <a href="javascript:void(0)" onclick="closeAlumniLoginModal(); openAlumniRegistrationModal();" style="color: #E63946; font-weight: 700;">Register Now</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function openAlumniRegistrationModal() {
+      document.getElementById('alumniRegModal').classList.add('active');
+    }
+
+    function closeAlumniRegistrationModal() {
+      document.getElementById('alumniRegModal').classList.remove('active');
+    }
+
+    function openAlumniLoginModal() {
+      document.getElementById('alumniLoginModal').classList.add('active');
+    }
+
+    function closeAlumniLoginModal() {
+      document.getElementById('alumniLoginModal').classList.remove('active');
+    }
+
+    // Close modal on escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeAlumniRegistrationModal();
+        closeAlumniLoginModal();
+      }
+    });
+
+    function handleAlumniPortalSubmit(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('alumniName').value;
+      const email = document.getElementById('alumniEmail').value;
+      const dob = document.getElementById('alumniDob').value;
+      const countryCode = document.getElementById('alumniCountryCode').value;
+      const mobile = document.getElementById('alumniMobile').value;
+      const city = document.getElementById('alumniCity').value;
+      const degree = document.getElementById('alumniDegree').value;
+      const gradYear = document.getElementById('alumniGradYear').value;
+      const jobTitle = document.getElementById('alumniJobTitle').value;
+      const fieldName = document.getElementById('alumniFieldName').value;
+      const bio = document.getElementById('alumniBio').value;
+
+      registerNewUser({
+        role: 'alumni',
+        name,
+        email,
+        dob,
+        countryCode,
+        mobile,
+        country: 'India',
+        state: 'Rajasthan',
+        city,
+        location: `${city}, India`,
+        entryYear: parseInt(gradYear) - 4,
+        gradYear: parseInt(gradYear),
+        degree,
+        department: degree.includes('B.Des') ? 'Institute of Design (IOD)' : (degree.includes('BBA') || degree.includes('MBA') ? 'Institute of Management (IM)' : 'Computer Science & Engineering (IET)'),
+        specialization: fieldName,
+        jobTitle,
+        fieldName,
+        bio: bio || `Specialist in ${fieldName} guidance for JKLU juniors.`,
+        degreeCertificate: 'jklu_degree_certificate.pdf'
+      });
+
+      if (window.showJKLULoader) {
+        window.showJKLULoader('Creating your Alumni Mentor profile & opening portal...');
+      }
+
+      setTimeout(() => {
+        window.location.href = 'alumni-dashboard.html';
+      }, 700);
+    }
+
+    function handleAlumniPortalLogin(event) {
+      event.preventDefault();
+      const rawInput = document.getElementById('portalLoginInput').value.trim();
+      const db = getDB();
+
+      const matchedAlumni = db.alumni.find(a => 
+        (a.email && a.email.toLowerCase() === rawInput.toLowerCase()) ||
+        (a.name && a.name.toLowerCase() === rawInput.toLowerCase()) ||
+        (a.name && a.name.toLowerCase().startsWith(rawInput.toLowerCase()))
+      );
+
+      const alumniName = matchedAlumni ? matchedAlumni.name : rawInput;
+      const alumniEmail = matchedAlumni ? matchedAlumni.email : `${rawInput.toLowerCase().replace(/\s+/g, '.')}@alumni.jklu.edu.in`;
+      const alumniId = matchedAlumni ? matchedAlumni.alumni_id : Date.now();
+
+      setCurrentUserRole('alumni', alumniId, alumniName, alumniEmail);
+
+      if (window.showJKLULoader) {
+        window.showJKLULoader('Signing in to Alumni Dashboard...');
+      }
+
+      setTimeout(() => {
+        window.location.href = 'alumni-dashboard.html';
+      }, 650);
+    }
+  </script>
+</body>
+</html>
