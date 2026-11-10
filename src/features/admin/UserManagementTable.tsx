@@ -1,0 +1,771 @@
+import React, { useState, useEffect } from 'react';
+import {
+  Search,
+  UserCheck,
+  UserX,
+  Eye,
+  Loader2,
+  AlertTriangle,
+  History,
+  GraduationCap,
+  Users,
+  Briefcase,
+  Calendar,
+  ShieldCheck,
+  Globe,
+  MapPin,
+  CheckCircle2,
+} from 'lucide-react';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/ui/Card';
+import { Button } from '../../components/ui/Button';
+import { Badge } from '../../components/ui/Badge';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+} from '../../components/ui/Table';
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetDescription,
+} from '../../components/ui/Sheet';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '../../components/ui/Dialog';
+import { Textarea } from '../../components/ui/Textarea';
+import { useAdmin } from '../../hooks/useAdmin';
+import { useAuth } from '../../hooks/useAuth';
+import type { AdminUserListItem, AdminUserDetails, UserRole, AccountStatus } from '../../types/admin';
+import { toast } from 'sonner';
+
+export const UserManagementTable: React.FC = () => {
+  const { user: currentAuthUser } = useAuth();
+  const { fetchUsers, fetchUserDetails, suspendUser, reinstateUser } = useAdmin();
+
+  const [users, setUsers] = useState<AdminUserListItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [roleFilter, setRoleFilter] = useState<UserRole | 'ALL'>('ALL');
+  const [statusFilter, setStatusFilter] = useState<AccountStatus | 'PENDING' | 'ALL'>('ALL');
+
+  // Modal states
+  const [selectedUser, setSelectedUser] = useState<AdminUserDetails | null>(null);
+  const [suspendModalTarget, setSuspendModalTarget] = useState<AdminUserListItem | null>(null);
+  const [suspendReason, setSuspendReason] = useState('');
+  const [suspendLoading, setSuspendLoading] = useState(false);
+
+  const [reinstateModalTarget, setReinstateModalTarget] = useState<AdminUserListItem | null>(null);
+  const [reinstateReason, setReinstateReason] = useState('');
+  const [reinstateLoading, setReinstateLoading] = useState(false);
+
+  const loadUsers = async () => {
+    setLoading(true);
+    const data = await fetchUsers({
+      search,
+      role: roleFilter,
+      status: statusFilter,
+    });
+    setUsers(data);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadUsers();
+  }, [roleFilter, statusFilter]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    loadUsers();
+  };
+
+  const handleOpenDetails = async (userId: string) => {
+    const details = await fetchUserDetails(userId);
+    setSelectedUser(details);
+  };
+
+  const handleConfirmSuspend = async () => {
+    if (!suspendModalTarget) return;
+    if (suspendReason.trim().length < 5) {
+      toast.error('Documented suspension reason must be at least 5 characters');
+      return;
+    }
+
+    setSuspendLoading(true);
+    try {
+      await suspendUser(suspendModalTarget.id, suspendReason);
+      toast.success(`Account for ${suspendModalTarget.full_name} has been suspended.`);
+      setSuspendModalTarget(null);
+      setSuspendReason('');
+      await loadUsers();
+      if (selectedUser?.id === suspendModalTarget.id) {
+        handleOpenDetails(suspendModalTarget.id);
+      }
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Failed to suspend account');
+    } finally {
+      setSuspendLoading(false);
+    }
+  };
+
+  const handleConfirmReinstate = async () => {
+    if (!reinstateModalTarget) return;
+    if (reinstateReason.trim().length < 5) {
+      toast.error('Documented reinstatement reason must be at least 5 characters');
+      return;
+    }
+
+    setReinstateLoading(true);
+    try {
+      await reinstateUser(reinstateModalTarget.id, reinstateReason);
+      toast.success(`Account for ${reinstateModalTarget.full_name} has been reinstated.`);
+      setReinstateModalTarget(null);
+      setReinstateReason('');
+      await loadUsers();
+      if (selectedUser?.id === reinstateModalTarget.id) {
+        handleOpenDetails(reinstateModalTarget.id);
+      }
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Failed to reinstate account');
+    } finally {
+      setReinstateLoading(false);
+    }
+  };
+
+  const getRoleBadgeVariant = (role: UserRole) => {
+    switch (role) {
+      case 'ADMIN':
+        return 'mono';
+      case 'ALUMNI':
+        return 'terracotta';
+      case 'STUDENT':
+        return 'secondary';
+      default:
+        return 'default';
+    }
+  };
+
+  const getStatusBadgeVariant = (status: AccountStatus) => {
+    switch (status) {
+      case 'ACTIVE':
+        return 'success';
+      case 'SUSPENDED':
+        return 'destructive';
+      case 'PENDING_EMAIL_VERIFICATION':
+      case 'PENDING_ENROLMENT_VERIFICATION':
+      case 'PENDING_ALUMNI_VERIFICATION':
+        return 'warning';
+      case 'DEACTIVATED':
+        return 'destructive';
+      default:
+        return 'default';
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Search and Filters */}
+      <Card variant="default" className="bg-white border-zinc-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <CardContent className="p-4 space-y-4">
+          <form onSubmit={handleSearchSubmit} className="flex gap-2">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3 top-3 text-zinc-400" strokeWidth={1.75} />
+              <input
+                type="text"
+                placeholder="Search users by full name or institutional email..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 border border-zinc-300 rounded-lg text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-[#D94E28] focus:border-[#D94E28] transition-colors"
+              />
+            </div>
+            <Button type="submit" variant="primary" size="sm" className="text-xs">
+              Search
+            </Button>
+          </form>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-1 border-t border-zinc-100 text-xs">
+            {/* Role Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-zinc-500 font-medium">Role:</span>
+              {(['ALL', 'STUDENT', 'ALUMNI', 'ADMIN'] as const).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setRoleFilter(r)}
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+                    roleFilter === r
+                      ? 'bg-zinc-900 text-white shadow-sm'
+                      : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
+                  }`}
+                >
+                  {r}
+                </button>
+              ))}
+            </div>
+
+            {/* Status Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-zinc-500 font-medium">Status:</span>
+              {(['ALL', 'ACTIVE', 'PENDING', 'SUSPENDED'] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setStatusFilter(s)}
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+                    statusFilter === s
+                      ? 'bg-zinc-900 text-white shadow-sm'
+                      : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* High-Density Users Table */}
+      <Card variant="default" className="shadow-[0_1px_2px_rgba(15,23,42,0.04)] border-zinc-200/80">
+        <CardHeader className="pb-3 border-b border-zinc-100">
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="text-base font-heading font-semibold text-zinc-900">
+                User Directory & Account Governance
+              </CardTitle>
+              <CardDescription className="text-xs text-zinc-500 font-sans">
+                Governed identities with Row Level Security, role assignments, and lifecycle audit records
+              </CardDescription>
+            </div>
+            <Badge variant="mono" size="sm" className="bg-zinc-100 text-zinc-800">
+              {users.length} Records Found
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="p-0">
+          {loading ? (
+            <div className="p-12 text-center text-zinc-500 text-xs flex items-center justify-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin text-[#D94E28]" />
+              Querying authorized user directory...
+            </div>
+          ) : users.length === 0 ? (
+            <div className="p-12 text-center text-zinc-500 text-xs font-sans">
+              No matching user accounts found for the selected criteria.
+            </div>
+          ) : (
+            <>
+              {/* Desktop High-Density Table View (md and above) */}
+              <div className="hidden md:block">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>User Identity</TableHead>
+                      <TableHead>Role</TableHead>
+                      <TableHead>Account Status</TableHead>
+                      <TableHead>Academic / Roll</TableHead>
+                      <TableHead>Registered</TableHead>
+                      <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {users.map((u) => {
+                      const isSelf = currentAuthUser?.id === u.id;
+                      const roll =
+                        u.student_enrolments?.[0]?.roll_number ||
+                        u.alumni_verifications?.claimed_roll_number ||
+                        '—';
+
+                      return (
+                        <TableRow key={u.id}>
+                          <TableCell className="py-3 px-4">
+                            <div className="font-semibold text-zinc-900 text-xs">{u.full_name}</div>
+                            <div className="text-zinc-500 font-mono text-[11px]">{u.email}</div>
+                          </TableCell>
+                          <TableCell className="py-3 px-4">
+                            <Badge variant={getRoleBadgeVariant(u.role)} size="sm">
+                              {u.role}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="py-3 px-4">
+                            <Badge variant={getStatusBadgeVariant(u.account_status)} size="sm">
+                              {u.account_status}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="py-3 px-4 font-mono text-zinc-700 text-xs">
+                            {roll}
+                          </TableCell>
+                          <TableCell className="py-3 px-4 text-zinc-400 font-mono text-[11px]">
+                            {new Date(u.created_at).toLocaleDateString()}
+                          </TableCell>
+                          <TableCell className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleOpenDetails(u.id)}
+                              className="text-xs h-7 px-2.5"
+                            >
+                              <Eye className="w-3.5 h-3.5 mr-1 text-zinc-400" strokeWidth={1.75} />
+                              Details
+                            </Button>
+
+                            {u.account_status === 'SUSPENDED' ? (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setReinstateModalTarget(u)}
+                                className="text-xs h-7 px-2.5 text-emerald-700 hover:bg-emerald-50 border-emerald-300"
+                              >
+                                <UserCheck className="w-3.5 h-3.5 mr-1" strokeWidth={1.75} />
+                                Reinstate
+                              </Button>
+                            ) : (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={isSelf}
+                                onClick={() => setSuspendModalTarget(u)}
+                                className="text-xs h-7 px-2.5 text-red-600 hover:bg-red-50 border-red-200"
+                                title={isSelf ? 'Self-suspension prohibited' : 'Suspend account'}
+                              >
+                                <UserX className="w-3.5 h-3.5 mr-1" strokeWidth={1.75} />
+                                Suspend
+                              </Button>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+
+              {/* Mobile Deliberate Stacked Cards View (below md) */}
+              <div className="block md:hidden divide-y divide-zinc-200">
+                {users.map((u) => {
+                  const isSelf = currentAuthUser?.id === u.id;
+                  const roll =
+                    u.student_enrolments?.[0]?.roll_number ||
+                    u.alumni_verifications?.claimed_roll_number ||
+                    '—';
+
+                  return (
+                    <div key={u.id} className="p-4 space-y-3 bg-white">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <div className="font-semibold text-zinc-900 text-sm truncate">{u.full_name}</div>
+                          <div className="text-zinc-500 font-mono text-xs break-all mt-0.5">{u.email}</div>
+                        </div>
+                        <div className="flex flex-col items-end gap-1 flex-shrink-0">
+                          <Badge variant={getRoleBadgeVariant(u.role)} size="sm">
+                            {u.role}
+                          </Badge>
+                          <Badge variant={getStatusBadgeVariant(u.account_status)} size="sm">
+                            {u.account_status}
+                          </Badge>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-xs py-2 border-t border-b border-zinc-100 font-sans">
+                        <div>
+                          <span className="text-zinc-400 block text-[10px] uppercase font-mono">Academic / Roll</span>
+                          <span className="font-mono text-zinc-800 font-semibold">{roll}</span>
+                        </div>
+                        <div>
+                          <span className="text-zinc-400 block text-[10px] uppercase font-mono">Registered</span>
+                          <span className="font-mono text-zinc-600">{new Date(u.created_at).toLocaleDateString()}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleOpenDetails(u.id)}
+                          className="flex-1 text-xs h-9 justify-center"
+                        >
+                          <Eye className="w-3.5 h-3.5 mr-1.5 text-zinc-500" strokeWidth={1.75} />
+                          Details
+                        </Button>
+
+                        {u.account_status === 'SUSPENDED' ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setReinstateModalTarget(u)}
+                            className="flex-1 text-xs h-9 justify-center text-emerald-700 hover:bg-emerald-50 border-emerald-300"
+                          >
+                            <UserCheck className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} />
+                            Reinstate
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={isSelf}
+                            onClick={() => setSuspendModalTarget(u)}
+                            className="flex-1 text-xs h-9 justify-center text-red-600 hover:bg-red-50 border-red-200"
+                            title={isSelf ? 'Self-suspension prohibited' : 'Suspend account'}
+                          >
+                            <UserX className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} />
+                            Suspend
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* User Details Right-Side Sheet */}
+      <Sheet open={!!selectedUser} onOpenChange={(open) => !open && setSelectedUser(null)}>
+        <SheetContent side="right" className="flex flex-col h-full bg-white sm:max-w-md md:max-w-lg lg:max-w-xl p-0">
+          {selectedUser && (
+            <>
+              <div className="p-6 border-b border-zinc-200/80 bg-zinc-50/50 space-y-2 flex-shrink-0">
+                <div className="flex items-center gap-2">
+                  <Badge variant={getRoleBadgeVariant(selectedUser.role)} size="sm">
+                    {selectedUser.role}
+                  </Badge>
+                  <Badge variant={getStatusBadgeVariant(selectedUser.account_status)} size="sm">
+                    {selectedUser.account_status}
+                  </Badge>
+                </div>
+                <div>
+                  <SheetTitle className="text-xl font-heading font-semibold text-zinc-900 tracking-tight">
+                    {selectedUser.full_name}
+                  </SheetTitle>
+                  <SheetDescription className="font-mono text-xs text-zinc-500">
+                    {selectedUser.email}
+                  </SheetDescription>
+                </div>
+                <div className="text-[11px] font-mono text-zinc-400">
+                  UUID: {selectedUser.id}
+                </div>
+              </div>
+
+              <div className="p-6 overflow-y-auto space-y-5 flex-1 text-xs font-sans">
+                {/* Student Enrolment Info */}
+                {selectedUser.role === 'STUDENT' && selectedUser.student_enrolments && selectedUser.student_enrolments.length > 0 && (
+                  <div className="p-4 bg-sky-50/60 rounded-xl border border-sky-200/80 space-y-2">
+                    <div className="font-semibold text-sky-950 flex items-center gap-1.5">
+                      <GraduationCap className="w-4 h-4 text-sky-700" strokeWidth={1.75} />
+                      Student Enrolment Credential
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-zinc-700">
+                      <div>
+                        Roll Number: <strong className="font-mono">{selectedUser.student_enrolments[0].roll_number}</strong>
+                      </div>
+                      <div>
+                        Semester: <strong className="font-mono">{selectedUser.student_enrolments[0].current_semester}</strong>
+                      </div>
+                      <div className="col-span-2">
+                        Category: <strong>{selectedUser.student_enrolments[0].academic_programmes?.name || 'Institute of Engineering & Technology (IET)'}</strong>
+                      </div>
+                      <div className="col-span-2">
+                        Status: <Badge variant="success" size="sm">Institutionally Confirmed</Badge>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Alumni Credentials */}
+                {selectedUser.role === 'ALUMNI' && selectedUser.alumni_verifications && (
+                  <div className="p-4 bg-orange-50/60 rounded-xl border border-orange-200/80 space-y-2">
+                    <div className="font-semibold text-orange-950 flex items-center gap-1.5">
+                      <GraduationCap className="w-4 h-4 text-[#D94E28]" strokeWidth={1.75} />
+                      Alumni Verification Credential
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-zinc-700">
+                      <div>
+                        Claimed Roll: <strong className="font-mono">{selectedUser.alumni_verifications.claimed_roll_number}</strong>
+                      </div>
+                      <div>
+                        Graduation Year: <strong className="font-mono">{selectedUser.alumni_verifications.claimed_graduation_year}</strong>
+                      </div>
+                      <div className="col-span-2">
+                        Verification Status: <Badge variant="warning" size="sm">{selectedUser.alumni_verifications.verification_status}</Badge>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Platform Engagement Metrics */}
+                <div className="p-4 bg-zinc-50 rounded-xl border border-zinc-200/80 space-y-3">
+                  <div className="font-semibold text-zinc-900 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-emerald-600" strokeWidth={1.75} />
+                      Platform Activity & Network Metrics
+                    </span>
+                    <span className="text-[10px] text-zinc-500 font-mono">Real-time DB Counts</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div className="p-2.5 bg-white rounded-lg border border-zinc-200/70 text-center">
+                      <div className="text-[10px] font-medium text-zinc-500 flex items-center justify-center gap-1">
+                        <Users className="w-3 h-3 text-zinc-400" />
+                        Connections
+                      </div>
+                      <div className="text-base font-bold text-zinc-900 font-heading mt-0.5">
+                        {selectedUser.connections_count ?? 0}
+                      </div>
+                    </div>
+                    <div className="p-2.5 bg-white rounded-lg border border-zinc-200/70 text-center">
+                      <div className="text-[10px] font-medium text-zinc-500 flex items-center justify-center gap-1">
+                        <Calendar className="w-3 h-3 text-zinc-400" />
+                        Mentorships
+                      </div>
+                      <div className="text-base font-bold text-zinc-900 font-heading mt-0.5">
+                        {selectedUser.mentorship_count ?? 0}
+                      </div>
+                    </div>
+                    <div className="p-2.5 bg-white rounded-lg border border-zinc-200/70 text-center">
+                      <div className="text-[10px] font-medium text-zinc-500 flex items-center justify-center gap-1">
+                        <Briefcase className="w-3 h-3 text-zinc-400" />
+                        Careers/Apps
+                      </div>
+                      <div className="text-base font-bold text-zinc-900 font-heading mt-0.5">
+                        {selectedUser.applications_count ?? 0}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Mentor Profile details if available */}
+                  {selectedUser.mentor_profile && (
+                    <div className="pt-2 border-t border-zinc-200/60 space-y-1.5 text-[11px]">
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium text-zinc-700">Mentor Availability:</span>
+                        <Badge variant={selectedUser.mentor_profile.is_active ? 'success' : 'secondary'} size="sm">
+                          {selectedUser.mentor_profile.is_active ? 'Accepting Mentees' : 'Unavailable'}
+                        </Badge>
+                      </div>
+                      <div className="flex items-center justify-between text-zinc-600">
+                        <span>Capacity:</span>
+                        <span className="font-medium font-mono">{selectedUser.mentor_profile.max_mentees} mentees max</span>
+                      </div>
+                      {selectedUser.mentor_profile.topics && selectedUser.mentor_profile.topics.length > 0 && (
+                        <div>
+                          <div className="text-zinc-500 mb-1">Topics:</div>
+                          <div className="flex flex-wrap gap-1">
+                            {selectedUser.mentor_profile.topics.map((t, idx) => (
+                              <span key={idx} className="px-1.5 py-0.5 bg-zinc-200/70 text-zinc-700 rounded text-[10px]">
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Privacy & Governance Consents */}
+                <div className="p-3 bg-zinc-50/80 rounded-xl border border-zinc-200/80 space-y-2">
+                  <div className="font-semibold text-zinc-800 flex items-center gap-1.5">
+                    <Globe className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.75} />
+                    Directory & Privacy Consents
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-zinc-600 text-[11px]">
+                    <div className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                      <span>Directory Visibility:</span>
+                      <strong className="text-zinc-800">{selectedUser.directory_visibility_consent !== false ? 'Public' : 'Hidden'}</strong>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <MapPin className="w-3 h-3 text-sky-600" />
+                      <span>Globe Location:</span>
+                      <strong className="text-zinc-800">{selectedUser.location_visibility_consent ? 'Visible' : 'Masked'}</strong>
+                    </div>
+                  </div>
+                  {selectedUser.current_city && (
+                    <div className="text-[11px] text-zinc-500">
+                      City: <strong className="text-zinc-700">{selectedUser.current_city}</strong> · Timezone: <strong className="font-mono text-zinc-700">{selectedUser.timezone || 'Asia/Kolkata'}</strong>
+                    </div>
+                  )}
+                </div>
+
+                {/* Biography */}
+                {selectedUser.bio && (
+                  <div className="space-y-1">
+                    <div className="font-semibold text-zinc-700">Biography:</div>
+                    <p className="text-zinc-600 bg-zinc-50 p-3 rounded-lg border border-zinc-200 whitespace-pre-wrap">
+                      {selectedUser.bio}
+                    </p>
+                  </div>
+                )}
+
+                {/* Lifecycle Transition History (Append-Only) */}
+                <div className="space-y-2.5">
+                  <div className="font-semibold text-zinc-800 flex items-center gap-1.5">
+                    <History className="w-4 h-4 text-zinc-500" strokeWidth={1.75} />
+                    Lifecycle Transition Audit Trail (Append-Only)
+                  </div>
+                  {selectedUser.lifecycle_events.length === 0 ? (
+                    <div className="text-zinc-400 italic">No transition events recorded.</div>
+                  ) : (
+                    <div className="border border-zinc-200 rounded-xl divide-y divide-zinc-100 overflow-hidden">
+                      {selectedUser.lifecycle_events.map((ev) => (
+                        <div key={ev.id} className="p-3 bg-white text-[11px] space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono font-semibold text-zinc-900">{ev.event_type}</span>
+                            <span className="text-zinc-400 font-mono">
+                              {new Date(ev.created_at).toLocaleString()}
+                            </span>
+                          </div>
+                          <div className="text-zinc-600">
+                            Transition: <code className="font-mono bg-zinc-100 px-1 py-0.5 rounded">{ev.previous_status || 'NONE'}</code> &rarr;{' '}
+                            <code className="font-mono bg-zinc-100 px-1 py-0.5 rounded">{ev.new_status}</code>
+                          </div>
+                          {ev.trigger_reason && (
+                            <div className="text-zinc-500 italic">
+                              Reason: &quot;{ev.trigger_reason}&quot;
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-4 bg-zinc-50 border-t border-zinc-200 flex justify-end">
+                <Button variant="outline" size="sm" onClick={() => setSelectedUser(null)}>
+                  Close
+                </Button>
+              </div>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
+
+      {/* Suspend Confirmation Dialog */}
+      <Dialog open={!!suspendModalTarget} onOpenChange={(open) => !open && setSuspendModalTarget(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <div className="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-2">
+              <AlertTriangle className="w-5 h-5" strokeWidth={1.75} />
+            </div>
+            <DialogTitle className="text-center">Suspend User Account</DialogTitle>
+            <DialogDescription className="text-center text-xs">
+              Suspending revokes all database query access via Row Level Security (<code className="font-mono">account_status = &apos;SUSPENDED&apos;</code>).
+            </DialogDescription>
+          </DialogHeader>
+
+          {suspendModalTarget && (
+            <div className="space-y-3 mt-2 text-xs font-sans">
+              <div className="p-3 bg-red-50/70 rounded-xl border border-red-200 text-red-950 space-y-0.5">
+                <div>Target: <strong>{suspendModalTarget.full_name}</strong></div>
+                <div className="font-mono text-red-700">{suspendModalTarget.email}</div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-zinc-700">
+                  Documented Reason (Mandatory &ge; 5 characters):
+                </label>
+                <Textarea
+                  rows={3}
+                  placeholder="e.g. Disciplinary suspension pending university conduct committee review..."
+                  value={suspendReason}
+                  onChange={(e) => setSuspendReason(e.target.value)}
+                />
+              </div>
+
+              <DialogFooter className="mt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSuspendModalTarget(null)}
+                  disabled={suspendLoading}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="sm"
+                  disabled={suspendLoading || suspendReason.trim().length < 5}
+                  isLoading={suspendLoading}
+                  onClick={handleConfirmSuspend}
+                >
+                  Confirm Suspension
+                </Button>
+              </DialogFooter>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Reinstate Confirmation Dialog */}
+      <Dialog open={!!reinstateModalTarget} onOpenChange={(open) => !open && setReinstateModalTarget(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2">
+              <UserCheck className="w-5 h-5" strokeWidth={1.75} />
+            </div>
+            <DialogTitle className="text-center">Reinstate User Account</DialogTitle>
+            <DialogDescription className="text-center text-xs">
+              Reinstating restores active account status and RLS permissions (<code className="font-mono">account_status = &apos;ACTIVE&apos;</code>).
+            </DialogDescription>
+          </DialogHeader>
+
+          {reinstateModalTarget && (
+            <div className="space-y-3 mt-2 text-xs font-sans">
+              <div className="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200 text-emerald-950 space-y-0.5">
+                <div>Target: <strong>{reinstateModalTarget.full_name}</strong></div>
+                <div className="font-mono text-emerald-700">{reinstateModalTarget.email}</div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-zinc-700">
+                  Documented Reason (Mandatory &ge; 5 characters):
+                </label>
+                <Textarea
+                  rows={3}
+                  placeholder="e.g. Conduct review completed and cleared by Dean of Students..."
+                  value={reinstateReason}
+                  onChange={(e) => setReinstateReason(e.target.value)}
+                />
+              </div>
+
+              <DialogFooter className="mt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setReinstateModalTarget(null)}
+                  disabled={reinstateLoading}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  disabled={reinstateLoading || reinstateReason.trim().length < 5}
+                  isLoading={reinstateLoading}
+                  onClick={handleConfirmReinstate}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                >
+                  Confirm Reinstatement
+                </Button>
+              </DialogFooter>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+export default UserManagementTable;

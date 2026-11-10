@@ -1,0 +1,126 @@
+<USER_REQUEST>
+# JKLU CONNECT — Critical Stabilization Batch 3
+## Demo Credentials, Identity, Globe UI, Profile Design & Connection Permissions
+
+**Workspace:** `C:\Users\techs\.gemini\antigravity\scratch\Alumini`
+
+**Production:** `https://jklu-connect.pages.dev`
+
+**Hosted Supabase:** `uyqjpvqsqvipjkajigvn` — Mumbai
+
+This is a continuation of M8 and the previous stabilization batches. Inspect the current implementation and hosted database first. Do not repeat completed work unnecessarily. Fix actual defects and verify them in the browser.
+
+Use the screenshots and exact logo image attached to this task as the visual references.
+
+---
+
+# PRIORITY 0 — Make every demo account login correctly
+
+The uploaded `demo-credentials.local.md` does not reliably match the actual hosted Supabase passwords. Some accounts have `User Managed` instead of usable credentials.
+
+The latest execution report claims:
+- 10 Alumni.
+- 16 Students.
+- 1 Admin.
+
+Preserve these existing identities and records. First inspect the real hosted Auth accounts and reconcile them with the credentials file.
+
+### 1. Audit every account
+
+For every seeded account, retrieve and verify:
+- Auth UUID.
+- Email address.
+- Actual application role.
+- Associated profile.
+- Academic institute where applicable.
+- Alumni verification status where applicable.
+- Mentor profile and availability where applicable.
+- Account status.
+- Whether the identity is a synthetic account or an actual user account.
+
+Specifically:
+- Vikramaditya must be ALUMNI.
+- Aarav Sharma must be STUDENT.
+- Dr. Sunita Mehta must be the sole ADMIN.
+- Chirag must remain STUDENT.
+- No duplicate identities or conflicting profiles.
+
+Do not trust display labels or the contents of an outdated credentials file.
+
+### 2. Repair demo passwords
+
+For synthetic accounts only:
+1. Use the authorized Supabase Auth Admin API or Dashboard to reset passwords.
+2. Generate unique strong passwords for each account.
+3. Do not write passwords directly into database password-hash columns.
+4. Preserve existing Auth UUIDs, p
+<truncated 14808 bytes>
+changes.
+
+Test at minimum:
+- All demo account logins.
+- Student/Alumni/Admin role resolution.
+- Admin AAL2.
+- Real email verification.
+- Profile update persistence.
+- Mentor discovery.
+- Technical-domain filters.
+- Connection permission matrix.
+- Notification drawer.
+- Location privacy and globe updates.
+- Profile responsive layout.
+- Navigation and route protection.
+- RLS and database access.
+- Mentorship booking and availability.
+- Careers and referral workflows.
+
+Capture actual browser screenshots at:
+- 1440px desktop.
+- 768px tablet.
+- 390px mobile.
+- 375px mobile.
+
+Inspect actual visual evidence.
+
+### Deployment rules
+
+- $0 spending.
+- Supabase Free and Cloudflare Pages Free only.
+- Do not use collaborator Git remote.
+- Preserve `index.vanilla.html`.
+- Do not reset hosted Supabase.
+- Preserve existing real users and application records.
+- Keep RLS and AAL2 intact.
+- Additive migrations only.
+- No credentials or MFA secrets in source, logs, reports or deployment assets.
+
+Deploy only after critical checks pass.
+
+---
+
+# Final acceptance report
+
+Provide:
+1. Actual number of hosted Student accounts.
+2. Actual number of hosted Alumni accounts.
+3. Confirmation of exactly one authorized Admin.
+4. Number of accounts that passed real Supabase login.
+5. Failed login count.
+6. Admin AAL2 test result.
+7. Correct role verification for Vikram, Aarav and Chirag.
+8. Profile name persistence result.
+9. Student-to-Admin and Alumni-to-Admin connection test results.
+10. Email verification and expired-link recovery results.
+11. Technical-domain dropdown results for IET, IM and IOD.
+12. Actual logo and globe screenshots.
+13. Notification drawer screenshots.
+14. Exact files and migrations changed.
+15. Remaining defects.
+16. Deployment URL.
+17. Exact private path of `demo-credentials.local.md`, without revealing credentials.
+
+Do not claim 100% success unless the actual browser and hosted authentication tests support it.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-10T17:40:01+05:30.
+</ADDITIONAL_METADATA>

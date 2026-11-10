@@ -1,0 +1,616 @@
+<USER_REQUEST>
+# JKLU CONNECT — Critical Stabilization Batch 3
+## Demo Credentials, Identity, Globe UI, Profile Design & Connection Permissions
+
+**Workspace:** `C:\Users\techs\.gemini\antigravity\scratch\Alumini`
+
+**Production:** `https://jklu-connect.pages.dev`
+
+**Hosted Supabase:** `uyqjpvqsqvipjkajigvn` — Mumbai
+
+This is a continuation of M8 and the previous stabilization batches. Inspect the current implementation and hosted database first. Do not repeat completed work unnecessarily. Fix actual defects and verify them in the browser.
+
+Use the screenshots and exact logo image attached to this task as the visual references.
+
+---
+
+# PRIORITY 0 — Make every demo account login correctly
+
+The uploaded `demo-credentials.local.md` does not reliably match the actual hosted Supabase passwords. Some accounts have `User Managed` instead of usable credentials.
+
+The latest execution report claims:
+- 10 Alumni.
+- 16 Students.
+- 1 Admin.
+
+Preserve these existing identities and records. First inspect the real hosted Auth accounts and reconcile them with the credentials file.
+
+### 1. Audit every account
+
+For every seeded account, retrieve and verify:
+- Auth UUID.
+- Email address.
+- Actual application role.
+- Associated profile.
+- Academic institute where applicable.
+- Alumni verification status where applicable.
+- Mentor profile and availability where applicable.
+- Account status.
+- Whether the identity is a synthetic account or an actual user account.
+
+Specifically:
+- Vikramaditya must be ALUMNI.
+- Aarav Sharma must be STUDENT.
+- Dr. Sunita Mehta must be the sole ADMIN.
+- Chirag must remain STUDENT.
+- No duplicate identities or conflicting profiles.
+
+Do not trust display labels or the contents of an outdated credentials file.
+
+### 2. Repair demo passwords
+
+For synthetic accounts only:
+1. Use the authorized Supabase Auth Admin API or Dashboard to reset passwords.
+2. Generate unique strong passwords for each account.
+3. Do not write passwords directly into database password-hash columns.
+4. Preserve existing Auth UUIDs, profiles, mentor relationships, applications and notifications.
+5. Do not modify genuine user credentials.
+
+Maintain at least:
+- 10 working Student accounts.
+- 10 working Alumni accounts.
+- Exactly 1 authorized Admin account.
+
+The currently reported 16 Students and 10 Alumni should be retained if they are valid. Do not reduce these counts or duplicate accounts unnecessarily.
+
+### 3. Synthetic account email addresses
+
+Use realistic fictional names, but do not impersonate real people or use fabricated email identities on a university-controlled domain without authorization.
+
+For newly provisioned synthetic accounts:
+- Use reserved synthetic addresses under `example.com` or another suitable reserved example domain.
+- Provision them through the authorized Auth Admin API with the appropriate email-confirmed state for controlled evaluation.
+- Do not pretend that synthetic accounts passed actual Gmail verification.
+- Preserve real user emails such as the owner's existing account.
+
+### 4. Test every single account
+
+For every account:
+- Execute real `supabase.auth.signInWithPassword`.
+- Verify successful authentication.
+- Verify the returned Auth UUID.
+- Load the associated profile.
+- Verify the application role.
+- Verify the correct role dashboard.
+- Sign out.
+- Start a fresh session and log in again.
+
+Do not count database records, HTTP 200 responses, or password-hash inspection as successful login tests.
+
+### 5. Admin recovery
+
+Keep exactly one authorized Admin.
+
+- Reset the Admin password.
+- Revoke any previously exposed TOTP factor.
+- Enroll a fresh TOTP factor.
+- Verify initial password login reaches AAL1.
+- Verify TOTP challenge and successful AAL2 elevation.
+- Verify protected Admin RPCs and `/admin` access.
+
+Never bypass MFA.
+
+### 6. Private credential sheet
+
+Update:
+
+`demo-credentials.local.md`
+
+It must contain:
+- Admin login details and private MFA setup instructions.
+- At least 10 Student accounts.
+- At least 10 Alumni accounts.
+- Names, synthetic or authorized emails, passwords, roles and institutes.
+- Mentor topics for Alumni.
+- Account-specific notes where required.
+
+All 21+ accounts must have usable credentials. No `User Managed`, blank passwords or stale credentials.
+
+Verify `.gitignore` excludes this file.
+
+**Security rules:**
+- Passwords and MFA secrets must never appear in final reports, terminal logs, screenshots, public UI, frontend bundles or Git-tracked files.
+- Do not print passwords in Antigravity's final response.
+- Keep replacement credentials only in the Git-ignored local file.
+- Treat every password or TOTP secret exposed in previous uploaded reports as compromised and rotate it.
+
+Final response should give the file location, not its secrets.
+
+---
+
+# PRIORITY 1 — Use the exact logo image supplied by the user
+
+The first image attached to this task is the required JKLU emblem.
+
+The current logo presentation looks poor:
+- The emblem appears too small.
+- There is excessive white space around it.
+- There are small stray dark marks near the top of the supplied image.
+- It does not look properly balanced beside the JKLU CONNECT wordmark.
+
+### Requirements
+
+1. Use the exact user-supplied image as the source of truth.
+2. Do not download a different logo to replace it.
+3. Do not redraw it or generate a new emblem.
+4. Inspect its pixel dimensions, background, transparency and actual logo boundaries.
+5. Crop unnecessary empty canvas and clean only obvious stray artifacts outside the original emblem.
+6. Do not modify the emblem's actual shape, proportions or colors.
+7. Preserve the orange flame and blue lotus.
+8. Store the cleaned asset locally in the project.
+9. Use `object-fit: contain` and appropriate sizing.
+10. Make it crisp on high-density screens.
+
+### Placement
+
+Apply consistently to:
+- Navbar.
+- Footer.
+- Login page.
+- Registration page.
+- Forgot-password page.
+- Reset-password page.
+- Other relevant authentication screens.
+
+Do not place the emblem inside an unnecessary blue square badge or heavy decorative box.
+
+The emblem should have balanced spacing beside:
+
+**JKLU CONNECT**
+
+The university emblem must not be stretched or distorted.
+
+---
+
+# PRIORITY 2 — Remove the two unwanted globe overlay buttons
+
+The attached globe screenshot shows two UI overlays that the user does not want.
+
+Remove these two elements completely:
+
+1. **“Demonstration Network | Jaipur Base Hub”** top-left pill.
+2. **“Active Nodes: Jaipur, Bengaluru, Delhi, Hyderabad, Pune, Toronto, Singapore”** bottom pill.
+
+Do not replace them with another badge, pill, floating card, label or button.
+
+The globe must remain clean and immersive.
+
+### Preserve the actual Three.js globe
+
+Keep:
+- Existing real Three.js Earth.
+- Continents and oceans.
+- Rotation.
+- Drag-to-rotate interaction.
+- Orange concentric location markers.
+- Orange dotted/geodesic connection paths.
+- Smooth traveling pulse animations.
+- Responsive sizing.
+- Reduced-motion support.
+- WebGL cleanup.
+
+Do not replace it with an illustration or static image.
+
+### Locations to display
+
+Keep the requested geographic locations:
+- Jaipur.
+- Bengaluru.
+- Delhi.
+- Hyderabad.
+- Pune.
+- Toronto.
+- Singapore.
+
+These should appear as markers on the globe, not as a list below it.
+
+### Data-driven behavior
+
+The final implementation must support new visible Alumni locations:
+- When an Alumni adds a city and enables location visibility, the relevant city marker appears.
+- When a new Alumni shares an existing city, aggregate the count at that marker.
+- When a new city appears, add a marker and dotted orange arc.
+- When an Alumni changes their city, update the marker data.
+- When an Alumni disables location visibility, remove their contribution.
+
+Use city-level coordinates only.
+
+Never expose precise personal GPS coordinates, home addresses or hidden profile locations.
+
+### Demonstration data
+
+Preserve the existing synthetic Alumni locations and meaningful demo data.
+
+The seven displayed location nodes may be populated by seeded synthetic Alumni records, but they must be clearly marked internally as synthetic data.
+
+Do not claim that these are seven officially established university chapters or verified real-world Alumni populations.
+
+Keep the visual experience populated without the two unwanted overlay badges.
+
+---
+
+# PRIORITY 3 — Fix the three hero statistics and their UX layout
+
+The homepage must retain these three pieces of information:
+
+**100%**
+
+Verified Alumni
+
+**3 Institutes**
+
+IET • IM • IOD
+
+**Global**
+
+Alumni Network
+
+The current presentation looks cramped and visually unbalanced.
+
+### Redesign
+
+Present these as three carefully balanced KPI/stat blocks underneath the primary hero actions.
+
+Requirements:
+- Equal visual importance.
+- Consistent spacing.
+- Clean alignment.
+- Strong typographic hierarchy.
+- No overlapping text.
+- No awkward line breaks.
+- No oversized labels.
+- Use subtle separators or whitespace instead of heavy bordered cards.
+- Keep the existing white, navy and orange palette.
+
+### Truthful data
+
+Do not hard-code misleading statistics.
+
+- Show `100% Verified Alumni` only when the actual verified Alumni count equals the total Alumni count included in the calculation.
+- Otherwise show the real verified Alumni count or actual percentage.
+- `3 Institutes` should reflect IET, IM and IOD.
+- `Global Alumni Network` should remain a descriptive network label, not an unsupported statistical claim.
+
+Make the layout responsive at desktop, tablet and mobile widths.
+
+---
+
+# PRIORITY 4 — Premium profile name and identity presentation
+
+The supplied profile screenshot shows the name and badges visually crowded against the gradient banner and overlapping avatar.
+
+Redesign the profile header to look premium and intentional.
+
+### Required hierarchy
+
+1. Profile cover/banner.
+2. Avatar with correct overlap and spacing.
+3. Full name as the primary text element.
+4. Role badge.
+5. Verification/account status badge.
+6. Professional headline.
+7. Email and timezone metadata.
+
+### Specific design corrections
+
+- Do not place the user's name over the gradient banner in a way that harms readability.
+- Align the name cleanly beside or below the avatar.
+- Avoid badge collisions with the name.
+- Prevent the avatar from covering the name or profile controls.
+- Use premium typography and appropriate font weights.
+- Improve line height and responsive wrapping.
+- Ensure long names fit correctly on mobile.
+- Make status labels human-readable.
+
+Replace raw enum strings such as:
+
+`PENDING_ENROLMENT_VERIFICATION`
+
+with:
+
+`Enrollment verification pending`
+
+Keep role and verification status visually separate.
+
+### Profile edit persistence
+
+When a user changes their name:
+- Save to Supabase.
+- Update the canonical profile record.
+- Synchronize Auth metadata where the application requires it.
+- Invalidate the correct user/profile queries.
+- Update navbar and dashboard immediately.
+- Preserve the change after browser refresh and fresh login.
+
+Do not allow stale Auth metadata to overwrite the newer profile name.
+
+---
+
+# PRIORITY 5 — Student must not connect to Admin
+
+New business rule:
+
+**Students cannot initiate a connection with an Admin. Alumni may initiate a connection with an Admin.**
+
+Implement this rule across the UI and backend.
+
+### Student experience
+
+When a Student views an Admin profile:
+- Do not show an active Connect button.
+- Display a clear explanation if appropriate.
+- Do not allow a request to be submitted through a direct API call.
+
+### Alumni experience
+
+When an Alumni views an Admin profile:
+- Allow the normal connection-request workflow, subject to applicable consent and account policies.
+
+### Backend enforcement
+
+This is not just a frontend hiding rule.
+
+Inspect:
+- Connection request RPCs.
+- Connection request tables.
+- RLS policies.
+- Database triggers and constraints.
+- Blocked-user checks.
+- Existing request-state transitions.
+
+Implement server-side enforcement so that direct Supabase requests cannot bypass the restriction.
+
+Use a new additive migration only if needed.
+
+### Acceptance tests
+
+1. Student → Admin connection request: DENIED.
+2. Alumni → Admin connection request: ALLOWED.
+3. Student → Alumni connection request: ALLOWED according to existing rules.
+4. Alumni → Student connection request: Preserve existing approved behavior.
+5. Direct API attempt from Student → Admin: DENIED.
+6. Admin governance and audit functionality: unaffected.
+
+Do not weaken general networking security to implement this rule.
+
+---
+
+# PRIORITY 6 — Verify and repair profile identity
+
+The latest report claims:
+- Vikram is Alumni.
+- Aarav is Student.
+- Chirag is Student.
+- Profile name edits persist.
+- Session cache is cleared on logout.
+
+These claims must be tested again in actual browser sessions.
+
+### Required tests
+
+**Vikram**
+- Login.
+- Confirm role reads ALUMNI.
+- Confirm Alumni dashboard.
+- Confirm Alumni profile page.
+- Confirm approved mentor status.
+- Confirm directory discoverability.
+- Confirm mentor availability.
+
+**Chirag**
+- Login.
+- Confirm role reads STUDENT.
+- Confirm Student dashboard.
+- Edit profile name.
+- Refresh.
+- Log out and log in.
+- Confirm the name persists.
+- Discover Vikram as a mentor.
+
+**Aarav**
+- Confirm Student identity.
+- Confirm IET academic classification.
+- Confirm dashboard and directory access.
+
+Do not modify role labels without fixing the actual `public.users` identity and associated Auth/profile state.
+
+Do not create duplicate accounts to hide incorrect role associations.
+
+---
+
+# PRIORITY 7 — Email verification and expired-token recovery
+
+The previous report claims an AuthHashHandler and resend-recovery flow are implemented.
+
+Verify them with an actual email sent by Gmail SMTP.
+
+Test:
+1. New Student registration.
+2. New Alumni registration.
+3. Actual Gmail verification email.
+4. Clicking the real confirmation link.
+5. Successful confirmation in Supabase Auth.
+6. Redirect to production Cloudflare.
+7. Successful login with the correct role.
+
+Also deliberately test an expired token.
+
+The expired-token screen must:
+- Never be blank.
+- Display a clear expiration message.
+- Allow resending verification.
+- Have a 60-second cooldown or appropriate Supabase rate limiting.
+- Provide a sign-in link.
+- Avoid leaking account existence information.
+
+Handle Supabase auth hash fragments before route rendering.
+
+Do not count a simulated `otp_expired` HTTP 303 as successful verification.
+
+Verify password recovery too.
+
+---
+
+# PRIORITY 8 — Repair technical domains by institute
+
+The previous report says 21 domains were seeded:
+- IET: 8.
+- IM: 7.
+- IOD: 6.
+
+Verify that the actual hosted dropdown returns the correct options.
+
+The domain menu must be dynamic and grouped by institute.
+
+### IET
+- Backend Development.
+- Frontend Development.
+- AI and Machine Learning.
+- Cloud and DevOps.
+- Cybersecurity and Systems.
+- Mobile App Engineering.
+- Blockchain and Web3.
+- Data Engineering and Analytics.
+
+### IM
+- Product Strategy and Management.
+- Financial Modeling and Fintech.
+- Digital Marketing and Growth.
+- Supply Chain and Operations.
+- Business Analytics and BI.
+- Human Capital and Talent.
+- Venture Capital and Entrepreneurship.
+
+### IOD
+- UI/UX and Interaction Design.
+- Design Systems and Architecture.
+- Industrial and Product Design.
+- Visual Communication and Branding.
+- Spatial and Exhibition Design.
+- Motion Graphics and Animation.
+
+Test:
+- Each dropdown loads.
+- The correct domains appear for the selected institute.
+- Search works.
+- No blank dropdowns.
+- No unrelated domains appear.
+- Empty states are understandable.
+- Mentor discovery finds Vikram and other valid mentor accounts.
+
+Do not display skills as available mentor supply unless relevant mentor profiles actually exist.
+
+---
+
+# PRIORITY 9 — Admin navigation and notification UI
+
+### Admin Console visibility
+
+- Remove all Administrative Console links and shortcuts for Students.
+- Remove all Administrative Console links and shortcuts for Alumni.
+- Show Admin navigation only for the authorized Admin account.
+- Keep direct `/admin` route guards and database permissions.
+- Non-Admin direct access must remain denied.
+
+### Notification drawer
+
+Verify the previous portal/spacing fixes in the actual browser.
+
+The notification drawer must:
+- Render above the entire app.
+- Have a stable header.
+- Keep All and Unread tabs aligned.
+- Have a clear close button.
+- Use a properly scrollable notification list.
+- Handle long text without overlap.
+- Display meaningful empty states.
+- Keep unread counts correct.
+- Support mark-read and mark-all-read.
+- Clear stale notification state on account switching.
+- Respect recipient isolation and RLS.
+
+Test desktop, tablet and mobile.
+
+---
+
+# PRIORITY 10 — Full-system regression and deployment
+
+Do not repeat work that is already verified. Re-run relevant tests after the new code changes.
+
+Test at minimum:
+- All demo account logins.
+- Student/Alumni/Admin role resolution.
+- Admin AAL2.
+- Real email verification.
+- Profile update persistence.
+- Mentor discovery.
+- Technical-domain filters.
+- Connection permission matrix.
+- Notification drawer.
+- Location privacy and globe updates.
+- Profile responsive layout.
+- Navigation and route protection.
+- RLS and database access.
+- Mentorship booking and availability.
+- Careers and referral workflows.
+
+Capture actual browser screenshots at:
+- 1440px desktop.
+- 768px tablet.
+- 390px mobile.
+- 375px mobile.
+
+Inspect actual visual evidence.
+
+### Deployment rules
+
+- $0 spending.
+- Supabase Free and Cloudflare Pages Free only.
+- Do not use collaborator Git remote.
+- Preserve `index.vanilla.html`.
+- Do not reset hosted Supabase.
+- Preserve existing real users and application records.
+- Keep RLS and AAL2 intact.
+- Additive migrations only.
+- No credentials or MFA secrets in source, logs, reports or deployment assets.
+
+Deploy only after critical checks pass.
+
+---
+
+# Final acceptance report
+
+Provide:
+1. Actual number of hosted Student accounts.
+2. Actual number of hosted Alumni accounts.
+3. Confirmation of exactly one authorized Admin.
+4. Number of accounts that passed real Supabase login.
+5. Failed login count.
+6. Admin AAL2 test result.
+7. Correct role verification for Vikram, Aarav and Chirag.
+8. Profile name persistence result.
+9. Student-to-Admin and Alumni-to-Admin connection test results.
+10. Email verification and expired-link recovery results.
+11. Technical-domain dropdown results for IET, IM and IOD.
+12. Actual logo and globe screenshots.
+13. Notification drawer screenshots.
+14. Exact files and migrations changed.
+15. Remaining defects.
+16. Deployment URL.
+17. Exact private path of `demo-credentials.local.md`, without revealing credentials.
+
+Do not claim 100% success unless the actual browser and hosted authentication tests support it.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-10T17:40:01+05:30.
+</ADDITIONAL_METADATA>
