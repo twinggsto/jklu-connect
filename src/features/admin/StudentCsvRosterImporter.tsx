@@ -112,12 +112,12 @@ export const StudentCsvRosterImporter: React.FC<{ onImportSuccess?: () => void }
     const map: Record<string, number> = {};
     headers.forEach((h, idx) => {
       const lower = h.toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (['fullname', 'name', 'studentname'].includes(lower)) map.fullName = idx;
+      if (['fullname', 'name', 'studentname', 'studentfullname'].includes(lower)) map.fullName = idx;
       else if (['officialemail', 'institutionalemail', 'email', 'studentemail'].includes(lower)) map.officialEmail = idx;
       else if (['rollnumber', 'rollno', 'roll', 'enrollmentno', 'id'].includes(lower)) map.rollNumber = idx;
-      else if (['institute', 'institutecode', 'school', 'faculty'].includes(lower)) map.instituteCode = idx;
+      else if (['institute', 'institutecode', 'school', 'faculty', 'programmecode', 'programme', 'program', 'programmcode'].includes(lower)) map.instituteCode = idx;
       else if (['currentsemester', 'semester', 'sem'].includes(lower)) map.currentSemester = idx;
-      else if (['admissionyear', 'cohort', 'batch', 'year'].includes(lower)) map.admissionYear = idx;
+      else if (['admissionyear', 'cohort', 'batch', 'year', 'graduationyear', 'expectedgraduation'].includes(lower)) map.admissionYear = idx;
     });
     return map;
   };
@@ -131,6 +131,16 @@ export const StudentCsvRosterImporter: React.FC<{ onImportSuccess?: () => void }
       const officialEmail = map.officialEmail !== undefined ? (row[map.officialEmail] || '').toLowerCase() : '';
       const rollNumber = map.rollNumber !== undefined ? (row[map.rollNumber] || '').toUpperCase() : '';
       let instituteCode = map.instituteCode !== undefined ? (row[map.instituteCode] || '').toUpperCase() : '';
+
+      // Normalize common display labels to canonical codes
+      if (instituteCode.includes('ENGINEERING') || instituteCode.startsWith('IET')) {
+        instituteCode = 'IET';
+      } else if (instituteCode.includes('MANAGEMENT') || instituteCode.startsWith('IM')) {
+        instituteCode = 'IM';
+      } else if (instituteCode.includes('DESIGN') || instituteCode.startsWith('IOD')) {
+        instituteCode = 'IOD';
+      }
+
       const currentSemester = map.currentSemester !== undefined ? parseInt(row[map.currentSemester] || '1', 10) : 1;
       const admissionYear = map.admissionYear !== undefined ? parseInt(row[map.admissionYear] || `${new Date().getFullYear()}`, 10) : new Date().getFullYear();
 

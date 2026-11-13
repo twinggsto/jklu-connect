@@ -84,6 +84,9 @@ export const UserManagementTable: React.FC = () => {
   const [verifyRollNumber, setVerifyRollNumber] = useState('');
   const [verifyProgrammeId, setVerifyProgrammeId] = useState('');
   const [verifySemester, setVerifySemester] = useState(1);
+  const [verificationMode, setVerificationMode] = useState<'ROSTER' | 'MANUAL_ADMIN'>('ROSTER');
+  const [manualConfirmed, setManualConfirmed] = useState(false);
+  const [verifyErrorDiag, setVerifyErrorDiag] = useState<{ message: string; code?: string; details?: string; correlationId: string } | null>(null);
   const [verifyLoading, setVerifyLoading] = useState(false);
 
   useEffect(() => {
@@ -175,13 +178,26 @@ export const UserManagementTable: React.FC = () => {
     setVerifyTarget(student);
     setVerifyDecision(decision);
     setVerifyReason('');
-    setVerifyRollNumber(matchedRoster?.roll_number || student.student_enrolments?.[0]?.roll_number || '');
-    setVerifyProgrammeId(
-      matchedRoster?.academic_programmes?.id ||
-        programmes[0]?.id ||
-        '20000000-0000-4000-a000-000000000001'
-    );
-    setVerifySemester(matchedRoster?.current_semester || student.student_enrolments?.[0]?.current_semester || 1);
+    setVerifyErrorDiag(null);
+    setManualConfirmed(false);
+
+    if (matchedRoster) {
+      setVerificationMode('ROSTER');
+      setVerifyRollNumber(matchedRoster.roll_number || '');
+      setVerifyProgrammeId(
+        matchedRoster.academic_programmes?.id ||
+          programmes[0]?.id ||
+          '20000000-0000-4000-a000-000000000001'
+      );
+      setVerifySemester(matchedRoster.current_semester || 1);
+    } else {
+      setVerificationMode('MANUAL_ADMIN');
+      setVerifyRollNumber(student.student_enrolments?.[0]?.roll_number || '');
+      setVerifyProgrammeId(
+        programmes[0]?.id || '20000000-0000-4000-a000-000000000001'
+      );
+      setVerifySemester(student.student_enrolments?.[0]?.current_semester || 1);
+    }
   };
 
   const handleConfirmStudentVerify = async () => {
@@ -191,12 +207,33 @@ export const UserManagementTable: React.FC = () => {
       return;
     }
 
+    if (verifyDecision === 'APPROVE') {
+      if (verificationMode === 'ROSTER') {
+        const hasMatch = (verifyTarget.matching_roster_records && verifyTarget.matching_roster_records.length > 0);
+        if (!hasMatch) {
+          toast.error('No matching record in uploaded roster. Please select "Manual Verification" or upload a roster first.');
+          return;
+        }
+      } else if (verificationMode === 'MANUAL_ADMIN') {
+        if (!verifyRollNumber.trim()) {
+          toast.error('Roll Number is mandatory for manual student verification.');
+          return;
+        }
+        if (!manualConfirmed) {
+          toast.error('Please check the confirmation box indicating independent verification of academic records.');
+          return;
+        }
+      }
+    }
+
     setVerifyLoading(true);
+    setVerifyErrorDiag(null);
     try {
       await verifyStudentEnrolment({
         studentId: verifyTarget.id,
         decision: verifyDecision,
         reason: verifyReason.trim(),
+        verificationSource: verificationMode,
         rollNumber: verifyRollNumber.trim() || undefined,
         programmeId: verifyProgrammeId || undefined,
         semester: verifySemester || 1,
@@ -211,12 +248,19 @@ export const UserManagementTable: React.FC = () => {
       toast.success(`Successfully ${actionWord} ${verifyTarget.full_name}.`);
       setVerifyTarget(null);
       setVerifyReason('');
+      setManualConfirmed(false);
       await loadUsers();
       if (selectedUser?.id === verifyTarget.id) {
         await handleOpenDetails(verifyTarget.id);
       }
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : 'Verification action failed');
+    } catch (err: any) {
+      const diag = err?.diagnostic;
+      if (diag) {
+        setVerifyErrorDiag(diag);
+        toast.error(diag.message);
+      } else {
+        toast.error(err instanceof Error ? err.message : 'Verification action failed');
+      }
     } finally {
       setVerifyLoading(false);
     }
@@ -991,61 +1035,198 @@ export const UserManagementTable: React.FC = () => {
 
           {verifyTarget && (
             <div className="space-y-3 mt-2 text-xs font-sans">
-              <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200 space-y-0.5">
-                <div>
-                  Student: <strong>{verifyTarget.full_name}</strong>
+              {/* Student Identity & Email Status Header */}
+              <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    Student: <strong>{verifyTarget.full_name}</strong>
+                  </div>
+                  {verifyTarget.email_verified_at ? (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                      Email Confirmed
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                      <AlertTriangle className="w-3 h-3 text-amber-600" />
+                      Email Not Confirmed
+                    </span>
+                  )}
                 </div>
                 <div className="font-mono text-zinc-600">{verifyTarget.email}</div>
               </div>
 
+              {/* Mode Selection & Details (Approval Mode) */}
               {verifyDecision === 'APPROVE' && (
-                <div className="space-y-2.5 p-3 bg-emerald-50/40 rounded-xl border border-emerald-200/70">
-                  <div>
-                    <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
-                      Academic Institute / Programme:
-                    </label>
-                    <select
-                      value={verifyProgrammeId}
-                      onChange={(e) => setVerifyProgrammeId(e.target.value)}
-                      className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                <div className="space-y-3">
+                  {/* Two Verification Modes Toggle */}
+                  <div className="flex rounded-lg border border-zinc-200 p-1 bg-zinc-100 gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setVerificationMode('ROSTER')}
+                      className={`flex-1 py-1.5 px-2 rounded-md text-xs font-medium transition-all ${
+                        verificationMode === 'ROSTER'
+                          ? 'bg-white text-zinc-900 shadow-sm border border-zinc-200 font-semibold'
+                          : 'text-zinc-600 hover:text-zinc-900'
+                      }`}
                     >
-                      {programmes.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.code} — {p.name}
-                        </option>
-                      ))}
-                    </select>
+                      Mode A: Official Roster Match
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVerificationMode('MANUAL_ADMIN')}
+                      className={`flex-1 py-1.5 px-2 rounded-md text-xs font-medium transition-all ${
+                        verificationMode === 'MANUAL_ADMIN'
+                          ? 'bg-white text-zinc-900 shadow-sm border border-zinc-200 font-semibold'
+                          : 'text-zinc-600 hover:text-zinc-900'
+                      }`}
+                    >
+                      Mode B: Manual Verification
+                    </button>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
-                        Roll Number:
-                      </label>
-                      <input
-                        type="text"
-                        value={verifyRollNumber}
-                        onChange={(e) => setVerifyRollNumber(e.target.value)}
-                        placeholder="e.g. 2024BTECH001"
-                        className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-emerald-600"
-                      />
+
+                  {/* MODE A: Official Uploaded Roster Match */}
+                  {verificationMode === 'ROSTER' && (
+                    <div className="space-y-2.5">
+                      {verifyTarget.matching_roster_records && verifyTarget.matching_roster_records.length > 0 ? (
+                        <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-200 space-y-2">
+                          <div className="flex items-center gap-1.5 text-blue-900 font-semibold text-[11px]">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                            Official Institutional Roster Record Found
+                          </div>
+                          <div className="grid grid-cols-2 gap-2 text-[11px] text-zinc-700 bg-white/70 p-2.5 rounded-lg border border-blue-100">
+                            <div>
+                              <span className="text-zinc-500 block">Roll Number:</span>
+                              <strong className="font-mono text-zinc-900">
+                                {verifyTarget.matching_roster_records[0].roll_number}
+                              </strong>
+                            </div>
+                            <div>
+                              <span className="text-zinc-500 block">Semester:</span>
+                              <strong className="font-mono text-zinc-900">
+                                Semester {verifyTarget.matching_roster_records[0].current_semester}
+                              </strong>
+                            </div>
+                            <div className="col-span-2">
+                              <span className="text-zinc-500 block">Programme / Institute:</span>
+                              <strong className="text-zinc-900">
+                                {verifyTarget.matching_roster_records[0].academic_programmes?.code} —{' '}
+                                {verifyTarget.matching_roster_records[0].academic_programmes?.name ||
+                                  'Institute of Engineering & Technology'}
+                              </strong>
+                            </div>
+                          </div>
+                          <p className="text-[10px] text-blue-800">
+                            Source: Official Registrar Roster. Approving will link this account to the pre-enrolled roster record.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 space-y-2">
+                          <div className="flex items-center gap-1.5 text-amber-900 font-semibold text-[11px]">
+                            <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                            No Matching Roster Record Found
+                          </div>
+                          <p className="text-[11px] text-amber-800 leading-relaxed">
+                            No pre-enrolled roster record was found for{' '}
+                            <code className="font-mono text-xs">{verifyTarget.email}</code>. You can switch to
+                            <strong> Manual Verification</strong> to approve this student with independently checked academic details.
+                          </p>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setVerificationMode('MANUAL_ADMIN')}
+                            className="w-full text-xs bg-white hover:bg-amber-100/50 text-amber-900 border-amber-300"
+                          >
+                            Switch to Mode B: Manual Verification
+                          </Button>
+                        </div>
+                      )}
                     </div>
-                    <div>
-                      <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
-                        Semester:
+                  )}
+
+                  {/* MODE B: Manual Academic Information Entry */}
+                  {verificationMode === 'MANUAL_ADMIN' && (
+                    <div className="space-y-2.5 p-3 bg-emerald-50/40 rounded-xl border border-emerald-200/70">
+                      <div className="text-[11px] text-emerald-900 font-medium">
+                        Manual verification allows independent approval when a student is not present in the roster. Verification source will be recorded as <code className="font-mono font-semibold">MANUAL_ADMIN</code>.
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
+                          Academic Institute / Programme:
+                        </label>
+                        <select
+                          value={verifyProgrammeId}
+                          onChange={(e) => setVerifyProgrammeId(e.target.value)}
+                          className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                        >
+                          {programmes.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.code} — {p.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
+                            Roll Number:
+                          </label>
+                          <input
+                            type="text"
+                            value={verifyRollNumber}
+                            onChange={(e) => setVerifyRollNumber(e.target.value.toUpperCase())}
+                            placeholder="e.g. 2024BTECH251"
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
+                            Semester:
+                          </label>
+                          <input
+                            type="number"
+                            min={1}
+                            max={10}
+                            value={verifySemester}
+                            onChange={(e) => setVerifySemester(Number(e.target.value) || 1)}
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Explicit Manual Verification Confirmation Checkbox */}
+                      <label className="flex items-start gap-2 pt-1 text-[11px] text-zinc-800 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={manualConfirmed}
+                          onChange={(e) => setManualConfirmed(e.target.checked)}
+                          className="mt-0.5 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500"
+                        />
+                        <span>
+                          <strong>I confirm:</strong> I have independently verified these academic details against authorized institutional records.
+                        </span>
                       </label>
-                      <input
-                        type="number"
-                        min={1}
-                        max={10}
-                        value={verifySemester}
-                        onChange={(e) => setVerifySemester(Number(e.target.value) || 1)}
-                        className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-emerald-600"
-                      />
                     </div>
+                  )}
+                </div>
+              )}
+
+              {/* Detailed Error Diagnostic Banner */}
+              {verifyErrorDiag && (
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl space-y-1">
+                  <div className="flex items-center gap-1.5 text-rose-900 font-semibold text-xs">
+                    <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                    <span>{verifyErrorDiag.message}</span>
+                  </div>
+                  <div className="text-[10px] text-rose-700 font-mono">
+                    Reference ID: {verifyErrorDiag.correlationId}
+                    {verifyErrorDiag.code ? ` • Code: ${verifyErrorDiag.code}` : ''}
                   </div>
                 </div>
               )}
 
+              {/* Administrative Reason */}
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-zinc-700">
                   Administrative Reason / Message (Mandatory &ge; 5 characters):
@@ -1078,7 +1259,16 @@ export const UserManagementTable: React.FC = () => {
                   type="button"
                   variant="primary"
                   size="sm"
-                  disabled={verifyLoading || verifyReason.trim().length < 5}
+                  disabled={
+                    verifyLoading ||
+                    verifyReason.trim().length < 5 ||
+                    (verifyDecision === 'APPROVE' &&
+                      verificationMode === 'ROSTER' &&
+                      !(verifyTarget.matching_roster_records && verifyTarget.matching_roster_records.length > 0)) ||
+                    (verifyDecision === 'APPROVE' &&
+                      verificationMode === 'MANUAL_ADMIN' &&
+                      (!manualConfirmed || !verifyRollNumber.trim()))
+                  }
                   isLoading={verifyLoading}
                   onClick={handleConfirmStudentVerify}
                   className={

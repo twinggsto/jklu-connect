@@ -67,6 +67,8 @@ export interface AdminUserDetails extends AdminUserListItem {
     is_institutionally_verified: boolean;
     current_semester: number;
     user_id: string | null;
+    verification_source?: 'ROSTER' | 'MANUAL_ADMIN';
+    verification_reason?: string | null;
     academic_programmes?: {
       id: string;
       name: string;
@@ -128,6 +130,8 @@ export interface InstitutionalEnrolmentItem {
   current_semester: number;
   enrolment_status: string;
   is_institutionally_verified: boolean;
+  verification_source?: 'ROSTER' | 'MANUAL_ADMIN';
+  verification_reason?: string | null;
   verified_at: string | null;
   created_at: string;
   academic_programmes?: {

@@ -14,6 +14,101 @@ import type {
   AccountStatus,
 } from '../types/admin';
 
+export interface AdminErrorDiagnostic {
+  message: string;
+  details?: string;
+  code?: string;
+  correlationId: string;
+}
+
+export function extractAdminError(err: unknown, defaultMessage: string): AdminErrorDiagnostic {
+  const correlationId = 'ERR-' + Math.random().toString(36).substring(2, 9).toUpperCase();
+  console.error(`[AdminAction][${correlationId}] Backend error:`, err);
+
+  if (!err) {
+    return { message: defaultMessage, correlationId };
+  }
+
+  const pgErr = err as any;
+  const rawMessage: string = pgErr.message || (err instanceof Error ? err.message : String(err));
+  const code: string = pgErr.code || '';
+  const details: string = pgErr.details || '';
+  const hint: string = pgErr.hint || '';
+
+  // Friendly human mappings for recognised database exceptions
+  if (rawMessage.includes('UNAUTHORIZED') || rawMessage.includes('Administrator role with AAL2 MFA') || code === '42501') {
+    return {
+      message: 'Administrator MFA verification (AAL2) required. Please complete your MFA challenge before verifying students.',
+      code,
+      details,
+      correlationId,
+    };
+  }
+  if (rawMessage.includes('EMAIL_NOT_CONFIRMED') || code === 'P0003') {
+    return {
+      message: 'Student institutional email is not confirmed. Email verification must complete before enrollment approval.',
+      code,
+      details,
+      correlationId,
+    };
+  }
+  if (rawMessage.includes('DUPLICATE_ROLL_NUMBER') || code === '23505' || rawMessage.includes('uq_active_student_enrolment')) {
+    return {
+      message: 'Roll number is already assigned to another student account. Each student must have a unique roll number.',
+      code,
+      details,
+      correlationId,
+    };
+  }
+  if (rawMessage.includes('NO_ROSTER_MATCH') || code === 'P0004') {
+    return {
+      message: 'No matching roster record found. The student could not be matched with the uploaded institutional roster.',
+      code,
+      details,
+      correlationId,
+    };
+  }
+  if (rawMessage.includes('REASON_REQUIRED')) {
+    return {
+      message: 'A documented administrative reason of at least 5 characters is required.',
+      code,
+      details,
+      correlationId,
+    };
+  }
+  if (rawMessage.includes('STUDENT_NOT_FOUND') || code === 'P0002') {
+    return {
+      message: 'Student user record could not be found.',
+      code,
+      details,
+      correlationId,
+    };
+  }
+  if (rawMessage.includes('INVALID_PROGRAMME')) {
+    return {
+      message: 'Selected academic programme is invalid or not found in the institution catalog.',
+      code,
+      details,
+      correlationId,
+    };
+  }
+  if (rawMessage.includes('ROLL_NUMBER_REQUIRED')) {
+    return {
+      message: 'Roll number is required for manual student verification.',
+      code,
+      details,
+      correlationId,
+    };
+  }
+
+  return {
+    message: rawMessage || defaultMessage,
+    code,
+    details: details || hint,
+    correlationId,
+  };
+}
+
 export const useAdmin = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -200,7 +295,7 @@ export const useAdmin = () => {
           .maybeSingle(),
         supabase
           .from('student_enrolments')
-          .select('id, user_id, roll_number, official_email, is_institutionally_verified, current_semester, academic_programmes(id, name, code)')
+          .select('id, user_id, roll_number, official_email, is_institutionally_verified, current_semester, verification_source, verification_reason, academic_programmes(id, name, code)')
           .or(`user_id.eq.${userId},official_email.ilike.${(user as any).email}`),
       ]);
 
@@ -429,6 +524,7 @@ export const useAdmin = () => {
     studentId: string;
     decision: 'APPROVE' | 'REJECT' | 'REQUEST_CORRECTION';
     reason: string;
+    verificationSource?: 'ROSTER' | 'MANUAL_ADMIN';
     rollNumber?: string;
     programmeId?: string;
     semester?: number;
@@ -443,13 +539,16 @@ export const useAdmin = () => {
         p_roll_number: params.rollNumber?.trim() || null,
         p_programme_id: params.programmeId || null,
         p_semester: params.semester || null,
+        p_verification_source: params.verificationSource || 'MANUAL_ADMIN',
       });
       if (rpcErr) throw rpcErr;
       return true;
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to process student enrollment verification';
-      setError(msg);
-      throw new Error(msg);
+      const diag = extractAdminError(err, 'Failed to process student enrollment verification');
+      setError(diag.message);
+      const customErr = new Error(diag.message) as any;
+      customErr.diagnostic = diag;
+      throw customErr;
     } finally {
       setLoading(false);
     }
