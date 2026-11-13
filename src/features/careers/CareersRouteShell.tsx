@@ -4,6 +4,7 @@
 // ============================================================================
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Briefcase,
   Search,
@@ -66,8 +67,47 @@ export const CareersRouteShell: React.FC = () => {
   const isAlumni = profile?.role === 'ALUMNI';
   const isAdmin = profile?.role === 'ADMIN';
 
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const resolveTabFromParam = useCallback((param: string | null): ActiveTab | null => {
+    if (!param) return null;
+    const p = param.toLowerCase();
+    if (p === 'applications' || p === 'received_applications' || p === 'applications_received' || p === 'my_applications') {
+      return isAlumni ? 'APPLICATIONS_RECEIVED' : isStudent ? 'MY_APPLICATIONS' : null;
+    }
+    if (p === 'referrals' || p === 'received_referrals' || p === 'referrals_received' || p === 'my_referrals') {
+      return isAlumni ? 'REFERRALS_RECEIVED' : isStudent ? 'MY_REFERRALS' : null;
+    }
+    if (p === 'postings' || p === 'my_postings') {
+      return isAlumni ? 'MY_POSTINGS' : null;
+    }
+    if (p === 'moderation' && isAdmin) {
+      return 'MODERATION';
+    }
+    if (p === 'discover') {
+      return 'DISCOVER';
+    }
+    return null;
+  }, [isAlumni, isStudent, isAdmin]);
+
   // Navigation tab
-  const [activeTab, setActiveTab] = useState<ActiveTab>(() => (profile?.role === 'ADMIN' ? 'MODERATION' : 'DISCOVER'));
+  const [activeTab, setActiveTabState] = useState<ActiveTab>(() => {
+    const resolved = resolveTabFromParam(searchParams.get('tab'));
+    if (resolved) return resolved;
+    return profile?.role === 'ADMIN' ? 'MODERATION' : 'DISCOVER';
+  });
+
+  useEffect(() => {
+    const resolved = resolveTabFromParam(searchParams.get('tab'));
+    if (resolved) {
+      setActiveTabState(resolved);
+    }
+  }, [searchParams, resolveTabFromParam]);
+
+  const setActiveTab = (tab: ActiveTab) => {
+    setActiveTabState(tab);
+    setSearchParams({ tab: tab.toLowerCase() }, { replace: true });
+  };
 
   // Discover state
   const [opportunities, setOpportunities] = useState<Opportunity[]>([]);
@@ -161,16 +201,12 @@ export const CareersRouteShell: React.FC = () => {
   }, [isAlumni, isAdmin, loadMyCreatedOpportunities, loadIncomingReferrals, loadApplicationsForOpportunity]);
 
   useEffect(() => {
-    if (activeTab === 'MY_APPLICATIONS' || activeTab === 'MY_REFERRALS') {
+    if (isStudent) {
       fetchStudentData();
-    } else if (
-      activeTab === 'MY_POSTINGS' ||
-      activeTab === 'APPLICATIONS_RECEIVED' ||
-      activeTab === 'REFERRALS_RECEIVED'
-    ) {
+    } else if (isAlumni) {
       fetchAlumniData();
     }
-  }, [activeTab, fetchStudentData, fetchAlumniData]);
+  }, [isStudent, isAlumni, activeTab, fetchStudentData, fetchAlumniData]);
 
   // Resume download handler
   const handleDownloadResume = async (path: string) => {
@@ -316,8 +352,8 @@ export const CareersRouteShell: React.FC = () => {
               onClick={() => setActiveTab('DISCOVER')}
               className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 activeTab === 'DISCOVER'
-                  ? 'bg-primary-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-[#D94E28] text-white shadow-sm'
+                  : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100'
               }`}
             >
               <Briefcase className="w-3.5 h-3.5" />
@@ -330,8 +366,8 @@ export const CareersRouteShell: React.FC = () => {
                   onClick={() => setActiveTab('MY_APPLICATIONS')}
                   className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     activeTab === 'MY_APPLICATIONS'
-                      ? 'bg-primary-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      ? 'bg-[#D94E28] text-white shadow-sm'
+                      : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100'
                   }`}
                 >
                   <Send className="w-3.5 h-3.5" />
@@ -341,8 +377,8 @@ export const CareersRouteShell: React.FC = () => {
                   onClick={() => setActiveTab('MY_REFERRALS')}
                   className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     activeTab === 'MY_REFERRALS'
-                      ? 'bg-primary-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      ? 'bg-[#D94E28] text-white shadow-sm'
+                      : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100'
                   }`}
                 >
                   <UserCheck className="w-3.5 h-3.5" />
@@ -357,8 +393,8 @@ export const CareersRouteShell: React.FC = () => {
                   onClick={() => setActiveTab('MY_POSTINGS')}
                   className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     activeTab === 'MY_POSTINGS'
-                      ? 'bg-primary-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      ? 'bg-[#D94E28] text-white shadow-sm'
+                      : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100'
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
@@ -368,8 +404,8 @@ export const CareersRouteShell: React.FC = () => {
                   onClick={() => setActiveTab('APPLICATIONS_RECEIVED')}
                   className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     activeTab === 'APPLICATIONS_RECEIVED'
-                      ? 'bg-primary-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      ? 'bg-[#D94E28] text-white shadow-sm'
+                      : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100'
                   }`}
                 >
                   <Send className="w-3.5 h-3.5" />
@@ -379,8 +415,8 @@ export const CareersRouteShell: React.FC = () => {
                   onClick={() => setActiveTab('REFERRALS_RECEIVED')}
                   className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                     activeTab === 'REFERRALS_RECEIVED'
-                      ? 'bg-primary-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      ? 'bg-[#D94E28] text-white shadow-sm'
+                      : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100'
                   }`}
                 >
                   <UserCheck className="w-3.5 h-3.5" />
@@ -435,7 +471,7 @@ export const CareersRouteShell: React.FC = () => {
           {/* Opportunities Grid */}
           {loadingOpps ? (
             <div className="flex items-center justify-center p-12 bg-white rounded-xl border border-slate-200">
-              <Loader2 className="w-6 h-6 animate-spin text-primary-600" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#D94E28]" />
             </div>
           ) : opportunities.length === 0 ? (
             <div className="text-center p-12 bg-white rounded-xl border border-slate-200 space-y-3">

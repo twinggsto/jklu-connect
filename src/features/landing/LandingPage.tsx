@@ -22,15 +22,9 @@ export const LandingPage: React.FC = () => {
   useEffect(() => {
     async function loadStats() {
       try {
-        const { data: alumni } = await supabase
-          .from('users')
-          .select('id, account_status')
-          .eq('role', 'ALUMNI');
-
-        if (alumni && alumni.length > 0) {
-          const verifiedCount = alumni.filter(a => a.account_status === 'ACTIVE').length;
-          const pct = Math.round((verifiedCount / alumni.length) * 100);
-          setVerifiedAlumniRatio(`${pct}%`);
+        const { data, error } = await supabase.rpc('get_public_landing_stats');
+        if (!error && data && (data as any).verified_alumni_ratio) {
+          setVerifiedAlumniRatio((data as any).verified_alumni_ratio);
         }
       } catch {
         // Graceful default

@@ -90,8 +90,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       onClose();
     } catch (err: any) {
       console.error('Session booking error:', err);
-      if (err.code === '23P01' || err.message?.includes('SCHEDULE_COLLISION')) {
-        setErrorMsg('Schedule collision: Selected time slot or its 15-minute buffer is already booked.');
+      if (
+        err.code === '23P01' ||
+        err.message?.includes('SLOT_UNAVAILABLE') ||
+        err.message?.includes('SCHEDULE_COLLISION')
+      ) {
+        setErrorMsg('This time slot has already been booked. Please choose another time.');
+        setSelectedSlot(null);
+        // Refresh available slots automatically
+        if (request) {
+          getAvailableSlots(request.mentor_id, targetDateStr)
+            .then(res => setSlots(res))
+            .catch(() => {});
+        }
       } else if (err.message?.includes('STUDENT_BOOKING_CAP_EXCEEDED')) {
         setErrorMsg('Booking limit reached: You cannot hold more than 2 active sessions simultaneously.');
       } else if (err.message?.includes('MENTOR_CAPACITY_EXCEEDED')) {

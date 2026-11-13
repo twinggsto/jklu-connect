@@ -3,7 +3,7 @@
 // File: src/features/careers/ReferralRequestModal.tsx
 // ============================================================================
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { UploadCloud, FileText, UserCheck, Loader2, Shield } from 'lucide-react';
 import {
   Sheet,
@@ -15,7 +15,14 @@ import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Textarea } from '../../components/ui/Textarea';
 import { Opportunity } from '../../types/careers';
+import { supabase } from '../../lib/supabase';
 import { toast } from 'sonner';
+
+interface AlumniOption {
+  id: string;
+  full_name: string;
+  headline: string | null;
+}
 
 interface ReferralRequestModalProps {
   isOpen: boolean;
@@ -33,6 +40,33 @@ export const ReferralRequestModal: React.FC<ReferralRequestModalProps> = ({
   const [file, setFile] = useState<File | null>(null);
   const [statement, setStatement] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [alumniOptions, setAlumniOptions] = useState<AlumniOption[]>([]);
+  const [selectedAlumniId, setSelectedAlumniId] = useState<string>('');
+
+  useEffect(() => {
+    if (!isOpen || !opportunity) return;
+
+    const loadAlumni = async () => {
+      const { data } = await supabase
+        .from('profile_directory_view')
+        .select('id, full_name, headline')
+        .eq('role', 'ALUMNI')
+        .order('full_name');
+
+      const list: AlumniOption[] = (data || []) as AlumniOption[];
+      setAlumniOptions(list);
+
+      if (opportunity.creator?.role === 'ALUMNI' && opportunity.creator_id) {
+        setSelectedAlumniId(opportunity.creator_id);
+      } else if (list.length > 0) {
+        setSelectedAlumniId(list[0].id);
+      } else {
+        setSelectedAlumniId('');
+      }
+    };
+
+    loadAlumni();
+  }, [isOpen, opportunity]);
 
   if (!opportunity) return null;
 
@@ -57,8 +91,9 @@ export const ReferralRequestModal: React.FC<ReferralRequestModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!opportunity.creator_id) {
-      toast.error('Referral target alumnus could not be identified.');
+    const targetAlumniId = selectedAlumniId || opportunity.creator_id;
+    if (!targetAlumniId) {
+      toast.error('Please select an alumnus referrer.');
       return;
     }
 
@@ -74,8 +109,8 @@ export const ReferralRequestModal: React.FC<ReferralRequestModalProps> = ({
 
     setSubmitting(true);
     try {
-      await onSubmit(opportunity.id, opportunity.creator_id, file, statement.trim());
-      toast.success('Your referral request was submitted to the alumnus!');
+      await onSubmit(opportunity.id, targetAlumniId, file, statement.trim());
+      toast.success('Your referral request was submitted to the selected alumnus!');
       onClose();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Referral request failed';
@@ -122,6 +157,33 @@ export const ReferralRequestModal: React.FC<ReferralRequestModalProps> = ({
                 You may maintain at most <strong>1 active referral</strong> for this position. If the employer accepts your referral or marks you as hired, the state machine transitions to permanent lock (<code className="font-mono text-[10px] bg-emerald-100/70 px-1 py-0.5 rounded">EMPLOYER_ACCEPTED</code> / <code className="font-mono text-[10px] bg-emerald-100/70 px-1 py-0.5 rounded">HIRED</code>).
               </p>
             </div>
+          </div>
+
+          {/* Select Alumni Referrer */}
+          <div className="space-y-1.5">
+            <label className="block text-xs font-semibold text-zinc-700">
+              Select Alumni Referrer *
+            </label>
+            <select
+              value={selectedAlumniId}
+              onChange={(e) => setSelectedAlumniId(e.target.value)}
+              required
+              className="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D94E28] focus:border-[#D94E28]"
+            >
+              {alumniOptions.length === 0 ? (
+                <option value={opportunity.creator_id || ''}>
+                  {opportunity.creator?.full_name || 'Posting Alumnus'}
+                </option>
+              ) : (
+                alumniOptions.map((alumnus) => (
+                  <option key={alumnus.id} value={alumnus.id}>
+                    {alumnus.full_name}
+                    {alumnus.id === opportunity.creator_id ? ' (Opportunity Poster)' : ''}
+                    {alumnus.headline ? ` — ${alumnus.headline}` : ''}
+                  </option>
+                ))
+              )}
+            </select>
           </div>
 
           {/* Resume Upload */}

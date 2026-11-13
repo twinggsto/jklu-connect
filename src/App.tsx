@@ -111,9 +111,10 @@ export const App: React.FC = () => {
             />
 
             {/* Canonical Route Aliases & Notification Redirects */}
-            <Route path="/network" element={<Navigate to="/requests" replace />} />
-            <Route path="/mentorship" element={<Navigate to="/requests" replace />} />
-            <Route path="/mentorship/sessions" element={<Navigate to="/sessions" replace />} />
+            <Route path="/network" element={<Navigate to="/requests?tab=received" replace />} />
+            <Route path="/mentorship" element={<Navigate to="/sessions?tab=requests" replace />} />
+            <Route path="/mentorship/sessions" element={<Navigate to="/sessions?tab=sessions" replace />} />
+            <Route path="/careers/referrals" element={<Navigate to="/careers?tab=referrals" replace />} />
 
             <Route path="*" element={<NotFoundPage />} />
           </Route>

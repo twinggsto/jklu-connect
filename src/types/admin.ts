@@ -59,6 +59,20 @@ export interface AdminUserDetails extends AdminUserListItem {
   github_url: string | null;
   portfolio_url: string | null;
   timezone: string;
+  email_verified_at?: string | null;
+  matching_roster_records?: {
+    id: string;
+    roll_number: string;
+    official_email: string | null;
+    is_institutionally_verified: boolean;
+    current_semester: number;
+    user_id: string | null;
+    academic_programmes?: {
+      id: string;
+      name: string;
+      code: string;
+    } | null;
+  }[];
   directory_visibility_consent?: boolean;
   location_visibility_consent?: boolean;
   current_city?: string | null;

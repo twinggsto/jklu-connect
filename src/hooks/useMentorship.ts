@@ -736,10 +736,11 @@ export function useMentorship() {
             continue;
           }
 
+          const slotEndWithBufferMs = slotEndMs + 15 * 60 * 1000;
           const hasCollision = existingSessions.some(s => {
             const bookedStart = new Date(s.scheduled_start_at).getTime();
             const bookedEndWithBuffer = new Date(s.scheduled_end_at).getTime() + 15 * 60 * 1000;
-            return slotStartMs < bookedEndWithBuffer && slotEndMs > bookedStart;
+            return slotStartMs < bookedEndWithBuffer && slotEndWithBufferMs > bookedStart;
           });
 
           if (!hasCollision) {

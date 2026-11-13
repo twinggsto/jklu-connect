@@ -290,7 +290,7 @@ export function useDirectory() {
     // Strict business rule: Students cannot initiate connection requests with Administrators
     if (profile?.role === 'STUDENT') {
       const { data: recipientUser } = await supabase
-        .from('users')
+        .from('profile_directory_view')
         .select('role')
         .eq('id', recipientId)
         .maybeSingle();

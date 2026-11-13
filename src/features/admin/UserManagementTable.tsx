@@ -49,13 +49,23 @@ import { toast } from 'sonner';
 
 export const UserManagementTable: React.FC = () => {
   const { user: currentAuthUser } = useAuth();
-  const { fetchUsers, fetchUserDetails, suspendUser, reinstateUser } = useAdmin();
+  const {
+    fetchUsers,
+    fetchUserDetails,
+    suspendUser,
+    reinstateUser,
+    verifyStudentEnrolment,
+    fetchAcademicReference,
+  } = useAdmin();
 
   const [users, setUsers] = useState<AdminUserListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState<UserRole | 'ALL'>('ALL');
   const [statusFilter, setStatusFilter] = useState<AccountStatus | 'PENDING' | 'ALL'>('ALL');
+
+  // Academic programmes for manual student verification
+  const [programmes, setProgrammes] = useState<{ id: string; name: string; code: string }[]>([]);
 
   // Modal states
   const [selectedUser, setSelectedUser] = useState<AdminUserDetails | null>(null);
@@ -66,6 +76,23 @@ export const UserManagementTable: React.FC = () => {
   const [reinstateModalTarget, setReinstateModalTarget] = useState<AdminUserListItem | null>(null);
   const [reinstateReason, setReinstateReason] = useState('');
   const [reinstateLoading, setReinstateLoading] = useState(false);
+
+  // Student verification dialog state
+  const [verifyTarget, setVerifyTarget] = useState<AdminUserDetails | null>(null);
+  const [verifyDecision, setVerifyDecision] = useState<'APPROVE' | 'REJECT' | 'REQUEST_CORRECTION'>('APPROVE');
+  const [verifyReason, setVerifyReason] = useState('');
+  const [verifyRollNumber, setVerifyRollNumber] = useState('');
+  const [verifyProgrammeId, setVerifyProgrammeId] = useState('');
+  const [verifySemester, setVerifySemester] = useState(1);
+  const [verifyLoading, setVerifyLoading] = useState(false);
+
+  useEffect(() => {
+    fetchAcademicReference().then((ref) => {
+      if (ref.programmes) {
+        setProgrammes(ref.programmes);
+      }
+    });
+  }, [fetchAcademicReference]);
 
   const loadUsers = async () => {
     setLoading(true);
@@ -137,6 +164,61 @@ export const UserManagementTable: React.FC = () => {
       toast.error(err instanceof Error ? err.message : 'Failed to reinstate account');
     } finally {
       setReinstateLoading(false);
+    }
+  };
+
+  const openStudentVerifyModal = (
+    student: AdminUserDetails,
+    decision: 'APPROVE' | 'REJECT' | 'REQUEST_CORRECTION'
+  ) => {
+    const matchedRoster = student.matching_roster_records?.[0];
+    setVerifyTarget(student);
+    setVerifyDecision(decision);
+    setVerifyReason('');
+    setVerifyRollNumber(matchedRoster?.roll_number || student.student_enrolments?.[0]?.roll_number || '');
+    setVerifyProgrammeId(
+      matchedRoster?.academic_programmes?.id ||
+        programmes[0]?.id ||
+        '20000000-0000-4000-a000-000000000001'
+    );
+    setVerifySemester(matchedRoster?.current_semester || student.student_enrolments?.[0]?.current_semester || 1);
+  };
+
+  const handleConfirmStudentVerify = async () => {
+    if (!verifyTarget) return;
+    if (verifyReason.trim().length < 5) {
+      toast.error('Administrative reason must be at least 5 characters');
+      return;
+    }
+
+    setVerifyLoading(true);
+    try {
+      await verifyStudentEnrolment({
+        studentId: verifyTarget.id,
+        decision: verifyDecision,
+        reason: verifyReason.trim(),
+        rollNumber: verifyRollNumber.trim() || undefined,
+        programmeId: verifyProgrammeId || undefined,
+        semester: verifySemester || 1,
+      });
+
+      const actionWord =
+        verifyDecision === 'APPROVE'
+          ? 'approved and activated'
+          : verifyDecision === 'REJECT'
+          ? 'rejected'
+          : 'sent a correction request to';
+      toast.success(`Successfully ${actionWord} ${verifyTarget.full_name}.`);
+      setVerifyTarget(null);
+      setVerifyReason('');
+      await loadUsers();
+      if (selectedUser?.id === verifyTarget.id) {
+        await handleOpenDetails(verifyTarget.id);
+      }
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Verification action failed');
+    } finally {
+      setVerifyLoading(false);
     }
   };
 
@@ -306,6 +388,18 @@ export const UserManagementTable: React.FC = () => {
                             {new Date(u.created_at).toLocaleDateString()}
                           </TableCell>
                           <TableCell className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                            {u.role === 'STUDENT' && u.account_status === 'PENDING_ENROLMENT_VERIFICATION' && (
+                              <Button
+                                variant="primary"
+                                size="sm"
+                                onClick={() => handleOpenDetails(u.id)}
+                                className="text-xs h-7 px-2.5 bg-sky-600 hover:bg-sky-700 text-white"
+                              >
+                                <ShieldCheck className="w-3.5 h-3.5 mr-1" strokeWidth={1.75} />
+                                Verify Enrollment
+                              </Button>
+                            )}
+
                             <Button
                               variant="outline"
                               size="sm"
@@ -384,7 +478,18 @@ export const UserManagementTable: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 pt-1">
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {u.role === 'STUDENT' && u.account_status === 'PENDING_ENROLMENT_VERIFICATION' && (
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            onClick={() => handleOpenDetails(u.id)}
+                            className="w-full text-xs h-9 justify-center bg-sky-600 hover:bg-sky-700 text-white"
+                          >
+                            <ShieldCheck className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} />
+                            Verify Student Enrollment
+                          </Button>
+                        )}
                         <Button
                           variant="outline"
                           size="sm"
@@ -456,6 +561,94 @@ export const UserManagementTable: React.FC = () => {
               </div>
 
               <div className="p-6 overflow-y-auto space-y-5 flex-1 text-xs font-sans">
+                {/* Student Verification Inspection & Actions (Priority 0) */}
+                {selectedUser.role === 'STUDENT' && selectedUser.account_status === 'PENDING_ENROLMENT_VERIFICATION' && (
+                  <div className="p-4 bg-amber-50/70 rounded-xl border border-amber-200/90 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="font-semibold text-amber-950 flex items-center gap-1.5 text-sm">
+                        <ShieldCheck className="w-4 h-4 text-amber-600" strokeWidth={1.75} />
+                        Verify Student Enrollment
+                      </div>
+                      <Badge variant="warning" size="sm">PENDING ENROLMENT</Badge>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-zinc-800 bg-white p-3 rounded-lg border border-amber-100">
+                      <div>
+                        <span className="text-zinc-500 block text-[10px] uppercase font-mono">Full Name</span>
+                        <strong className="font-medium">{selectedUser.full_name}</strong>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500 block text-[10px] uppercase font-mono">Email Confirmation</span>
+                        {selectedUser.email_verified_at || selectedUser.account_status === 'PENDING_ENROLMENT_VERIFICATION' ? (
+                          <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                            <CheckCircle2 className="w-3.5 h-3.5" /> Confirmed (@jklu.edu.in)
+                          </span>
+                        ) : (
+                          <span className="text-rose-600 font-semibold">Unconfirmed</span>
+                        )}
+                      </div>
+                      <div className="sm:col-span-2">
+                        <span className="text-zinc-500 block text-[10px] uppercase font-mono">Institutional Email</span>
+                        <strong className="font-mono">{selectedUser.email}</strong>
+                      </div>
+                    </div>
+
+                    {/* Matching Roster Records */}
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-semibold text-amber-950">Registrar Roster Match Inspection:</div>
+                      {selectedUser.matching_roster_records && selectedUser.matching_roster_records.length > 0 ? (
+                        <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 space-y-1">
+                          <div className="font-semibold flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                            Matching Roster Record Found!
+                          </div>
+                          {selectedUser.matching_roster_records.map((rec) => (
+                            <div key={rec.id} className="text-[11px] font-mono">
+                              Roll: <strong>{rec.roll_number}</strong> | Prog: {rec.academic_programmes?.code || 'IET'} | Sem: {rec.current_semester}
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="p-2.5 bg-white border border-amber-200 rounded-lg text-zinc-600 italic text-[11px]">
+                          No pre-existing CSV roster record matches {selectedUser.email}. Manual verification &amp; roster linkage required.
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Three Distinct Admin Actions */}
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="sm"
+                        onClick={() => openStudentVerifyModal(selectedUser, 'APPROVE')}
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 mr-1" />
+                        Approve Enrollment
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => openStudentVerifyModal(selectedUser, 'REQUEST_CORRECTION')}
+                        className="border-amber-300 text-amber-800 hover:bg-amber-100 text-xs"
+                      >
+                        Request Correction
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => openStudentVerifyModal(selectedUser, 'REJECT')}
+                        className="border-rose-300 text-rose-700 hover:bg-rose-50 text-xs"
+                      >
+                        Reject Enrollment
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
                 {/* Student Enrolment Info */}
                 {selectedUser.role === 'STUDENT' && selectedUser.student_enrolments && selectedUser.student_enrolments.length > 0 && (
                   <div className="p-4 bg-sky-50/60 rounded-xl border border-sky-200/80 space-y-2">
@@ -758,6 +951,149 @@ export const UserManagementTable: React.FC = () => {
                   className="bg-emerald-600 hover:bg-emerald-700 text-white"
                 >
                   Confirm Reinstatement
+                </Button>
+              </DialogFooter>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Verify Student Enrollment Decision Dialog */}
+      <Dialog open={!!verifyTarget} onOpenChange={(open) => !open && setVerifyTarget(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <div
+              className={`w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-2 ${
+                verifyDecision === 'APPROVE'
+                  ? 'bg-emerald-50 text-emerald-600'
+                  : verifyDecision === 'REJECT'
+                  ? 'bg-rose-50 text-rose-600'
+                  : 'bg-amber-50 text-amber-600'
+              }`}
+            >
+              <ShieldCheck className="w-5 h-5" strokeWidth={1.75} />
+            </div>
+            <DialogTitle className="text-center">
+              {verifyDecision === 'APPROVE'
+                ? 'Approve Student Enrollment'
+                : verifyDecision === 'REJECT'
+                ? 'Reject Student Enrollment'
+                : 'Request Enrollment Correction'}
+            </DialogTitle>
+            <DialogDescription className="text-center text-xs">
+              {verifyDecision === 'APPROVE'
+                ? 'Verify institutional enrollment, link to registrar roster, and activate account.'
+                : verifyDecision === 'REJECT'
+                ? 'Reject institutional enrollment and deactivate access.'
+                : 'Send an actionable notification asking the student to correct their information.'}
+            </DialogDescription>
+          </DialogHeader>
+
+          {verifyTarget && (
+            <div className="space-y-3 mt-2 text-xs font-sans">
+              <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200 space-y-0.5">
+                <div>
+                  Student: <strong>{verifyTarget.full_name}</strong>
+                </div>
+                <div className="font-mono text-zinc-600">{verifyTarget.email}</div>
+              </div>
+
+              {verifyDecision === 'APPROVE' && (
+                <div className="space-y-2.5 p-3 bg-emerald-50/40 rounded-xl border border-emerald-200/70">
+                  <div>
+                    <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
+                      Academic Institute / Programme:
+                    </label>
+                    <select
+                      value={verifyProgrammeId}
+                      onChange={(e) => setVerifyProgrammeId(e.target.value)}
+                      className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                    >
+                      {programmes.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.code} — {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
+                        Roll Number:
+                      </label>
+                      <input
+                        type="text"
+                        value={verifyRollNumber}
+                        onChange={(e) => setVerifyRollNumber(e.target.value)}
+                        placeholder="e.g. 2024BTECH001"
+                        className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-semibold text-zinc-700 block mb-1">
+                        Semester:
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        max={10}
+                        value={verifySemester}
+                        onChange={(e) => setVerifySemester(Number(e.target.value) || 1)}
+                        className="w-full px-2.5 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-zinc-700">
+                  Administrative Reason / Message (Mandatory &ge; 5 characters):
+                </label>
+                <Textarea
+                  rows={3}
+                  placeholder={
+                    verifyDecision === 'APPROVE'
+                      ? 'e.g. Verified student enrollment against university registrar records...'
+                      : verifyDecision === 'REJECT'
+                      ? 'e.g. Institutional email does not correspond to a currently enrolled student...'
+                      : 'e.g. Please update your roll number or verify your institute selection...'
+                  }
+                  value={verifyReason}
+                  onChange={(e) => setVerifyReason(e.target.value)}
+                />
+              </div>
+
+              <DialogFooter className="mt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setVerifyTarget(null)}
+                  disabled={verifyLoading}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  disabled={verifyLoading || verifyReason.trim().length < 5}
+                  isLoading={verifyLoading}
+                  onClick={handleConfirmStudentVerify}
+                  className={
+                    verifyDecision === 'APPROVE'
+                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      : verifyDecision === 'REJECT'
+                      ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                      : 'bg-amber-600 hover:bg-amber-700 text-white'
+                  }
+                >
+                  {verifyDecision === 'APPROVE'
+                    ? 'Confirm Approval'
+                    : verifyDecision === 'REJECT'
+                    ? 'Confirm Rejection'
+                    : 'Send Correction Request'}
                 </Button>
               </DialogFooter>
             </div>

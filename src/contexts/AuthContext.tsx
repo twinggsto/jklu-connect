@@ -289,8 +289,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signUpStudent = async ({ email, password, fullName, institutionalCategory }: SignUpStudentParams) => {
-    // Institutional domain validation
-    if (!email.toLowerCase().endsWith('@jklu.edu.in')) {
+    // Institutional domain validation: strictly require exact official @jklu.edu.in domain
+    const trimmedEmail = email.trim().toLowerCase();
+    const parts = trimmedEmail.split('@');
+    if (parts.length !== 2 || !parts[0] || parts[1] !== 'jklu.edu.in') {
       throw new Error('Student registration is strictly restricted to institutional @jklu.edu.in email addresses.');
     }
 

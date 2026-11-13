@@ -37,11 +37,11 @@ export const AccountStatusBanner: React.FC<AccountStatusBannerProps> = ({
           <div className="flex items-center gap-2.5">
             <Clock className="w-4 h-4 text-blue-600 flex-shrink-0" />
             <div>
-              <span className="font-semibold">Academic Enrolment Verification Pending:</span> Mailbox verified, but institutional student enrolment record has not yet matched the semester roster. An administrator will review your institutional enrollment.
+              <span className="font-semibold">Institutional Email Confirmed:</span> Your academic record is awaiting verification and registrar roster linkage by university administration.
             </div>
           </div>
           <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 flex-shrink-0">
-            Pending Roster Match
+            Enrollment Verification Pending
           </span>
         </div>
       </div>

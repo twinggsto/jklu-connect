@@ -247,6 +247,21 @@ export const ProfilePage: React.FC = () => {
             )}
           </div>
 
+          {profile.role === 'STUDENT' && profile.account_status === 'PENDING_ENROLMENT_VERIFICATION' && (
+            <div className="mt-5 p-4 rounded-xl border border-sky-200 bg-sky-50/70 text-sky-950 flex items-start gap-3">
+              <Clock className="w-5 h-5 text-sky-600 mt-0.5 flex-shrink-0" strokeWidth={1.75} />
+              <div className="text-xs space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="blue" size="sm">Institutional Email Confirmed</Badge>
+                  <span className="font-semibold text-sm text-sky-950">Enrollment Verification Pending</span>
+                </div>
+                <p className="text-sky-800 leading-relaxed">
+                  Your academic record is awaiting verification and registrar roster linkage by university administration. You can currently explore the platform in read-only onboarding preview mode.
+                </p>
+              </div>
+            </div>
+          )}
+
           {isEditing ? (
             <div className="mt-6 border-t border-zinc-100 pt-6">
               <div className="flex items-center justify-between mb-4">

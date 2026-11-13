@@ -73,13 +73,40 @@ function formatRelativeTime(dateString: string): string {
   }
 }
 
-function resolveNotificationUrl(url?: string | null): string {
-  if (!url) return '/dashboard';
-  const trimmed = url.trim();
-  if (trimmed === '/network' || trimmed.startsWith('/network')) return '/requests';
-  if (trimmed === '/mentorship/sessions' || trimmed.startsWith('/mentorship/sessions')) return '/sessions';
-  if (trimmed === '/mentorship' || trimmed.startsWith('/mentorship')) return '/requests';
-  return trimmed;
+function resolveNotificationUrl(url?: string | null, title?: string): string {
+  if (!url && !title) return '/dashboard';
+  const trimmed = (url || '').trim();
+  const lowerTitle = (title || '').toLowerCase();
+
+  // If url already specifies an explicit ?tab= query param, honor it directly
+  if (trimmed.includes('?tab=')) {
+    if (trimmed.startsWith('/mentorship/sessions')) return trimmed.replace('/mentorship/sessions', '/sessions');
+    if (trimmed.startsWith('/mentorship')) return trimmed.replace('/mentorship', '/sessions');
+    if (trimmed.startsWith('/network')) return trimmed.replace('/network', '/requests');
+    if (trimmed.startsWith('/careers/referrals')) return '/careers?tab=referrals';
+    return trimmed;
+  }
+
+  // Deep link resolution based on path & title context (covers legacy notifications too)
+  if (trimmed.startsWith('/network') || lowerTitle.includes('connection')) {
+    return lowerTitle.includes('accepted') ? '/requests?tab=connections' : '/requests?tab=received';
+  }
+  if (trimmed.startsWith('/mentorship/sessions') || lowerTitle.includes('session')) {
+    return '/sessions?tab=sessions';
+  }
+  if (trimmed.startsWith('/mentorship') || lowerTitle.includes('mentorship')) {
+    return '/sessions?tab=requests';
+  }
+  if (trimmed.startsWith('/careers/referrals') || lowerTitle.includes('referral')) {
+    return '/careers?tab=referrals';
+  }
+  if (trimmed === '/careers' && lowerTitle.includes('application')) {
+    return '/careers?tab=applications';
+  }
+  if (lowerTitle.includes('enrollment') || lowerTitle.includes('enrolment') || lowerTitle.includes('verification')) {
+    return trimmed || '/profile';
+  }
+  return trimmed || '/dashboard';
 }
 
 export const NotificationItem: React.FC<NotificationItemProps> = ({
@@ -96,7 +123,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
     }
     if (notification.action_url) {
       if (onNavigate) onNavigate();
-      navigate(resolveNotificationUrl(notification.action_url));
+      navigate(resolveNotificationUrl(notification.action_url, notification.title));
     }
   };
 

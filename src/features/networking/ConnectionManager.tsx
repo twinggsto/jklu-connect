@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Inbox,
   Send,
@@ -16,7 +17,26 @@ import { Badge } from '../../components/ui/Badge';
 import { useDirectory } from '../../hooks/useDirectory';
 
 export const ConnectionManager: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'received' | 'sent' | 'connections' | 'blocked'>('received');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = searchParams.get('tab');
+  const validTab = (t: string | null): t is 'received' | 'sent' | 'connections' | 'blocked' =>
+    t === 'received' || t === 'sent' || t === 'connections' || t === 'blocked';
+
+  const [activeTab, setActiveTabState] = useState<'received' | 'sent' | 'connections' | 'blocked'>(
+    validTab(initialTab) ? initialTab : 'received'
+  );
+
+  useEffect(() => {
+    const paramTab = searchParams.get('tab');
+    if (validTab(paramTab)) {
+      setActiveTabState(paramTab);
+    }
+  }, [searchParams]);
+
+  const setActiveTab = (tab: 'received' | 'sent' | 'connections' | 'blocked') => {
+    setActiveTabState(tab);
+    setSearchParams({ tab }, { replace: true });
+  };
   const [contactViewUser, setContactViewUser] = useState<string | null>(null);
   const [contactInfo, setContactInfo] = useState<{ email: string | null; phone: string | null } | null>(null);
   const [contactLoading, setContactLoading] = useState(false);

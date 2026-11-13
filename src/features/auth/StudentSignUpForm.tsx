@@ -44,9 +44,10 @@ export const StudentSignUpForm: React.FC = () => {
     }
 
     const trimmedEmail = email.trim().toLowerCase();
+    const emailParts = trimmedEmail.split('@');
     if (!trimmedEmail) {
       errors.email = 'Institutional email address is required.';
-    } else if (!trimmedEmail.endsWith('@jklu.edu.in')) {
+    } else if (emailParts.length !== 2 || !emailParts[0] || emailParts[1] !== 'jklu.edu.in') {
       errors.email = 'Student registration is strictly restricted to institutional @jklu.edu.in email addresses.';
     }
 

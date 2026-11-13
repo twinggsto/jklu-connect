@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Badge } from '../../components/ui/Badge';
 import {
   Compass,
@@ -15,10 +16,31 @@ import { useAuth } from '../../hooks/useAuth';
 
 export const SessionsRouteShell: React.FC = () => {
   const { profile } = useAuth();
-  const [activeSection, setActiveSection] = useState<'discovery' | 'sessions' | 'requests' | 'availability'>('sessions');
-
+  const [searchParams, setSearchParams] = useSearchParams();
   const isAdmin = profile?.role === 'ADMIN';
   const isAlumni = profile?.role === 'ALUMNI';
+
+  const validSection = (t: string | null): t is 'discovery' | 'sessions' | 'requests' | 'availability' =>
+    t === 'discovery' || t === 'sessions' || t === 'requests' || t === 'availability';
+
+  const initialTab = searchParams.get('tab');
+  const [activeSection, setActiveSectionState] = useState<'discovery' | 'sessions' | 'requests' | 'availability'>(
+    validSection(initialTab) ? initialTab : 'sessions'
+  );
+
+  useEffect(() => {
+    const paramTab = searchParams.get('tab');
+    if (validSection(paramTab)) {
+      if (paramTab === 'discovery' && isAlumni) return;
+      if (paramTab === 'availability' && !isAlumni) return;
+      setActiveSectionState(paramTab);
+    }
+  }, [searchParams, isAlumni]);
+
+  const setActiveSection = (section: 'discovery' | 'sessions' | 'requests' | 'availability') => {
+    setActiveSectionState(section);
+    setSearchParams({ tab: section }, { replace: true });
+  };
 
   // If Admin views mentorship, render read-only governance oversight
   if (isAdmin) {

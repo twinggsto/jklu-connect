@@ -152,20 +152,20 @@ export const useAdmin = () => {
 
       if (uErr) throw uErr;
 
-      // 2. Fetch lifecycle events, student enrolment, alumni verification, connections, mentorship, applications, mentor profile in parallel
+      // 2. Fetch lifecycle events, student enrolment, alumni verification, connections, mentorship, applications, mentor profile, user_emails, matching roster in parallel
       const [
         lifecycleRes, 
         enrolRes, 
         verifRes, 
         connAsOneRes, 
         connAsTwoRes,
-        mentorReqRes,
         menteeReqRes,
-        mentorSessRes,
         menteeSessRes,
         appRes,
         oppRes,
-        mentorProfRes
+        mentorProfRes,
+        userEmailsRes,
+        rosterMatchRes
       ] = await Promise.all([
         supabase
           .from('lifecycle_transition_events')
@@ -183,18 +183,37 @@ export const useAdmin = () => {
           .maybeSingle(),
         supabase.from('connections').select('id', { count: 'exact', head: true }).eq('user_one_id', userId),
         supabase.from('connections').select('id', { count: 'exact', head: true }).eq('user_two_id', userId),
-        supabase.from('mentorship_requests').select('id', { count: 'exact', head: true }).eq('mentor_id', userId),
         supabase.from('mentorship_requests').select('id', { count: 'exact', head: true }).eq('student_id', userId),
-        supabase.from('mentorship_sessions').select('id', { count: 'exact', head: true }).eq('mentor_id', userId),
         supabase.from('mentorship_sessions').select('id', { count: 'exact', head: true }).eq('student_id', userId),
         supabase.from('job_applications').select('id', { count: 'exact', head: true }).eq('applicant_id', userId),
         supabase.from('opportunities').select('id', { count: 'exact', head: true }).eq('creator_id', userId),
         supabase
           .from('mentor_profiles')
-          .select('is_accepting_mentees, max_active_mentees, custom_intro, mentorship_topics, average_rating, total_reviews')
+          .select('id, is_accepting_mentees, max_active_mentees, custom_intro, mentorship_topics, average_rating, total_reviews')
           .eq('user_id', userId)
           .maybeSingle(),
+        supabase
+          .from('user_emails')
+          .select('verified_at')
+          .eq('user_id', userId)
+          .eq('email', (user as any).email)
+          .maybeSingle(),
+        supabase
+          .from('student_enrolments')
+          .select('id, user_id, roll_number, official_email, is_institutionally_verified, current_semester, academic_programmes(id, name, code)')
+          .or(`user_id.eq.${userId},official_email.ilike.${(user as any).email}`),
       ]);
+
+      let mentorReqCount = 0;
+      let mentorSessCount = 0;
+      if (mentorProfRes.data?.id) {
+        const [mReqR, mSessR] = await Promise.all([
+          supabase.from('mentorship_requests').select('id', { count: 'exact', head: true }).eq('mentor_id', mentorProfRes.data.id),
+          supabase.from('mentorship_sessions').select('id', { count: 'exact', head: true }).eq('mentor_id', mentorProfRes.data.id),
+        ]);
+        mentorReqCount = mReqR.count || 0;
+        mentorSessCount = mSessR.count || 0;
+      }
 
       const mappedEnrolments = (enrolRes.data || []).map((se: any) => ({
         ...se,
@@ -203,8 +222,15 @@ export const useAdmin = () => {
           : se.academic_programmes || null,
       }));
 
+      const mappedRoster = (rosterMatchRes.data || []).map((se: any) => ({
+        ...se,
+        academic_programmes: Array.isArray(se.academic_programmes)
+          ? se.academic_programmes[0] || null
+          : se.academic_programmes || null,
+      }));
+
       const connectionsCount = (connAsOneRes.count || 0) + (connAsTwoRes.count || 0);
-      const mentorshipCount = (mentorReqRes.count || 0) + (menteeReqRes.count || 0) + (mentorSessRes.count || 0) + (menteeSessRes.count || 0);
+      const mentorshipCount = mentorReqCount + (menteeReqRes.count || 0) + mentorSessCount + (menteeSessRes.count || 0);
       const applicationsCount = (appRes.count || 0) + (oppRes.count || 0);
 
       const mentorProfile = mentorProfRes.data ? {
@@ -218,6 +244,8 @@ export const useAdmin = () => {
 
       return {
         ...user,
+        email_verified_at: userEmailsRes.data?.verified_at || null,
+        matching_roster_records: mappedRoster,
         student_enrolments: mappedEnrolments,
         alumni_verifications: verifRes.data || null,
         lifecycle_events: lifecycleRes.data || [],
@@ -387,6 +415,39 @@ export const useAdmin = () => {
       return true;
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to reject verification';
+      setError(msg);
+      throw new Error(msg);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  /**
+   * Manually verify, reject, or request correction on a pending Student Enrollment
+   */
+  const verifyStudentEnrolment = useCallback(async (params: {
+    studentId: string;
+    decision: 'APPROVE' | 'REJECT' | 'REQUEST_CORRECTION';
+    reason: string;
+    rollNumber?: string;
+    programmeId?: string;
+    semester?: number;
+  }): Promise<boolean> => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { error: rpcErr } = await (supabase.rpc as any)('admin_verify_student_enrolment', {
+        p_student_id: params.studentId,
+        p_decision: params.decision,
+        p_reason: params.reason.trim(),
+        p_roll_number: params.rollNumber?.trim() || null,
+        p_programme_id: params.programmeId || null,
+        p_semester: params.semester || null,
+      });
+      if (rpcErr) throw rpcErr;
+      return true;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Failed to process student enrollment verification';
       setError(msg);
       throw new Error(msg);
     } finally {
@@ -693,6 +754,7 @@ export const useAdmin = () => {
     fetchVerifications,
     approveVerification,
     rejectVerification,
+    verifyStudentEnrolment,
     getVerificationDocumentUrl,
     fetchEnrolments,
     createEnrolment,

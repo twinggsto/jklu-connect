@@ -18,6 +18,7 @@ import { SessionCancelModal } from './SessionCancelModal';
 import { useAuth } from '../../hooks/useAuth';
 import { useMentorship } from '../../hooks/useMentorship';
 import type { MentorshipSession } from '../../types/mentorship';
+import { toast } from 'sonner';
 
 export const SessionsManager: React.FC = () => {
   const { profile } = useAuth();
@@ -52,8 +53,10 @@ export const SessionsManager: React.FC = () => {
     setActionLoading(true);
     try {
       await confirmSession(sessionId);
-    } catch (err) {
+      toast.success('Mentorship session confirmed. The student has been notified.');
+    } catch (err: any) {
       console.error('Failed to confirm session:', err);
+      toast.error(err?.message || 'Failed to confirm session.');
     } finally {
       setActionLoading(false);
     }
@@ -63,9 +66,10 @@ export const SessionsManager: React.FC = () => {
     setActionLoading(true);
     try {
       await completeSession(sessionId);
+      toast.success('Session marked as completed!');
     } catch (err: any) {
       console.error('Failed to complete session:', err);
-      alert(err.message || 'Cannot mark completed before scheduled end time.');
+      toast.error(err?.message || 'Cannot mark completed before scheduled end time.');
     } finally {
       setActionLoading(false);
     }
@@ -76,8 +80,10 @@ export const SessionsManager: React.FC = () => {
     try {
       await updateMeetingLink(sessionId, meetingLinkValue);
       setEditingMeetingLinkId(null);
-    } catch (err) {
+      toast.success('Meeting link saved.');
+    } catch (err: any) {
       console.error('Failed to update meeting link:', err);
+      toast.error(err?.message || 'Failed to update meeting link.');
     } finally {
       setActionLoading(false);
     }
