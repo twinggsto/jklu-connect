@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Star, AlertCircle, Loader2 } from 'lucide-react';
+import { X, Star, AlertCircle, Loader2, MessageSquare, ThumbsUp, Compass } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Textarea } from '../../components/ui/Textarea';
 import { StarRating } from './StarRating';
@@ -22,7 +22,11 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
   const { submitFeedback } = useMentorship();
 
   const [rating, setRating] = useState(5);
+  const [communicationRating, setCommunicationRating] = useState(5);
+  const [helpfulnessRating, setHelpfulnessRating] = useState(5);
+  const [relevanceRating, setRelevanceRating] = useState(5);
   const [feedbackText, setFeedbackText] = useState('');
+  const [suggestions, setSuggestions] = useState('');
   const [isPublic, setIsPublic] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -32,12 +36,12 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (rating < 1 || rating > 5) {
-      setErrorMsg('Please select a star rating from 1 to 5.');
+      setErrorMsg('Please select an overall star rating between 1 and 5.');
       return;
     }
 
     if (isPublic && (!feedbackText.trim() || feedbackText.trim().length < 5)) {
-      setErrorMsg('Reviews marked for public directory display must include at least 5 characters of feedback text.');
+      setErrorMsg('Reviews marked for public directory display must include at least 5 characters of written feedback.');
       return;
     }
 
@@ -49,7 +53,11 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
         session_id: session.id,
         mentor_id: session.mentor_id,
         rating,
+        communication_rating: communicationRating,
+        helpfulness_rating: helpfulnessRating,
+        relevance_rating: relevanceRating,
         feedback_text: feedbackText.trim() || undefined,
+        suggestions: suggestions.trim() || undefined,
         is_public: isPublic,
       });
       onSuccess();
@@ -70,15 +78,16 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50 flex-shrink-0">
           <div>
             <h3 className="font-heading font-bold text-base text-slate-900">
-              Mentorship Session Feedback
+              How was your mentorship session?
             </h3>
             <p className="text-xs text-slate-500">
-              Review your completed session with {session.mentor?.full_name || 'Alumni Mentor'}
+              Share your feedback for your completed 45-minute session with{' '}
+              <strong className="text-slate-800">{session.mentor?.full_name || 'Alumni Mentor'}</strong>
             </p>
           </div>
           <button
@@ -90,8 +99,8 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
           </button>
         </div>
 
-        {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
+        {/* Form Body (Scrollable) */}
+        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs overflow-y-auto">
           {errorMsg && (
             <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-rose-500 mt-0.5 flex-shrink-0" />
@@ -99,10 +108,10 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
             </div>
           )}
 
-          {/* Rating Stars Selector */}
-          <div className="space-y-1.5 text-center py-2">
-            <label className="text-slate-700 font-semibold block">
-              How would you rate this mentorship session?
+          {/* Primary Overall Rating */}
+          <div className="space-y-1.5 text-center py-2 bg-amber-50/60 rounded-xl border border-amber-200/70 p-3">
+            <label className="text-slate-800 font-bold block text-sm">
+              Overall Session Rating
             </label>
             <div className="flex justify-center">
               <StarRating
@@ -112,30 +121,98 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
                 size="lg"
               />
             </div>
-            <span className="text-[11px] text-slate-500 font-medium">
+            <span className="text-xs font-semibold text-amber-900">
               {rating === 5
-                ? '5 - Outstanding Guidance'
+                ? '★★★★★ 5 - Outstanding Guidance'
                 : rating === 4
-                ? '4 - Very Helpful'
+                ? '★★★★☆ 4 - Very Helpful'
                 : rating === 3
-                ? '3 - Met Expectations'
+                ? '★★★☆☆ 3 - Met Expectations'
                 : rating === 2
-                ? '2 - Needs Improvement'
-                : '1 - Unsatisfactory'}
+                ? '★★☆☆☆ 2 - Needs Improvement'
+                : '★☆☆☆☆ 1 - Unsatisfactory'}
             </span>
           </div>
 
-          {/* Feedback Text */}
-          <div className="space-y-1">
-            <label className="text-slate-700 font-semibold">
-              Feedback & Takeaways:
+          {/* Sub-Ratings Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            {/* Communication Quality */}
+            <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5 text-center">
+              <div className="flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-700">
+                <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
+                <span>Communication</span>
+              </div>
+              <div className="flex justify-center">
+                <StarRating
+                  rating={communicationRating}
+                  interactive
+                  onRatingChange={setCommunicationRating}
+                  size="sm"
+                />
+              </div>
+              <span className="text-[10px] text-slate-500 font-mono">{communicationRating} / 5</span>
+            </div>
+
+            {/* Mentor Helpfulness */}
+            <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5 text-center">
+              <div className="flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-700">
+                <ThumbsUp className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Helpfulness</span>
+              </div>
+              <div className="flex justify-center">
+                <StarRating
+                  rating={helpfulnessRating}
+                  interactive
+                  onRatingChange={setHelpfulnessRating}
+                  size="sm"
+                />
+              </div>
+              <span className="text-[10px] text-slate-500 font-mono">{helpfulnessRating} / 5</span>
+            </div>
+
+            {/* Relevance of Advice */}
+            <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50 space-y-1.5 text-center">
+              <div className="flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-700">
+                <Compass className="w-3.5 h-3.5 text-purple-600" />
+                <span>Relevance</span>
+              </div>
+              <div className="flex justify-center">
+                <StarRating
+                  rating={relevanceRating}
+                  interactive
+                  onRatingChange={setRelevanceRating}
+                  size="sm"
+                />
+              </div>
+              <span className="text-[10px] text-slate-500 font-mono">{relevanceRating} / 5</span>
+            </div>
+          </div>
+
+          {/* Written Feedback */}
+          <div className="space-y-1 pt-1">
+            <label className="text-slate-700 font-semibold block">
+              Written Feedback:
             </label>
             <Textarea
               value={feedbackText}
               onChange={e => setFeedbackText(e.target.value)}
-              placeholder="What insights or action items did you gain? What worked well?"
-              minHeight={90}
-              maxHeight={200}
+              placeholder="Share your experience with the mentor, key insights, and takeaways..."
+              minHeight={75}
+              maxHeight={160}
+            />
+          </div>
+
+          {/* Optional Suggestions */}
+          <div className="space-y-1">
+            <label className="text-slate-700 font-semibold block">
+              Suggestions for Future Sessions (Optional):
+            </label>
+            <Textarea
+              value={suggestions}
+              onChange={e => setSuggestions(e.target.value)}
+              placeholder="Any specific topics you would like to follow up on or suggestions for improvement?"
+              minHeight={60}
+              maxHeight={120}
             />
           </div>
 
@@ -151,14 +228,14 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
               <div className="text-slate-700">
                 <span className="font-semibold block">Display on Mentor&apos;s Public Profile</span>
                 <span className="text-[11px] text-slate-500 block">
-                  Help other students by publishing your review on this mentor&apos;s profile. (Requires feedback text).
+                  Help other students by publishing your testimonial on this mentor&apos;s profile. (Requires at least 5 characters of written feedback).
                 </span>
               </div>
             </label>
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-2 border-t border-slate-200 flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
             <Button
               type="button"
               variant="outline"
@@ -174,16 +251,16 @@ export const SessionFeedbackModal: React.FC<SessionFeedbackModalProps> = ({
               variant="primary"
               size="sm"
               disabled={submitting}
-              className="text-xs bg-[#FF6600] hover:bg-[#e65c00] text-white"
+              className="text-xs bg-[#FF6600] hover:bg-[#e65c00] text-white font-semibold"
             >
               {submitting ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
-                  Submitting Review...
+                  Submitting Feedback...
                 </>
               ) : (
                 <>
-                  <Star className="w-3.5 h-3.5 mr-1.5" />
+                  <Star className="w-3.5 h-3.5 mr-1.5 fill-white text-white" />
                   Submit Feedback
                 </>
               )}

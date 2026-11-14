@@ -12,6 +12,15 @@ import {
   Sparkles,
   Eye,
   EyeOff,
+  Building,
+  GraduationCap,
+  FolderGit2,
+  Trophy,
+  HeartHandshake,
+  MapPin,
+  Lock,
+  Share2,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Textarea } from '../../components/ui/Textarea';
@@ -30,17 +39,28 @@ interface ProfileEditorProps {
 }
 
 export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved }) => {
-  const { user, profile, updateProfile, refreshProfile } = useAuth();
+  const { user, profile, studentEnrolment, alumniVerification, updateProfile, refreshProfile } = useAuth();
 
+  // Basic Profile State
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [headline, setHeadline] = useState(profile?.headline || '');
   const [bio, setBio] = useState(profile?.bio || '');
   const [phoneNumber, setPhoneNumber] = useState(profile?.phone_number || '');
+  const [currentCity, setCurrentCity] = useState(profile?.current_city || '');
   const [linkedinUrl, setLinkedinUrl] = useState(profile?.linkedin_url || '');
   const [githubUrl, setGithubUrl] = useState(profile?.github_url || '');
   const [portfolioUrl, setPortfolioUrl] = useState(profile?.portfolio_url || '');
   const [timezone, setTimezone] = useState(profile?.timezone || 'Asia/Kolkata');
   const [directoryConsent, setDirectoryConsent] = useState(profile?.directory_visibility_consent || false);
+  const [contactSharingDefault, setContactSharingDefault] = useState(profile?.contact_sharing_default || false);
+
+  // Role-Specific Profile State
+  const [company, setCompany] = useState(profile?.company || '');
+  const [degree, setDegree] = useState(profile?.degree || '');
+  const [projects, setProjects] = useState(profile?.projects || '');
+  const [experience, setExperience] = useState(profile?.experience || '');
+  const [achievements, setAchievements] = useState(profile?.achievements || '');
+  const [mentorshipInterests, setMentorshipInterests] = useState(profile?.mentorship_interests || '');
 
   // Avatar state
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -51,34 +71,72 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
   const [selectedSkillIds, setSelectedSkillIds] = useState<string[]>([]);
 
   const [saving, setSaving] = useState(false);
+  const [loadingInitial, setLoadingInitial] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const role = profile?.role || 'STUDENT';
+
+  // Strictly scoped own-profile load: Query solely auth.uid()
   useEffect(() => {
-    async function loadSkillsAndCurrent() {
+    async function loadOwnProfileData() {
       if (!user) return;
+      setLoadingInitial(true);
 
-      // 1. Load all available skills
-      const { data: allSkills } = await supabase
-        .from('skills')
-        .select('id, name')
-        .order('name');
+      try {
+        // 1. Authoritative own-profile query scoped to user.id
+        const { data: myData, error: myErr } = await supabase
+          .from('users')
+          .select('*')
+          .eq('id', user.id)
+          .single();
 
-      if (allSkills) {
-        setAvailableSkills(allSkills);
-      }
+        if (myData && !myErr) {
+          setFullName(myData.full_name || '');
+          setHeadline(myData.headline || '');
+          setBio(myData.bio || '');
+          setPhoneNumber(myData.phone_number || '');
+          setCurrentCity(myData.current_city || '');
+          setLinkedinUrl(myData.linkedin_url || '');
+          setGithubUrl(myData.github_url || '');
+          setPortfolioUrl(myData.portfolio_url || '');
+          setTimezone(myData.timezone || 'Asia/Kolkata');
+          setDirectoryConsent(myData.directory_visibility_consent || false);
+          setContactSharingDefault(myData.contact_sharing_default || false);
+          setCompany(myData.company || '');
+          setDegree(myData.degree || '');
+          setProjects(myData.projects || '');
+          setExperience(myData.experience || '');
+          setAchievements(myData.achievements || '');
+          setMentorshipInterests(myData.mentorship_interests || '');
+        }
 
-      // 2. Load current user's skills
-      const { data: userSkills } = await supabase
-        .from('profile_skills')
-        .select('skill_id')
-        .eq('user_id', user.id);
+        // 2. Load available skills
+        const { data: allSkills } = await supabase
+          .from('skills')
+          .select('id, name')
+          .order('name');
 
-      if (userSkills) {
-        setSelectedSkillIds(userSkills.map(s => s.skill_id));
+        if (allSkills) {
+          setAvailableSkills(allSkills);
+        }
+
+        // 3. Load user's own skills scoped by user.id
+        const { data: userSkills } = await supabase
+          .from('profile_skills')
+          .select('skill_id')
+          .eq('user_id', user.id);
+
+        if (userSkills) {
+          setSelectedSkillIds(userSkills.map(s => s.skill_id));
+        }
+      } catch (err) {
+        console.warn('Profile load notice:', err);
+      } finally {
+        setLoadingInitial(false);
       }
     }
 
-    loadSkillsAndCurrent();
+    loadOwnProfileData();
   }, [user]);
 
   const handleAvatarSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -141,16 +199,24 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
         headline: headline.trim() || null,
         bio: bio.trim() || null,
         phone_number: phoneNumber.trim() || null,
+        current_city: currentCity.trim() || null,
         linkedin_url: linkedinUrl.trim() || null,
         github_url: githubUrl.trim() || null,
         portfolio_url: portfolioUrl.trim() || null,
         timezone,
         directory_visibility_consent: directoryConsent,
+        contact_sharing_default: contactSharingDefault,
         avatar_storage_path: avatarStoragePath,
+        // Role-specific fields
+        company: company.trim() || null,
+        degree: degree.trim() || null,
+        projects: projects.trim() || null,
+        experience: experience.trim() || null,
+        achievements: achievements.trim() || null,
+        mentorship_interests: mentorshipInterests.trim() || null,
       });
 
       // 3. Update skills in profile_skills
-      // Delete removed skills
       const { data: currentSkills } = await supabase
         .from('profile_skills')
         .select('skill_id')
@@ -186,6 +252,15 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
       setSaving(false);
     }
   };
+
+  if (loadingInitial) {
+    return (
+      <div className="p-12 text-center text-slate-500 text-xs flex items-center justify-center gap-2">
+        <Loader2 className="w-4 h-4 animate-spin text-[#994073]" />
+        Loading your profile...
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 font-sans text-xs">
@@ -227,9 +302,9 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
         </div>
 
         <div className="text-center sm:text-left text-xs space-y-1">
-          <div className="font-semibold text-zinc-800">Profile Avatar</div>
+          <div className="font-semibold text-zinc-800">Profile Photo</div>
           <p className="text-zinc-500">
-            JPEG, PNG, or WebP. Capped strictly at 500 KB per Free Quota Storage Architecture (ADR-005).
+            JPEG, PNG, or WebP. Capped strictly at 500 KB.
           </p>
           {avatarFile && (
             <p className="text-emerald-700 font-medium">
@@ -239,7 +314,60 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
         </div>
       </div>
 
-      {/* Basic Profile Fields */}
+      {/* Role-Specific Non-Editable Institutional Verification Information */}
+      {role === 'STUDENT' && studentEnrolment && (
+        <div className="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+          <div className="flex items-center gap-2 text-sky-900 font-semibold">
+            <Lock className="w-4 h-4 text-sky-600" />
+            <span>Verified Institutional Academic Details (Official Registrar Record)</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
+            <div className="bg-white p-2.5 rounded-lg border border-sky-100">
+              <span className="text-[10px] text-zinc-500 uppercase block font-mono">Academic Institute / Programme</span>
+              <strong className="text-zinc-900">{studentEnrolment.academic_programmes?.name || 'IET'}</strong>
+            </div>
+            <div className="bg-white p-2.5 rounded-lg border border-sky-100">
+              <span className="text-[10px] text-zinc-500 uppercase block font-mono">Roll Number</span>
+              <strong className="text-zinc-900 font-mono">{studentEnrolment.roll_number}</strong>
+            </div>
+            <div className="bg-white p-2.5 rounded-lg border border-sky-100">
+              <span className="text-[10px] text-zinc-500 uppercase block font-mono">Current Semester</span>
+              <strong className="text-zinc-900">Semester {studentEnrolment.current_semester}</strong>
+            </div>
+          </div>
+          <p className="text-[11px] text-sky-800">
+            Official academic enrollments and roll numbers are governed by university administration and cannot be modified directly.
+          </p>
+        </div>
+      )}
+
+      {role === 'ALUMNI' && alumniVerification && (
+        <div className="p-4 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
+          <div className="flex items-center gap-2 text-purple-900 font-semibold">
+            <Lock className="w-4 h-4 text-purple-600" />
+            <span>Verified Graduation Credential (Official Alumni Office Record)</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
+            <div className="bg-white p-2.5 rounded-lg border border-purple-100">
+              <span className="text-[10px] text-zinc-500 uppercase block font-mono">Degree Programme</span>
+              <strong className="text-zinc-900">{alumniVerification.academic_programmes?.name || 'IET'}</strong>
+            </div>
+            <div className="bg-white p-2.5 rounded-lg border border-purple-100">
+              <span className="text-[10px] text-zinc-500 uppercase block font-mono">Graduation Year</span>
+              <strong className="text-zinc-900 font-mono">Class of {alumniVerification.claimed_graduation_year}</strong>
+            </div>
+            <div className="bg-white p-2.5 rounded-lg border border-purple-100">
+              <span className="text-[10px] text-zinc-500 uppercase block font-mono">Alumni Roll Number</span>
+              <strong className="text-zinc-900 font-mono">{alumniVerification.claimed_roll_number}</strong>
+            </div>
+          </div>
+          <p className="text-[11px] text-purple-800">
+            Verified graduation status is preserved in university archives and protected against profile overwriting.
+          </p>
+        </div>
+      )}
+
+      {/* Basic Profile Identity Fields */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono">
@@ -259,7 +387,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
 
         <div>
           <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono">
-            Headline / Designation
+            {role === 'ALUMNI' ? 'Current Designation' : role === 'STUDENT' ? 'Academic Headline' : 'Administrative Title'}
           </label>
           <div className="relative">
             <Briefcase className="w-4 h-4 text-zinc-400 absolute left-3 top-3" strokeWidth={1.75} />
@@ -267,38 +395,164 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
               type="text"
               value={headline}
               onChange={e => setHeadline(e.target.value)}
-              placeholder="e.g. Software Engineer @ CloudTech | IET '20"
+              placeholder={role === 'ALUMNI' ? 'e.g. Senior Software Engineer' : 'e.g. B.Tech CSE Student | AI Enthusiast'}
               className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] focus:border-[#D94E28] text-zinc-900"
             />
           </div>
         </div>
       </div>
 
+      {/* Alumni-Specific Professional Fields */}
+      {role === 'ALUMNI' && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-200">
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono flex items-center gap-1.5">
+              <Building className="w-3.5 h-3.5 text-[#D94E28]" />
+              Current Company / Organization
+            </label>
+            <input
+              type="text"
+              value={company}
+              onChange={e => setCompany(e.target.value)}
+              placeholder="e.g. Google, Microsoft, Startup, etc."
+              className="w-full px-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] bg-white text-zinc-900"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono flex items-center gap-1.5">
+              <GraduationCap className="w-3.5 h-3.5 text-[#0036A1]" />
+              Additional Degree / Specialization
+            </label>
+            <input
+              type="text"
+              value={degree}
+              onChange={e => setDegree(e.target.value)}
+              placeholder="e.g. M.S. Computer Science, MBA"
+              className="w-full px-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] bg-white text-zinc-900"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* About Section */}
       <div>
         <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono">
-          Biography & Background
+          About & Biography
         </label>
-        <div className="relative">
-          <Textarea
-            value={bio}
-            onChange={e => setBio(e.target.value)}
-            placeholder="Brief bio, research interests, career milestones, or mentorship focus..."
-            minHeight={84}
-            maxHeight={220}
-          />
-        </div>
+        <Textarea
+          value={bio}
+          onChange={e => setBio(e.target.value)}
+          placeholder="Brief overview of your background, interests, and aspirations..."
+          minHeight={84}
+          maxHeight={180}
+        />
       </div>
+
+      {/* Student-Specific Role Form Sections */}
+      {role === 'STUDENT' && (
+        <div className="space-y-4 border-t border-zinc-100 pt-4">
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono flex items-center gap-1.5">
+              <FolderGit2 className="w-3.5 h-3.5 text-[#D94E28]" />
+              Projects & Portfolios
+            </label>
+            <Textarea
+              value={projects}
+              onChange={e => setProjects(e.target.value)}
+              placeholder="Highlight key academic or personal software, design, or business projects..."
+              minHeight={70}
+              maxHeight={160}
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono flex items-center gap-1.5">
+              <Briefcase className="w-3.5 h-3.5 text-zinc-500" />
+              Internship & Hands-on Experience
+            </label>
+            <Textarea
+              value={experience}
+              onChange={e => setExperience(e.target.value)}
+              placeholder="Summer internships, hackathon participation, research assistantships..."
+              minHeight={70}
+              maxHeight={160}
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-amber-600" />
+              Achievements & Extracurriculars
+            </label>
+            <Textarea
+              value={achievements}
+              onChange={e => setAchievements(e.target.value)}
+              placeholder="Scholarships, club leadership, competition awards, academic milestones..."
+              minHeight={70}
+              maxHeight={160}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Alumni-Specific Role Form Sections */}
+      {role === 'ALUMNI' && (
+        <div className="space-y-4 border-t border-zinc-100 pt-4">
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono flex items-center gap-1.5">
+              <Briefcase className="w-3.5 h-3.5 text-[#D94E28]" />
+              Professional Work Experience
+            </label>
+            <Textarea
+              value={experience}
+              onChange={e => setExperience(e.target.value)}
+              placeholder="Career history, key responsibilities, leadership roles, and technical domains..."
+              minHeight={70}
+              maxHeight={160}
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono flex items-center gap-1.5">
+              <HeartHandshake className="w-3.5 h-3.5 text-emerald-600" />
+              Mentorship Interests & Areas of Guidance
+            </label>
+            <Textarea
+              value={mentorshipInterests}
+              onChange={e => setMentorshipInterests(e.target.value)}
+              placeholder="Topics you are eager to mentor students on: Career navigation, resume reviews, interview prep, system architecture..."
+              minHeight={70}
+              maxHeight={160}
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-amber-600" />
+              Key Achievements & Industry Recognition
+            </label>
+            <Textarea
+              value={achievements}
+              onChange={e => setAchievements(e.target.value)}
+              placeholder="Publications, patents, corporate awards, keynote speaking, notable contributions..."
+              minHeight={70}
+              maxHeight={160}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Contact & Social Links */}
       <div className="border-t border-zinc-100 pt-4 space-y-3">
         <h4 className="text-xs font-bold text-zinc-800 uppercase tracking-wider font-mono">
-          Contact & Professional Profiles
+          Contact & Location Details
         </h4>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-[11px] font-semibold text-zinc-700 uppercase mb-1 font-mono">
-              Phone Number (Private by default)
+              Phone Number
             </label>
             <div className="relative">
               <Phone className="w-4 h-4 text-zinc-400 absolute left-3 top-3" strokeWidth={1.75} />
@@ -307,12 +561,28 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
                 value={phoneNumber}
                 onChange={e => setPhoneNumber(e.target.value)}
                 placeholder="+91 98765 43210"
-                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] focus:border-[#D94E28] text-zinc-900 font-mono"
+                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] text-zinc-900 font-mono"
               />
             </div>
-            <p className="text-[10px] text-zinc-500 mt-0.5 font-sans">
-              Only shared upon bilateral connection consent (ADR-003).
+            <p className="text-[10px] text-zinc-500 mt-0.5">
+              Protected by bilateral connection consent.
             </p>
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-semibold text-zinc-700 uppercase mb-1 font-mono">
+              Current City / Location
+            </label>
+            <div className="relative">
+              <MapPin className="w-4 h-4 text-zinc-400 absolute left-3 top-3" strokeWidth={1.75} />
+              <input
+                type="text"
+                value={currentCity}
+                onChange={e => setCurrentCity(e.target.value)}
+                placeholder="e.g. Jaipur, Bengaluru, San Francisco"
+                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] text-zinc-900"
+              />
+            </div>
           </div>
 
           <div>
@@ -324,7 +594,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
               <select
                 value={timezone}
                 onChange={e => setTimezone(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] focus:border-[#D94E28] bg-white text-zinc-900 font-mono"
+                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] bg-white text-zinc-900 font-mono"
               >
                 <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
                 <option value="UTC">UTC</option>
@@ -336,10 +606,11 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {/* Social Links Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
           <div>
             <label className="block text-[11px] font-semibold text-zinc-700 uppercase mb-1 font-mono">
-              LinkedIn URL
+              LinkedIn Profile
             </label>
             <div className="relative">
               <Linkedin className="w-4 h-4 text-zinc-400 absolute left-3 top-3" strokeWidth={1.75} />
@@ -348,14 +619,14 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
                 value={linkedinUrl}
                 onChange={e => setLinkedinUrl(e.target.value)}
                 placeholder="https://linkedin.com/in/..."
-                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] focus:border-[#D94E28] text-zinc-900"
+                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] text-zinc-900"
               />
             </div>
           </div>
 
           <div>
             <label className="block text-[11px] font-semibold text-zinc-700 uppercase mb-1 font-mono">
-              GitHub URL
+              GitHub Profile
             </label>
             <div className="relative">
               <Github className="w-4 h-4 text-zinc-400 absolute left-3 top-3" strokeWidth={1.75} />
@@ -364,7 +635,7 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
                 value={githubUrl}
                 onChange={e => setGithubUrl(e.target.value)}
                 placeholder="https://github.com/..."
-                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] focus:border-[#D94E28] text-zinc-900"
+                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] text-zinc-900"
               />
             </div>
           </div>
@@ -380,85 +651,109 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ onCancel, onSaved 
                 value={portfolioUrl}
                 onChange={e => setPortfolioUrl(e.target.value)}
                 placeholder="https://mywebsite.com"
-                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] focus:border-[#D94E28] text-zinc-900"
+                className="w-full pl-9 pr-3 py-2 text-xs border border-zinc-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D94E28] text-zinc-900"
               />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Skills Selection */}
-      <div className="border-t border-zinc-100 pt-4">
-        <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-2 flex items-center gap-1.5 font-mono">
-          <Sparkles className="w-4 h-4 text-[#D94E28]" strokeWidth={1.75} />
-          Technical & Industry Skills
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {availableSkills.map(skill => {
-            const isSelected = selectedSkillIds.includes(skill.id);
-            return (
-              <button
-                key={skill.id}
-                type="button"
-                onClick={() => handleToggleSkill(skill.id)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                  isSelected
-                    ? 'bg-[#D94E28] text-white shadow-xs'
-                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-                }`}
-              >
-                {skill.name} {isSelected ? '✓' : '+'}
-              </button>
-            );
-          })}
+      {/* Skills Selection (for Students & Alumni) */}
+      {role !== 'ADMIN' && (
+        <div className="border-t border-zinc-100 pt-4">
+          <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-2 flex items-center gap-1.5 font-mono">
+            <Sparkles className="w-4 h-4 text-[#D94E28]" strokeWidth={1.75} />
+            Skills & Technical Domains
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {availableSkills.map(skill => {
+              const isSelected = selectedSkillIds.includes(skill.id);
+              return (
+                <button
+                  key={skill.id}
+                  type="button"
+                  onClick={() => handleToggleSkill(skill.id)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                    isSelected
+                      ? 'bg-[#D94E28] text-white shadow-xs'
+                      : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                  }`}
+                >
+                  {skill.name} {isSelected ? '✓' : '+'}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* Directory Visibility Consent (Privacy Architecture ADR-003) */}
-      <div className="border-t border-zinc-100 pt-4">
-        <div className="p-4 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
-          <div className="flex items-start gap-3">
+      {/* Privacy & Consent Controls */}
+      <div className="border-t border-zinc-100 pt-4 space-y-3">
+        <h4 className="text-xs font-bold text-zinc-800 uppercase tracking-wider font-mono">
+          Privacy & Visibility Preferences
+        </h4>
+
+        {/* Directory Visibility Consent */}
+        <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
+          <label className="flex items-start gap-3 cursor-pointer">
             <input
-              id="directory-consent"
               type="checkbox"
               checked={directoryConsent}
               onChange={e => setDirectoryConsent(e.target.checked)}
               className="mt-1 w-4 h-4 text-[#D94E28] border-zinc-300 rounded focus:ring-[#D94E28]"
             />
-            <label htmlFor="directory-consent" className="text-xs text-zinc-800">
-              <span className="font-semibold block mb-0.5 flex items-center gap-1.5">
+            <div className="text-xs text-zinc-800 space-y-0.5">
+              <span className="font-semibold block flex items-center gap-1.5">
                 {directoryConsent ? (
                   <>
-                    <Eye className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.75} />
-                    Opt In to Alumni Directory Discovery
+                    <Eye className="w-3.5 h-3.5 text-emerald-600" />
+                    Opted In to Directory Discovery
                   </>
                 ) : (
                   <>
-                    <EyeOff className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.75} />
-                    Keep Profile Private (Hidden from Directory)
+                    <EyeOff className="w-3.5 h-3.5 text-zinc-500" />
+                    Profile Hidden from Public Directory
                   </>
                 )}
               </span>
-              <span className="text-zinc-600">
-                By checking this box, you grant affirmative consent to publish your headline, bio, skills, and avatar in the searchable <code className="font-mono bg-white px-1 py-0.5 rounded border border-zinc-200">profile_directory_view</code>. Your email address and phone number remain completely private and hidden from the directory.
+              <p className="text-zinc-600">
+                Grant consent to appear in searches. Your private email and phone number are never exposed in public searches.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        {/* Contact Sharing Default */}
+        <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
+          <label className="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={contactSharingDefault}
+              onChange={e => setContactSharingDefault(e.target.checked)}
+              className="mt-1 w-4 h-4 text-[#D94E28] border-zinc-300 rounded focus:ring-[#D94E28]"
+            />
+            <div className="text-xs text-zinc-800 space-y-0.5">
+              <span className="font-semibold block flex items-center gap-1.5">
+                <Share2 className="w-3.5 h-3.5 text-[#0036A1]" />
+                Automatic Contact Sharing with Accepted Connections
               </span>
-            </label>
-          </div>
-          <p className="text-[10px] text-zinc-500 ml-7 font-sans">
-            Per PRD Section 4.3 & ADR-003, directory visibility defaults strictly to <code className="font-mono font-bold">FALSE</code> until affirmative consent is explicitly granted.
-          </p>
+              <p className="text-zinc-600">
+                Automatically share your verified email address with peers once a mutual connection request is accepted.
+              </p>
+            </div>
+          </label>
         </div>
       </div>
 
-      {/* Buttons */}
-      <div className="flex items-center justify-end gap-3 pt-2">
+      {/* Footer Buttons */}
+      <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-200">
         {onCancel && (
           <Button type="button" variant="outline" size="sm" disabled={saving} onClick={onCancel} className="text-xs">
             Cancel
           </Button>
         )}
-        <Button type="submit" variant="primary" size="sm" isLoading={saving} className="text-xs">
-          Save Changes
+        <Button type="submit" variant="primary" size="sm" isLoading={saving} className="text-xs bg-[#D94E28] hover:bg-[#b83e1e] text-white">
+          Save Profile Changes
         </Button>
       </div>
     </form>

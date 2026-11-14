@@ -295,3 +295,23 @@ A comprehensive test suite was authored and executed in `scripts/verify-student-
 
 ## 7. Remaining Blockers
 - **Zero (0) Blockers**: Both verification workflows (Official Roster Match and Manual Academic Entry) are functioning correctly, auditable in PostgreSQL, and verified through end-to-end automated tests.
+
+---
+
+## 8. Cloudflare Pages Production Deployment & Live Verification
+
+- **Production Target**: `https://jklu-connect.pages.dev`
+- **Deployment Preview**: `https://422eacbb.jklu-connect.pages.dev`
+- **Cloudflare Account ID**: `23524d08292b4b60ade083b48b473cb0`
+- **Deployment Tool**: Wrangler v4.162.0
+- **Git Commit**: `85e715c fix(admin): repair student enrollment verification, add two-mode roster/manual verification system`
+
+### Live Production Smoke Test Results
+All endpoints verified with HTTP 200 OK, SPA root rendering, strict CSP, and security headers:
+- `https://jklu-connect.pages.dev`: `HTTP 200 OK`, `nosniff`, `DENY`, `CSP: active`
+- `https://jklu-connect.pages.dev/login`: `HTTP 200 OK`, `nosniff`, `DENY`, `CSP: active`
+- `https://jklu-connect.pages.dev/dashboard`: `HTTP 200 OK`, `nosniff`, `DENY`, `CSP: active`
+- `https://jklu-connect.pages.dev/admin`: `HTTP 200 OK`, `nosniff`, `DENY`, `CSP: active`
+- `https://jklu-connect.pages.dev/directory`: `HTTP 200 OK`, `nosniff`, `DENY`, `CSP: active`
+- `https://422eacbb.jklu-connect.pages.dev`: `HTTP 200 OK`, `nosniff`, `DENY`, `CSP: active`
+

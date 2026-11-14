@@ -8,6 +8,12 @@ export type VerificationStatus = Database['public']['Enums']['verification_statu
 export type UserProfile = Database['public']['Tables']['users']['Row'] & {
   current_city?: string | null;
   location_visibility_consent?: boolean | null;
+  company?: string | null;
+  degree?: string | null;
+  projects?: string | null;
+  experience?: string | null;
+  achievements?: string | null;
+  mentorship_interests?: string | null;
 };
 
 export type StudentEnrolment = Database['public']['Tables']['student_enrolments']['Row'] & {

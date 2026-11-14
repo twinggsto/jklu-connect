@@ -1,7 +1,7 @@
 import type { Database } from './database.types';
 
 export type MentorshipRequestStatus = Database['public']['Enums']['mentorship_request_status'];
-export type SessionStatus = Database['public']['Enums']['session_status'];
+export type SessionStatus = Database['public']['Enums']['session_status'] | 'AWAITING_COMPLETION';
 
 export interface MentorProfile {
   id: string;
@@ -78,6 +78,8 @@ export interface MentorshipSession {
   meeting_link: string | null;
   status: SessionStatus;
   cancellation_reason: string | null;
+  completed_at?: string | null;
+  completed_by?: string | null;
   created_at: string;
   updated_at: string;
   // Joined details
@@ -105,7 +107,11 @@ export interface SessionFeedback {
   student_id: string;
   mentor_id: string;
   rating: number; // 1 to 5
+  communication_rating?: number | null;
+  helpfulness_rating?: number | null;
+  relevance_rating?: number | null;
   feedback_text: string | null;
+  suggestions?: string | null;
   is_public: boolean;
   submitted_at: string;
   student_name?: string;

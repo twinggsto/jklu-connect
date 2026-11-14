@@ -414,6 +414,8 @@ export function useMentorship() {
         meeting_link: row.meeting_link,
         status: row.status,
         cancellation_reason: row.cancellation_reason,
+        completed_at: row.completed_at,
+        completed_by: row.completed_by,
         created_at: row.created_at,
         updated_at: row.updated_at,
         student: row.student,
@@ -819,29 +821,48 @@ export function useMentorship() {
     await loadSessions();
   }, [loadSessions]);
 
+  const getMeetingAccess = useCallback(async (sessionId: string) => {
+    const { data, error: rpcErr } = await (supabase.rpc as any)('get_session_meeting_access', {
+      p_session_id: sessionId,
+    });
+
+    if (rpcErr) throw rpcErr;
+    await loadSessions();
+    return data as {
+      session_id: string;
+      meeting_link: string;
+      status: string;
+      scheduled_start_at: string;
+      scheduled_end_at: string;
+      server_time: string;
+    };
+  }, [loadSessions]);
+
   const submitFeedback = useCallback(async (params: {
     session_id: string;
-    mentor_id: string;
+    mentor_id?: string;
     rating: number;
+    communication_rating?: number;
+    helpfulness_rating?: number;
+    relevance_rating?: number;
     feedback_text?: string;
+    suggestions?: string;
     is_public?: boolean;
   }) => {
     if (!user) throw new Error('Must be signed in to submit feedback');
 
-    const { data, error: insErr } = await supabase
-      .from('session_feedback')
-      .insert({
-        session_id: params.session_id,
-        mentor_id: params.mentor_id,
-        student_id: user.id,
-        rating: params.rating,
-        feedback_text: params.feedback_text?.trim() || null,
-        is_public: params.is_public ?? false,
-      })
-      .select()
-      .single();
+    const { data, error: rpcErr } = await (supabase.rpc as any)('submit_mentorship_feedback', {
+      p_session_id: params.session_id,
+      p_rating: params.rating,
+      p_communication_rating: params.communication_rating ?? null,
+      p_helpfulness_rating: params.helpfulness_rating ?? null,
+      p_relevance_rating: params.relevance_rating ?? null,
+      p_feedback_text: params.feedback_text?.trim() || null,
+      p_suggestions: params.suggestions?.trim() || null,
+      p_is_public: params.is_public ?? false,
+    });
 
-    if (insErr) throw insErr;
+    if (rpcErr) throw rpcErr;
     await loadSessions();
     return data;
   }, [user, loadSessions]);
@@ -941,6 +962,7 @@ export function useMentorship() {
     completeSession,
     cancelSession,
     updateMeetingLink,
+    getMeetingAccess,
     submitFeedback,
     // Explicit retries
     retrySessions: loadSessions,

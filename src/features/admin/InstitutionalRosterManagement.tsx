@@ -4,7 +4,6 @@ import {
   School,
   Search,
   UserPlus,
-  GraduationCap,
   Layers,
   CheckCircle,
   Loader2,
@@ -17,9 +16,9 @@ import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { useAdmin } from '../../hooks/useAdmin';
 import { StudentCsvRosterImporter } from './StudentCsvRosterImporter';
+import { AcademicHierarchyExplorer } from './AcademicHierarchyExplorer';
 import type {
   InstitutionalEnrolmentItem,
-  AcademicInstitute,
   AcademicProgramme,
   AcademicCohort,
 } from '../../types/admin';
@@ -40,7 +39,6 @@ export const InstitutionalRosterManagement: React.FC = () => {
   const [programmeFilter, setProgrammeFilter] = useState<string>('ALL');
 
   // Academic Reference
-  const [institutes, setInstitutes] = useState<AcademicInstitute[]>([]);
   const [programmes, setProgrammes] = useState<AcademicProgramme[]>([]);
   const [cohorts, setCohorts] = useState<AcademicCohort[]>([]);
 
@@ -55,7 +53,6 @@ export const InstitutionalRosterManagement: React.FC = () => {
 
   const loadReference = async () => {
     const ref = await fetchAcademicReference();
-    setInstitutes(ref.institutes);
     setProgrammes(ref.programmes);
     setCohorts(ref.cohorts);
     if (ref.programmes.length > 0 && !newProgrammeId) {
@@ -158,7 +155,7 @@ export const InstitutionalRosterManagement: React.FC = () => {
             }`}
           >
             <Layers className="w-4 h-4" />
-            Academic Hierarchy Reference
+            Academic Hierarchy & Batches
           </button>
         </div>
 
@@ -179,7 +176,7 @@ export const InstitutionalRosterManagement: React.FC = () => {
         <StudentCsvRosterImporter onImportSuccess={loadEnrolments} />
       )}
 
-      {activeTab === 'ROSTER' ? (
+      {activeTab === 'ROSTER' && (
         <>
           {/* Search & Filter */}
           <Card variant="default" className="shadow-sm">
@@ -309,70 +306,11 @@ export const InstitutionalRosterManagement: React.FC = () => {
             </CardContent>
           </Card>
         </>
-      ) : (
-        /* Academic Reference Hierarchy View */
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card variant="default" className="shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <School className="w-4 h-4 text-[#994073]" />
-                Institutes ({institutes.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {institutes.map((inst) => (
-                <div key={inst.id} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs">
-                  <div className="font-bold text-slate-900">{inst.name}</div>
-                  <div className="text-slate-500 font-mono text-[11px]">Code: {inst.code}</div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+      )}
 
-          <Card variant="default" className="shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-blue-600" />
-                Programmes ({programmes.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {programmes.map((prog) => (
-                <div key={prog.id} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-900">{prog.name}</span>
-                    <Badge variant="blue" size="sm">{prog.code}</Badge>
-                  </div>
-                  <div className="text-[11px] text-slate-500">
-                    Duration: {prog.duration_semesters} Semesters • Degree: {prog.degree_level || 'Undergraduate'}
-                  </div>
-                  <Badge variant={prog.verification_status === 'INSTITUTIONALLY_VERIFIED' ? 'success' : 'warning'} size="sm">
-                    {prog.verification_status}
-                  </Badge>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-
-          <Card variant="default" className="shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
-                <Layers className="w-4 h-4 text-purple-600" />
-                Cohorts ({cohorts.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {cohorts.map((c) => (
-                <div key={c.id} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs">
-                  <div className="font-bold text-slate-900">{c.cohort_label}</div>
-                  <div className="text-slate-500 font-mono text-[11px]">
-                    Admission Year: {c.admission_year}
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        </div>
+      {/* Academic Hierarchy & Batches Explorer View */}
+      {activeTab === 'HIERARCHY' && (
+        <AcademicHierarchyExplorer />
       )}
 
       {/* Add Pre-Enrolled Student Modal */}

@@ -443,6 +443,59 @@ export const ProfilePage: React.FC = () => {
                 </Card>
               </div>
 
+              {/* Projects, Experience & Achievements Sections */}
+              {(profile.projects || profile.experience || profile.achievements || profile.mentorship_interests) && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {profile.projects && (
+                    <div className="p-4 rounded-xl bg-zinc-50/70 border border-zinc-200/80 space-y-1">
+                      <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider font-mono flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#D94E28]" />
+                        Projects & Portfolios
+                      </h4>
+                      <p className="text-xs text-zinc-700 leading-relaxed whitespace-pre-line">
+                        {profile.projects}
+                      </p>
+                    </div>
+                  )}
+
+                  {profile.experience && (
+                    <div className="p-4 rounded-xl bg-zinc-50/70 border border-zinc-200/80 space-y-1">
+                      <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider font-mono flex items-center gap-1.5">
+                        <GraduationCap className="w-3.5 h-3.5 text-[#0036A1]" />
+                        Work & Hands-on Experience
+                      </h4>
+                      <p className="text-xs text-zinc-700 leading-relaxed whitespace-pre-line">
+                        {profile.experience}
+                      </p>
+                    </div>
+                  )}
+
+                  {profile.mentorship_interests && (
+                    <div className="p-4 rounded-xl bg-zinc-50/70 border border-zinc-200/80 space-y-1">
+                      <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider font-mono flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                        Mentorship Guidance & Focus Areas
+                      </h4>
+                      <p className="text-xs text-zinc-700 leading-relaxed whitespace-pre-line">
+                        {profile.mentorship_interests}
+                      </p>
+                    </div>
+                  )}
+
+                  {profile.achievements && (
+                    <div className="p-4 rounded-xl bg-zinc-50/70 border border-zinc-200/80 space-y-1">
+                      <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider font-mono flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                        Achievements & Recognition
+                      </h4>
+                      <p className="text-xs text-zinc-700 leading-relaxed whitespace-pre-line">
+                        {profile.achievements}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Skills */}
               {skills.length > 0 && (
                 <div className="space-y-2">

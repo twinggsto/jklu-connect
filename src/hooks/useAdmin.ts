@@ -10,6 +10,10 @@ import type {
   AcademicInstitute,
   AcademicProgramme,
   AcademicCohort,
+  AcademicHierarchyBatchAnalytics,
+  BatchMember,
+  NextRollNumberResponse,
+  AllocateRollNumberResponse,
   UserRole,
   AccountStatus,
 } from '../types/admin';
@@ -842,6 +846,106 @@ export const useAdmin = () => {
     }
   }, []);
 
+  /**
+   * Fetch real-time academic hierarchy batch analytics
+   */
+  const fetchBatchAnalytics = useCallback(async (): Promise<AcademicHierarchyBatchAnalytics[]> => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { data, error: rpcErr } = await supabase.rpc('admin_get_academic_hierarchy_batch_analytics');
+      if (rpcErr) throw rpcErr;
+      return (data || []) as unknown as AcademicHierarchyBatchAnalytics[];
+    } catch (err: unknown) {
+      const diag = extractAdminError(err, 'Failed to fetch academic hierarchy batch analytics');
+      setError(diag.message);
+      return [];
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  /**
+   * Fetch batch members (students and alumni) for a specific cohort / programme / batch
+   */
+  const fetchBatchMembers = useCallback(async (params?: {
+    cohortId?: string;
+    programmeId?: string;
+    admissionYear?: number;
+    role?: 'ALL' | 'STUDENT' | 'ALUMNI';
+    search?: string;
+  }): Promise<BatchMember[]> => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { data, error: rpcErr } = await supabase.rpc('admin_get_batch_members', {
+        p_cohort_id: params?.cohortId || null,
+        p_programme_id: params?.programmeId || null,
+        p_admission_year: params?.admissionYear || null,
+        p_role: params?.role || 'ALL',
+        p_search: params?.search?.trim() || '',
+      });
+      if (rpcErr) throw rpcErr;
+      return (data || []) as unknown as BatchMember[];
+    } catch (err: unknown) {
+      const diag = extractAdminError(err, 'Failed to fetch batch members');
+      setError(diag.message);
+      return [];
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  /**
+   * Preview the next sequence and suggested roll number for a programme and admission year
+   */
+  const getNextRollNumber = useCallback(async (
+    programmeId: string,
+    admissionYear: number
+  ): Promise<NextRollNumberResponse | null> => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { data, error: rpcErr } = await supabase.rpc('admin_get_next_roll_number', {
+        p_programme_id: programmeId,
+        p_admission_year: admissionYear,
+      });
+      if (rpcErr) throw rpcErr;
+      return data as unknown as NextRollNumberResponse;
+    } catch (err: unknown) {
+      const diag = extractAdminError(err, 'Failed to compute next roll number');
+      setError(diag.message);
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  /**
+   * Atomically allocate and reserve the next roll number in the sequence
+   */
+  const allocateNextRollNumber = useCallback(async (
+    programmeId: string,
+    admissionYear: number
+  ): Promise<AllocateRollNumberResponse | null> => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { data, error: rpcErr } = await supabase.rpc('admin_allocate_next_roll_number', {
+        p_programme_id: programmeId,
+        p_admission_year: admissionYear,
+      });
+      if (rpcErr) throw rpcErr;
+      return data as unknown as AllocateRollNumberResponse;
+    } catch (err: unknown) {
+      const diag = extractAdminError(err, 'Failed to allocate roll number sequence');
+      setError(diag.message);
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   return {
     loading,
     error,
@@ -859,5 +963,9 @@ export const useAdmin = () => {
     createEnrolment,
     fetchAcademicReference,
     fetchAuditLogs,
+    fetchBatchAnalytics,
+    fetchBatchMembers,
+    getNextRollNumber,
+    allocateNextRollNumber,
   };
 };

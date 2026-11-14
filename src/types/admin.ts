@@ -171,6 +171,69 @@ export interface AcademicCohort {
   programme_id: string;
   cohort_label: string;
   admission_year: number;
+  expected_graduation_year?: number;
+}
+
+export interface AcademicHierarchyBatchAnalytics {
+  cohort_id: string;
+  admission_year: number;
+  expected_graduation_year: number;
+  cohort_label: string;
+  programme_id: string;
+  programme_code: string;
+  programme_name: string;
+  duration_semesters: number;
+  institute_id: string;
+  institute_code: string;
+  institute_name: string;
+  registered_students: number;
+  verified_students: number;
+  pending_students: number;
+  rejected_or_suspended_students: number;
+  unlinked_roster_count: number;
+  active_alumni: number;
+  pending_alumni: number;
+  total_unique_members: number;
+}
+
+export interface BatchMember {
+  user_id: string | null;
+  role: 'STUDENT' | 'ALUMNI';
+  full_name: string | null;
+  email: string | null;
+  roll_number: string;
+  programme_id: string;
+  programme_code: string;
+  programme_name: string;
+  institute_code: string;
+  cohort_id: string | null;
+  admission_year: number | null;
+  graduation_year: number | null;
+  current_semester: number | null;
+  status: string;
+  is_verified: boolean;
+  verification_source: string | null;
+  account_status: AccountStatus | null;
+  avatar_storage_path: string | null;
+  created_at: string;
+}
+
+export interface NextRollNumberResponse {
+  programme_id: string;
+  programme_code: string;
+  programme_name: string;
+  admission_year: number;
+  prefix: string;
+  next_sequence: number;
+  suggested_roll_number: string;
+}
+
+export interface AllocateRollNumberResponse {
+  success: boolean;
+  roll_number: string;
+  programme_id: string;
+  admission_year: number;
+  sequence: number;
 }
 
 export interface AdministrativeAuditLogItem {
