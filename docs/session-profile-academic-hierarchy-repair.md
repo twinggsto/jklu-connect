@@ -204,3 +204,66 @@ All responsive viewports were captured and verified via Chrome DevTools Protocol
 - `src/features/admin/InstitutionalRosterManagement.tsx`: Integrated hierarchy explorer into the administrative roster dashboard.
 - `scripts/verify-mentorship-profile-hierarchy.ts`: Automated test suite covering all 3 modules.
 - `scripts/capture-mentorship-profile-hierarchy-screenshots.ts`: Responsive screenshot capture automation.
+- `scripts/verify-post-implementation-tests.ts`: Rigorous post-implementation verification script covering Test 1, Test 2, and Test 3.
+
+---
+
+## 7. Post-Implementation Verification & Security Audit Addendum
+
+A comprehensive, non-destructive post-implementation security and functional verification pass was executed on the live hosted database (`uyqjpvqsqvipjkajigvn`) using `scripts/verify-post-implementation-tests.ts`.
+
+### 7.1 Test 1: Session Lifecycle & Access Control
+
+| Requirement / Invariant | Result | Evidence / Behavior |
+| :--- | :--- | :--- |
+| **Early Join Lock** | **PASS** | `get_session_meeting_access` rejected attempt before start time with `P0002 SESSION_NOT_STARTED` specifying exact IST start time. |
+| **Meeting Link Privacy** | **PASS** | Unrelated Student B and Alumni B were rejected with `42501 UNAUTHORIZED`. Anonymous caller was rejected with `28000 UNAUTHENTICATED`. Meeting link is strictly isolated to active session participants. |
+| **Post-End Join Lock** | **PASS** | `get_session_meeting_access` rejected join attempt after scheduled end with `P0002 SESSION_JOIN_CLOSED`. |
+| **Awaiting-Completion State** | **PASS** | In the frontend (`SessionsManager.tsx`), an interval ticker (10s) continuously recomputes `isPastEnd = currentTime >= sessionEnd`. As soon as the end time elapses, `displayStatus` transitions to `"AWAITING COMPLETION"` and displays the completion banner dynamically **without requiring user navigation**. In PostgreSQL, transitioning to `AWAITING_COMPLETION` post-end is permitted by trigger `guard_mentorship_session_transitions`. |
+| **Student Completion** | **PASS** | Student marked session completed via `complete_mentorship_session` RPC. Verified DB record: `status = 'COMPLETED'`, `completed_by = student_id`, `completed_at` populated. |
+| **Alumni Completion** | **PASS** | Alumni mentor marked session completed via `complete_mentorship_session` RPC. Verified DB record: `status = 'COMPLETED'`, `completed_by = alumni_id`, `completed_at` populated. |
+| **Idempotency & Duplicate Guards** | **PASS** | Calling `complete_mentorship_session` a second time on an already completed session returned immediately with zero errors. Exactly 1 completion history record maintained in `session_status_history` (no duplicate history rows or redundant notifications). |
+| **Feedback Authorization** | **PASS** | Unrelated Student B denied feedback submission (`42501 UNAUTHORIZED`). Alumni Mentor denied feedback submission (`42501 UNAUTHORIZED`). Premature feedback on non-completed session denied (`P0003 SESSION_NOT_COMPLETED`). |
+| **Single Feedback Record** | **PASS** | Exactly 1 feedback record maintained per session. Second feedback submission cleanly updated the existing record in-place (`session_feedback` upsert invariant). |
+
+### 7.2 Test 2: Profile Security & Data Isolation
+
+| Requirement / Invariant | Result | Evidence / Behavior |
+| :--- | :--- | :--- |
+| **Student A Own Profile Read** | **PASS** | Student A successfully fetched full own profile row (`users`), including sensitive fields: institutional email (`student.demo@jklu.edu.in`), `directory_visibility_consent`, and `contact_sharing_default`. |
+| **Student B Direct Read Denial** | **PASS** | Direct `SELECT * FROM users WHERE id = student_a_id` executed by Student B returned **0 rows** due to PostgreSQL RLS anti-scraping policy. |
+| **Alumni Read Denial on Enrolments** | **PASS** | Direct `SELECT * FROM student_enrolments WHERE user_id = student_b_id` executed by Alumni A returned **0 rows** due to strict participant/AAL2 admin RLS scoping. |
+| **Admin AAL1 Denial / AAL2 Grant** | **PASS** | Admin with AAL1 session calling `admin_verify_student_enrolment` was rejected with `42501 UNAUTHORIZED: Verifying student enrollment requires Administrator role with AAL2 MFA`. Admin with verified AAL2 TOTP session was granted full administrative access. |
+| **Client Cache Isolation** | **PASS** | `AuthContext.tsx` explicitly calls `queryClient.clear()` and `supabase.removeAllChannels()` on `signOut()`. On login or account switching, the cache is completely purged, preventing stale user data from bleeding across sessions. |
+| **Directory Privacy vs Direct Tables** | **PASS** | `profile_directory_view` completely omits `phone_number`, `current_city`, and `account_status`. Toggling `directory_visibility_consent = false` completely excludes the user from appearing in the directory view. |
+
+### 7.3 Test 3: Academic Hierarchy & Data Integrity
+
+| Requirement / Invariant | Result | Evidence / Behavior |
+| :--- | :--- | :--- |
+| **Batch Analytics vs Database Records** | **PASS** | `admin_get_academic_hierarchy_batch_analytics` reported 10 cohort batches matching all 10 rows in `academic_cohorts`. In `BTECH_CSE_2024`, analytics reported 4 registered students and 1 unlinked registrar roster entry, exactly matching raw rows in `student_enrolments`. |
+| **Admission Year vs Graduation Year** | **PASS** | All 10 cohorts verified: `expected_graduation_year - admission_year = duration_semesters / 2` (4 years for 8-semester B.Tech/B.Des, 3 years for 6-semester BBA). |
+| **Member Deduplication** | **PASS** | `total_unique_members` computed as `COUNT(DISTINCT COALESCE(se.user_id, av.user_id))`, strictly preventing double counting across student and alumni tables. |
+| **Test Roll Number Investigation (`2025BTECH075`)** | **CONFIRMED** | - `student_enrolments`: **0 records** found with `roll_number = '2025BTECH075'`.<br>- `alumni_verifications`: **0 records** found with `claimed_roll_number = '2025BTECH075'`.<br>- `roll_number_sequences`: Row exists for `programme_id = 20000000-0000-4000-a000-000000000001`, `admission_year = 2025`, `prefix = 'BTECH'`, `last_sequence = 75`.<br>- `administrative_audit_logs`: Audit row `2840f2ea-36cd-4af2-bd54-6b6ec8b2b9d9` records action `ALLOCATE_ROLL_NUMBER`.<br>- **Safety Result**: No real student or alumni was ever assigned this test number. |
+| **Production Allocation Freeze** | **CONFIRMED** | **Zero additional production roll numbers were allocated or reserved during this test pass.** |
+
+### 7.4 Test 4: Release Readiness & Deployment Status
+
+| Component | Current State | Release Readiness Notes |
+| :--- | :--- | :--- |
+| **Git Working Tree** | Clean | Current branch `main`. No uncommitted tracked changes. |
+| **GitHub Remote** | Ahead by 3 commits | Local `main` is ahead of `origin/main` (`https://github.com/twinggsto/jklu-connect.git`) by commits `a5ab95f`, `85e715c`, and `32b38ac`. **Not yet pushed (awaiting authorization).** |
+| **Hosted Supabase Database** | Live & Fully Migrated | All schema extensions, functions, and triggers from `20261114000001_mentorship_profile_hierarchy_lifecycle.sql` and `20261113000001_full_audit_stabilization.sql` are active in PostgreSQL 17.11 (`uyqjpvqsqvipjkajigvn`). |
+| **Production Frontend** | Live (`https://jklu-connect.pages.dev`) | Serving prior build `assets/index-DG3SwwkF.js`. The newly verified production build `assets/index-ArTMGy5b.js` is compiled and staged in `dist/`. **Not yet deployed (awaiting authorization).** |
+| **Static Verification** | Clean | `npm run typecheck`: **0 errors**. `npm run build`: **0 errors**. `verify-full-audit.ts`: **8/8 suites passed**. |
+
+### 7.5 Remaining Risks & Engineering Notes
+
+1. **PostgreSQL Exception Rollback on Inline Updates**:
+   - In PostgreSQL, calling `RAISE EXCEPTION` aborts and rolls back any DML executed inside that transaction block.
+   - For `get_session_meeting_access`, when the meeting join window has elapsed, the function raises `P0002 SESSION_JOIN_CLOSED`. Any inline attempt to `UPDATE mentorship_sessions SET status = 'AWAITING_COMPLETION'` within the same call is naturally rolled back by the database engine.
+   - **Resolution Architecture**: The client-side interval timer in `SessionsManager.tsx` handles this correctly in real time by checking `currentTime >= sessionEnd` and dynamically displaying `"AWAITING COMPLETION"` without requiring user navigation or database mutation. The database row is then formally transitioned to `COMPLETED` when either participant triggers `complete_mentorship_session`.
+2. **Roll Number Concurrency Under High Bursts**:
+   - `admin_get_next_roll_number` calculates the preview sequence dynamically, and `admin_allocate_next_roll_number` executes an `INSERT ... ON CONFLICT DO UPDATE`. Under high concurrency at the exact same millisecond, two administrators previewing the same cohort might see the same preview sequence until one executes the reservation. The sequence registry table's `ON CONFLICT` clause prevents primary key collision, but administrators should be advised that the sequence preview is dynamic until allocated.
+3. **Absence of Background Cron Daemon**:
+   - The hosted Supabase instance does not have `pg_cron` running. All time-dependent lifecycle events rely on client tickers, RPC call guards, and administrative batch actions. This design is fully decoupled and resilient against cron worker outages.

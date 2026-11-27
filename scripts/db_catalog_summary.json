@@ -1,0 +1,3997 @@
+{
+  "academic_cohorts": {
+    "columns": [
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "programme_version_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "programme_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "admission_year",
+        "ordinal_position": 4,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "expected_graduation_year",
+        "ordinal_position": 5,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "cohort_label",
+        "ordinal_position": 6,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "is_active",
+        "ordinal_position": 7,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "true"
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "created_at",
+        "ordinal_position": 8,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "programme_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "programme_versions",
+        "foreign_column_name": "programme_id",
+        "constraint_name": "fk_cohort_programme_version",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "programme_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "programme_versions",
+        "foreign_column_name": "id",
+        "constraint_name": "fk_cohort_programme_version",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "programme_version_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "programme_versions",
+        "foreign_column_name": "id",
+        "constraint_name": "fk_cohort_programme_version",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "academic_cohorts",
+        "column_name": "programme_version_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "programme_versions",
+        "foreign_column_name": "programme_id",
+        "constraint_name": "fk_cohort_programme_version",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "academic_institutes": {
+    "columns": [
+      {
+        "table_name": "academic_institutes",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "academic_institutes",
+        "column_name": "code",
+        "ordinal_position": 2,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_institutes",
+        "column_name": "name",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_institutes",
+        "column_name": "is_active",
+        "ordinal_position": 4,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "true"
+      },
+      {
+        "table_name": "academic_institutes",
+        "column_name": "created_at",
+        "ordinal_position": 5,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": []
+  },
+  "academic_programmes": {
+    "columns": [
+      {
+        "table_name": "academic_programmes",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "academic_programmes",
+        "column_name": "institute_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_programmes",
+        "column_name": "code",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_programmes",
+        "column_name": "name",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_programmes",
+        "column_name": "degree_level",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_programmes",
+        "column_name": "duration_semesters",
+        "ordinal_position": 6,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "academic_programmes",
+        "column_name": "verification_status",
+        "ordinal_position": 7,
+        "data_type": "USER-DEFINED",
+        "udt_name": "programme_verification_status",
+        "is_nullable": "NO",
+        "column_default": "'PROVISIONAL'::programme_verification_status"
+      },
+      {
+        "table_name": "academic_programmes",
+        "column_name": "is_active",
+        "ordinal_position": 8,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "true"
+      },
+      {
+        "table_name": "academic_programmes",
+        "column_name": "created_at",
+        "ordinal_position": 9,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "academic_programmes",
+        "column_name": "institute_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_institutes",
+        "foreign_column_name": "id",
+        "constraint_name": "academic_programmes_institute_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "administrative_audit_logs": {
+    "columns": [
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "actor_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "action_type",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "target_entity",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "target_id",
+        "ordinal_position": 5,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "metadata",
+        "ordinal_position": 6,
+        "data_type": "jsonb",
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": "'{}'::jsonb"
+      },
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "ip_address",
+        "ordinal_position": 7,
+        "data_type": "inet",
+        "udt_name": "inet",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "user_agent",
+        "ordinal_position": 8,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "created_at",
+        "ordinal_position": 9,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "administrative_audit_logs",
+        "column_name": "actor_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "administrative_audit_logs_actor_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      }
+    ]
+  },
+  "alumni_verifications": {
+    "columns": [
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "user_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "document_storage_path",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "document_sha256",
+        "ordinal_position": 4,
+        "data_type": "character",
+        "udt_name": "bpchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "claimed_programme_id",
+        "ordinal_position": 5,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "claimed_graduation_year",
+        "ordinal_position": 6,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "claimed_roll_number",
+        "ordinal_position": 7,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "verification_status",
+        "ordinal_position": 8,
+        "data_type": "USER-DEFINED",
+        "udt_name": "verification_status",
+        "is_nullable": "NO",
+        "column_default": "'SUBMITTED'::verification_status"
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "admin_reviewer_id",
+        "ordinal_position": 9,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "rejection_reason",
+        "ordinal_position": 10,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "reviewed_at",
+        "ordinal_position": 11,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "document_purged_at",
+        "ordinal_position": 12,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "created_at",
+        "ordinal_position": 13,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "updated_at",
+        "ordinal_position": 14,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "admin_reviewer_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "alumni_verifications_admin_reviewer_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "claimed_programme_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_programmes",
+        "foreign_column_name": "id",
+        "constraint_name": "alumni_verifications_claimed_programme_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "alumni_verifications",
+        "column_name": "user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "alumni_verifications_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "completion_import_batches": {
+    "columns": [
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "uploaded_by_admin_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "filename",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "file_sha256",
+        "ordinal_position": 4,
+        "data_type": "character",
+        "udt_name": "bpchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "total_records",
+        "ordinal_position": 5,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "valid_records",
+        "ordinal_position": 6,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": "0"
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "error_records",
+        "ordinal_position": 7,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": "0"
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "dry_run_completed_at",
+        "ordinal_position": 8,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "committed_at",
+        "ordinal_position": 9,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "created_at",
+        "ordinal_position": 10,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "completion_import_batches",
+        "column_name": "uploaded_by_admin_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "completion_import_batches_uploaded_by_admin_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "completion_records": {
+    "columns": [
+      {
+        "table_name": "completion_records",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "completion_records",
+        "column_name": "batch_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_records",
+        "column_name": "enrolment_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_records",
+        "column_name": "completion_date",
+        "ordinal_position": 4,
+        "data_type": "date",
+        "udt_name": "date",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_records",
+        "column_name": "degree_awarded",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_records",
+        "column_name": "cgpa",
+        "ordinal_position": 6,
+        "data_type": "numeric",
+        "udt_name": "numeric",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_records",
+        "column_name": "created_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "completion_records",
+        "column_name": "batch_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "completion_import_batches",
+        "foreign_column_name": "id",
+        "constraint_name": "completion_records_batch_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "completion_records",
+        "column_name": "enrolment_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "student_enrolments",
+        "foreign_column_name": "id",
+        "constraint_name": "completion_records_enrolment_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "completion_staged_records": {
+    "columns": [
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "batch_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "row_number",
+        "ordinal_position": 3,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "roll_number",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "programme_code",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "graduation_year",
+        "ordinal_position": 6,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "raw_row_data",
+        "ordinal_position": 7,
+        "data_type": "jsonb",
+        "udt_name": "jsonb",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "validation_status",
+        "ordinal_position": 8,
+        "data_type": "USER-DEFINED",
+        "udt_name": "staging_row_status",
+        "is_nullable": "NO",
+        "column_default": "'PENDING'::staging_row_status"
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "validation_error_message",
+        "ordinal_position": 9,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "created_at",
+        "ordinal_position": 10,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "completion_staged_records",
+        "column_name": "batch_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "completion_import_batches",
+        "foreign_column_name": "id",
+        "constraint_name": "completion_staged_records_batch_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "connection_requests": {
+    "columns": [
+      {
+        "table_name": "connection_requests",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "connection_requests",
+        "column_name": "sender_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "connection_requests",
+        "column_name": "recipient_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "connection_requests",
+        "column_name": "personal_note",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "connection_requests",
+        "column_name": "status",
+        "ordinal_position": 5,
+        "data_type": "USER-DEFINED",
+        "udt_name": "connection_request_status",
+        "is_nullable": "NO",
+        "column_default": "'PENDING'::connection_request_status"
+      },
+      {
+        "table_name": "connection_requests",
+        "column_name": "created_at",
+        "ordinal_position": 6,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "connection_requests",
+        "column_name": "responded_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "connection_requests",
+        "column_name": "recipient_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "connection_requests_recipient_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "connection_requests",
+        "column_name": "sender_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "connection_requests_sender_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "connections": {
+    "columns": [
+      {
+        "table_name": "connections",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "connections",
+        "column_name": "user_one_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "connections",
+        "column_name": "user_two_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "connections",
+        "column_name": "created_at",
+        "ordinal_position": 4,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "connections",
+        "column_name": "user_one_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "connections_user_one_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "connections",
+        "column_name": "user_two_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "connections_user_two_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "contact_sharing_consents": {
+    "columns": [
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "grantor_user_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "grantee_user_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "share_email",
+        "ordinal_position": 4,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "share_phone",
+        "ordinal_position": 5,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "granted_at",
+        "ordinal_position": 6,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "updated_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "grantee_user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "contact_sharing_consents_grantee_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "contact_sharing_consents",
+        "column_name": "grantor_user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "contact_sharing_consents_grantor_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "domains": {
+    "columns": [
+      {
+        "table_name": "domains",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "domains",
+        "column_name": "name",
+        "ordinal_position": 2,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "domains",
+        "column_name": "description",
+        "ordinal_position": 3,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "domains",
+        "column_name": "created_at",
+        "ordinal_position": 4,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "domains",
+        "column_name": "institute_code",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "fks": []
+  },
+  "job_applications": {
+    "columns": [
+      {
+        "table_name": "job_applications",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "opportunity_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "applicant_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "reviewer_id",
+        "ordinal_position": 4,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "resume_storage_path",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "cover_note",
+        "ordinal_position": 6,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "status",
+        "ordinal_position": 7,
+        "data_type": "USER-DEFINED",
+        "udt_name": "job_application_status",
+        "is_nullable": "NO",
+        "column_default": "'SUBMITTED'::job_application_status"
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "reviewed_at",
+        "ordinal_position": 8,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "created_at",
+        "ordinal_position": 9,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "updated_at",
+        "ordinal_position": 10,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "job_applications",
+        "column_name": "applicant_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "job_applications_applicant_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "opportunity_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "opportunities",
+        "foreign_column_name": "id",
+        "constraint_name": "job_applications_opportunity_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "job_applications",
+        "column_name": "reviewer_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "job_applications_reviewer_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      }
+    ]
+  },
+  "lifecycle_transition_events": {
+    "columns": [
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "user_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "event_type",
+        "ordinal_position": 3,
+        "data_type": "USER-DEFINED",
+        "udt_name": "lifecycle_event_type",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "previous_role",
+        "ordinal_position": 4,
+        "data_type": "USER-DEFINED",
+        "udt_name": "user_role",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "new_role",
+        "ordinal_position": 5,
+        "data_type": "USER-DEFINED",
+        "udt_name": "user_role",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "previous_status",
+        "ordinal_position": 6,
+        "data_type": "USER-DEFINED",
+        "udt_name": "account_status",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "new_status",
+        "ordinal_position": 7,
+        "data_type": "USER-DEFINED",
+        "udt_name": "account_status",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "from_status",
+        "ordinal_position": 8,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "to_status",
+        "ordinal_position": 9,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "trigger_reason",
+        "ordinal_position": 10,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "actor_id",
+        "ordinal_position": 11,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "metadata",
+        "ordinal_position": 12,
+        "data_type": "jsonb",
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": "'{}'::jsonb"
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "created_at",
+        "ordinal_position": 13,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "actor_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "lifecycle_transition_events_actor_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      },
+      {
+        "table_name": "lifecycle_transition_events",
+        "column_name": "user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "lifecycle_transition_events_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "mentor_availabilities": {
+    "columns": [
+      {
+        "table_name": "mentor_availabilities",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "mentor_availabilities",
+        "column_name": "mentor_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentor_availabilities",
+        "column_name": "day_of_week",
+        "ordinal_position": 3,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentor_availabilities",
+        "column_name": "start_time",
+        "ordinal_position": 4,
+        "data_type": "time without time zone",
+        "udt_name": "time",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentor_availabilities",
+        "column_name": "end_time",
+        "ordinal_position": 5,
+        "data_type": "time without time zone",
+        "udt_name": "time",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentor_availabilities",
+        "column_name": "is_active",
+        "ordinal_position": 6,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "true"
+      },
+      {
+        "table_name": "mentor_availabilities",
+        "column_name": "created_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "mentor_availabilities",
+        "column_name": "mentor_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "mentor_profiles",
+        "foreign_column_name": "id",
+        "constraint_name": "mentor_availabilities_mentor_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "mentor_profiles": {
+    "columns": [
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "user_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "is_accepting_mentees",
+        "ordinal_position": 3,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "true"
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "max_active_mentees",
+        "ordinal_position": 4,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": "3"
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "mentorship_topics",
+        "ordinal_position": 5,
+        "data_type": "ARRAY",
+        "udt_name": "_text",
+        "is_nullable": "NO",
+        "column_default": "'{}'::text[]"
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "custom_intro",
+        "ordinal_position": 6,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "average_rating",
+        "ordinal_position": 7,
+        "data_type": "numeric",
+        "udt_name": "numeric",
+        "is_nullable": "NO",
+        "column_default": "5.00"
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "total_reviews",
+        "ordinal_position": 8,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": "0"
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "created_at",
+        "ordinal_position": 9,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "updated_at",
+        "ordinal_position": 10,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "mentor_profiles",
+        "column_name": "user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "mentor_profiles_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "mentorship_requests": {
+    "columns": [
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "student_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "mentor_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "topic",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "goals",
+        "ordinal_position": 5,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "proposed_duration_weeks",
+        "ordinal_position": 6,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "status",
+        "ordinal_position": 7,
+        "data_type": "USER-DEFINED",
+        "udt_name": "mentorship_request_status",
+        "is_nullable": "NO",
+        "column_default": "'PENDING'::mentorship_request_status"
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "mentor_response_note",
+        "ordinal_position": 8,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "created_at",
+        "ordinal_position": 9,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "responded_at",
+        "ordinal_position": 10,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "mentor_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "mentor_profiles",
+        "foreign_column_name": "id",
+        "constraint_name": "mentorship_requests_mentor_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "mentorship_requests",
+        "column_name": "student_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "mentorship_requests_student_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "mentorship_sessions": {
+    "columns": [
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "mentorship_request_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "mentor_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "student_id",
+        "ordinal_position": 4,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "scheduled_start_at",
+        "ordinal_position": 5,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "scheduled_end_at",
+        "ordinal_position": 6,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "scheduled_slot",
+        "ordinal_position": 7,
+        "data_type": "tstzrange",
+        "udt_name": "tstzrange",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "buffered_slot",
+        "ordinal_position": 8,
+        "data_type": "tstzrange",
+        "udt_name": "tstzrange",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "meeting_link",
+        "ordinal_position": 9,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "status",
+        "ordinal_position": 10,
+        "data_type": "USER-DEFINED",
+        "udt_name": "session_status",
+        "is_nullable": "NO",
+        "column_default": "'SCHEDULED'::session_status"
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "cancellation_reason",
+        "ordinal_position": 11,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "created_at",
+        "ordinal_position": 12,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "updated_at",
+        "ordinal_position": 13,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "cancelled_by_id",
+        "ordinal_position": 14,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "completed_at",
+        "ordinal_position": 15,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "completed_by",
+        "ordinal_position": 16,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "cancelled_by_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "mentorship_sessions_cancelled_by_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "completed_by",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "mentorship_sessions_completed_by_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "mentor_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "mentor_profiles",
+        "foreign_column_name": "id",
+        "constraint_name": "mentorship_sessions_mentor_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "mentorship_request_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "mentorship_requests",
+        "foreign_column_name": "id",
+        "constraint_name": "mentorship_sessions_mentorship_request_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "mentorship_sessions",
+        "column_name": "student_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "mentorship_sessions_student_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "moderation_actions": {
+    "columns": [
+      {
+        "table_name": "moderation_actions",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "moderation_actions",
+        "column_name": "report_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "moderation_actions",
+        "column_name": "admin_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "moderation_actions",
+        "column_name": "action_type",
+        "ordinal_position": 4,
+        "data_type": "USER-DEFINED",
+        "udt_name": "moderation_action_type",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "moderation_actions",
+        "column_name": "internal_notes",
+        "ordinal_position": 5,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "moderation_actions",
+        "column_name": "created_at",
+        "ordinal_position": 6,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "moderation_actions",
+        "column_name": "admin_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "moderation_actions_admin_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "moderation_actions",
+        "column_name": "report_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "reports",
+        "foreign_column_name": "id",
+        "constraint_name": "moderation_actions_report_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "notification_outbox": {
+    "columns": [
+      {
+        "table_name": "notification_outbox",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "notification_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "payload",
+        "ordinal_position": 3,
+        "data_type": "jsonb",
+        "udt_name": "jsonb",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "status",
+        "ordinal_position": 4,
+        "data_type": "USER-DEFINED",
+        "udt_name": "outbox_status",
+        "is_nullable": "NO",
+        "column_default": "'PENDING'::outbox_status"
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "attempts",
+        "ordinal_position": 5,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": "0"
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "last_error",
+        "ordinal_position": 6,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "idempotency_key",
+        "ordinal_position": 7,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "claimed_at",
+        "ordinal_position": 8,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "lease_expires_at",
+        "ordinal_position": 9,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "created_at",
+        "ordinal_position": 10,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "scheduled_for",
+        "ordinal_position": 11,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "notification_outbox",
+        "column_name": "sent_at",
+        "ordinal_position": 12,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "notification_outbox",
+        "column_name": "notification_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "notifications",
+        "foreign_column_name": "id",
+        "constraint_name": "notification_outbox_notification_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "notifications": {
+    "columns": [
+      {
+        "table_name": "notifications",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "user_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "title",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "body",
+        "ordinal_position": 4,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "action_url",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "is_read",
+        "ordinal_position": 6,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "created_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "notifications",
+        "column_name": "user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "notifications_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "opportunities": {
+    "columns": [
+      {
+        "table_name": "opportunities",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "creator_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "title",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "organization",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "location",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "opportunity_type",
+        "ordinal_position": 6,
+        "data_type": "USER-DEFINED",
+        "udt_name": "opportunity_type",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "description",
+        "ordinal_position": 7,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "requirements",
+        "ordinal_position": 8,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "application_deadline",
+        "ordinal_position": 9,
+        "data_type": "date",
+        "udt_name": "date",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "external_apply_url",
+        "ordinal_position": 10,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "referral_available",
+        "ordinal_position": 11,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "max_referral_slots",
+        "ordinal_position": 12,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": "5"
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "status",
+        "ordinal_position": 13,
+        "data_type": "USER-DEFINED",
+        "udt_name": "opportunity_status",
+        "is_nullable": "NO",
+        "column_default": "'PENDING_APPROVAL'::opportunity_status"
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "rejection_reason",
+        "ordinal_position": 14,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "approved_by_admin_id",
+        "ordinal_position": 15,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "approved_at",
+        "ordinal_position": 16,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "created_at",
+        "ordinal_position": 17,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "updated_at",
+        "ordinal_position": 18,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "opportunities",
+        "column_name": "approved_by_admin_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "opportunities_approved_by_admin_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      },
+      {
+        "table_name": "opportunities",
+        "column_name": "creator_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "opportunities_creator_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "profile_directory_view": {
+    "columns": [
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "full_name",
+        "ordinal_position": 2,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "role",
+        "ordinal_position": 3,
+        "data_type": "USER-DEFINED",
+        "udt_name": "user_role",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "headline",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "bio",
+        "ordinal_position": 5,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "avatar_storage_path",
+        "ordinal_position": 6,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "linkedin_url",
+        "ordinal_position": 7,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "github_url",
+        "ordinal_position": 8,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "portfolio_url",
+        "ordinal_position": 9,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "timezone",
+        "ordinal_position": 10,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "created_at",
+        "ordinal_position": 11,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_directory_view",
+        "column_name": "skills",
+        "ordinal_position": 12,
+        "data_type": "json",
+        "udt_name": "json",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "fks": []
+  },
+  "profile_skills": {
+    "columns": [
+      {
+        "table_name": "profile_skills",
+        "column_name": "user_id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_skills",
+        "column_name": "skill_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "profile_skills",
+        "column_name": "created_at",
+        "ordinal_position": 3,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "profile_skills",
+        "column_name": "skill_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "skills",
+        "foreign_column_name": "id",
+        "constraint_name": "profile_skills_skill_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "profile_skills",
+        "column_name": "user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "profile_skills_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "programme_versions": {
+    "columns": [
+      {
+        "table_name": "programme_versions",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "programme_versions",
+        "column_name": "programme_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "programme_versions",
+        "column_name": "version_label",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "programme_versions",
+        "column_name": "effective_start_year",
+        "ordinal_position": 4,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "programme_versions",
+        "column_name": "effective_end_year",
+        "ordinal_position": 5,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "programme_versions",
+        "column_name": "total_credits_required",
+        "ordinal_position": 6,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "programme_versions",
+        "column_name": "is_current",
+        "ordinal_position": 7,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "true"
+      },
+      {
+        "table_name": "programme_versions",
+        "column_name": "created_at",
+        "ordinal_position": 8,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "programme_versions",
+        "column_name": "programme_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_programmes",
+        "foreign_column_name": "id",
+        "constraint_name": "programme_versions_programme_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "referral_internal_notes": {
+    "columns": [
+      {
+        "table_name": "referral_internal_notes",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "referral_internal_notes",
+        "column_name": "referral_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_internal_notes",
+        "column_name": "author_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_internal_notes",
+        "column_name": "note_text",
+        "ordinal_position": 4,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_internal_notes",
+        "column_name": "created_at",
+        "ordinal_position": 5,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "referral_internal_notes",
+        "column_name": "author_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "referral_internal_notes_author_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "referral_internal_notes",
+        "column_name": "referral_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "referral_requests",
+        "foreign_column_name": "id",
+        "constraint_name": "referral_internal_notes_referral_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "CASCADE"
+      }
+    ]
+  },
+  "referral_requests": {
+    "columns": [
+      {
+        "table_name": "referral_requests",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "opportunity_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "student_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "alumni_id",
+        "ordinal_position": 4,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "resume_storage_path",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "statement_of_purpose",
+        "ordinal_position": 6,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "status",
+        "ordinal_position": 7,
+        "data_type": "USER-DEFINED",
+        "udt_name": "referral_status",
+        "is_nullable": "NO",
+        "column_default": "'REQUESTED'::referral_status"
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "public_response_note",
+        "ordinal_position": 8,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "responded_at",
+        "ordinal_position": 9,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "created_at",
+        "ordinal_position": 10,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "updated_at",
+        "ordinal_position": 11,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "referral_requests",
+        "column_name": "alumni_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "referral_requests_alumni_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "opportunity_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "opportunities",
+        "foreign_column_name": "id",
+        "constraint_name": "referral_requests_opportunity_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "referral_requests",
+        "column_name": "student_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "referral_requests_student_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "referral_status_history": {
+    "columns": [
+      {
+        "table_name": "referral_status_history",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "referral_status_history",
+        "column_name": "referral_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_status_history",
+        "column_name": "previous_status",
+        "ordinal_position": 3,
+        "data_type": "USER-DEFINED",
+        "udt_name": "referral_status",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_status_history",
+        "column_name": "new_status",
+        "ordinal_position": 4,
+        "data_type": "USER-DEFINED",
+        "udt_name": "referral_status",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_status_history",
+        "column_name": "changed_by_user_id",
+        "ordinal_position": 5,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_status_history",
+        "column_name": "notes",
+        "ordinal_position": 6,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "referral_status_history",
+        "column_name": "changed_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "referral_status_history",
+        "column_name": "changed_by_user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "referral_status_history_changed_by_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "referral_status_history",
+        "column_name": "referral_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "referral_requests",
+        "foreign_column_name": "id",
+        "constraint_name": "referral_status_history_referral_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "reports": {
+    "columns": [
+      {
+        "table_name": "reports",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "reports",
+        "column_name": "reporter_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "reports",
+        "column_name": "reported_user_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "reports",
+        "column_name": "reason",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "reports",
+        "column_name": "description",
+        "ordinal_position": 5,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "reports",
+        "column_name": "evidence_url",
+        "ordinal_position": 6,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "reports",
+        "column_name": "status",
+        "ordinal_position": 7,
+        "data_type": "USER-DEFINED",
+        "udt_name": "report_status",
+        "is_nullable": "NO",
+        "column_default": "'PENDING'::report_status"
+      },
+      {
+        "table_name": "reports",
+        "column_name": "created_at",
+        "ordinal_position": 8,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "reports",
+        "column_name": "reported_user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "reports_reported_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "reports",
+        "column_name": "reporter_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "reports_reporter_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "roll_number_sequences": {
+    "columns": [
+      {
+        "table_name": "roll_number_sequences",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "roll_number_sequences",
+        "column_name": "programme_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "roll_number_sequences",
+        "column_name": "admission_year",
+        "ordinal_position": 3,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "roll_number_sequences",
+        "column_name": "prefix",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "roll_number_sequences",
+        "column_name": "last_sequence",
+        "ordinal_position": 5,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": "0"
+      },
+      {
+        "table_name": "roll_number_sequences",
+        "column_name": "created_at",
+        "ordinal_position": 6,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "roll_number_sequences",
+        "column_name": "updated_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "roll_number_sequences",
+        "column_name": "programme_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_programmes",
+        "foreign_column_name": "id",
+        "constraint_name": "roll_number_sequences_programme_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "CASCADE"
+      }
+    ]
+  },
+  "session_feedback": {
+    "columns": [
+      {
+        "table_name": "session_feedback",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "session_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "student_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "mentor_id",
+        "ordinal_position": 4,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "rating",
+        "ordinal_position": 5,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "feedback_text",
+        "ordinal_position": 6,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "is_public",
+        "ordinal_position": 7,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "submitted_at",
+        "ordinal_position": 8,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "communication_rating",
+        "ordinal_position": 9,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "helpfulness_rating",
+        "ordinal_position": 10,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "relevance_rating",
+        "ordinal_position": 11,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "suggestions",
+        "ordinal_position": 12,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "updated_at",
+        "ordinal_position": 13,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "session_feedback",
+        "column_name": "mentor_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "mentor_profiles",
+        "foreign_column_name": "id",
+        "constraint_name": "session_feedback_mentor_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "session_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "mentorship_sessions",
+        "foreign_column_name": "id",
+        "constraint_name": "session_feedback_session_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "session_feedback",
+        "column_name": "student_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "session_feedback_student_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "session_status_history": {
+    "columns": [
+      {
+        "table_name": "session_status_history",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "session_status_history",
+        "column_name": "session_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "session_status_history",
+        "column_name": "previous_status",
+        "ordinal_position": 3,
+        "data_type": "USER-DEFINED",
+        "udt_name": "session_status",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "session_status_history",
+        "column_name": "new_status",
+        "ordinal_position": 4,
+        "data_type": "USER-DEFINED",
+        "udt_name": "session_status",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "session_status_history",
+        "column_name": "changed_by_user_id",
+        "ordinal_position": 5,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "session_status_history",
+        "column_name": "reason",
+        "ordinal_position": 6,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "session_status_history",
+        "column_name": "changed_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "session_status_history",
+        "column_name": "changed_by_user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "session_status_history_changed_by_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "session_status_history",
+        "column_name": "session_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "mentorship_sessions",
+        "foreign_column_name": "id",
+        "constraint_name": "session_status_history_session_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "skills": {
+    "columns": [
+      {
+        "table_name": "skills",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "skills",
+        "column_name": "domain_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "skills",
+        "column_name": "name",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "skills",
+        "column_name": "created_at",
+        "ordinal_position": 4,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "skills",
+        "column_name": "domain_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "domains",
+        "foreign_column_name": "id",
+        "constraint_name": "skills_domain_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "student_enrolments": {
+    "columns": [
+      {
+        "table_name": "student_enrolments",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "user_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "official_email",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "roll_number",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "cohort_id",
+        "ordinal_position": 5,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "programme_id",
+        "ordinal_position": 6,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "current_semester",
+        "ordinal_position": 7,
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "enrolment_status",
+        "ordinal_position": 8,
+        "data_type": "USER-DEFINED",
+        "udt_name": "enrolment_status",
+        "is_nullable": "NO",
+        "column_default": "'ENROLLED'::enrolment_status"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "is_institutionally_verified",
+        "ordinal_position": 9,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "verified_by_admin_id",
+        "ordinal_position": 10,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "verified_at",
+        "ordinal_position": 11,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "start_date",
+        "ordinal_position": 12,
+        "data_type": "date",
+        "udt_name": "date",
+        "is_nullable": "NO",
+        "column_default": "CURRENT_DATE"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "end_date",
+        "ordinal_position": 13,
+        "data_type": "date",
+        "udt_name": "date",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "created_at",
+        "ordinal_position": 14,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "updated_at",
+        "ordinal_position": 15,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "verification_source",
+        "ordinal_position": 16,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": "'ROSTER'::character varying"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "verification_reason",
+        "ordinal_position": 17,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "student_enrolments",
+        "column_name": "cohort_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_cohorts",
+        "foreign_column_name": "programme_id",
+        "constraint_name": "fk_enrolment_cohort_programme",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "cohort_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_cohorts",
+        "foreign_column_name": "id",
+        "constraint_name": "fk_enrolment_cohort_programme",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "cohort_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_cohorts",
+        "foreign_column_name": "id",
+        "constraint_name": "fk_student_enrolments_cohort",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "programme_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_programmes",
+        "foreign_column_name": "id",
+        "constraint_name": "fk_student_enrolments_programme",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "programme_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_cohorts",
+        "foreign_column_name": "programme_id",
+        "constraint_name": "fk_enrolment_cohort_programme",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "programme_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "academic_cohorts",
+        "foreign_column_name": "id",
+        "constraint_name": "fk_enrolment_cohort_programme",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "student_enrolments_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      },
+      {
+        "table_name": "student_enrolments",
+        "column_name": "verified_by_admin_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "student_enrolments_verified_by_admin_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "SET NULL"
+      }
+    ]
+  },
+  "user_blocks": {
+    "columns": [
+      {
+        "table_name": "user_blocks",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "user_blocks",
+        "column_name": "blocker_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "user_blocks",
+        "column_name": "blocked_id",
+        "ordinal_position": 3,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "user_blocks",
+        "column_name": "created_at",
+        "ordinal_position": 4,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "user_blocks",
+        "column_name": "blocked_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "user_blocks_blocked_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      },
+      {
+        "table_name": "user_blocks",
+        "column_name": "blocker_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "user_blocks_blocker_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "user_emails": {
+    "columns": [
+      {
+        "table_name": "user_emails",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "table_name": "user_emails",
+        "column_name": "user_id",
+        "ordinal_position": 2,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "user_emails",
+        "column_name": "email",
+        "ordinal_position": 3,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "user_emails",
+        "column_name": "is_institutional",
+        "ordinal_position": 4,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "user_emails",
+        "column_name": "is_primary_login",
+        "ordinal_position": 5,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "user_emails",
+        "column_name": "verified_at",
+        "ordinal_position": 6,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "user_emails",
+        "column_name": "created_at",
+        "ordinal_position": 7,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "fks": [
+      {
+        "table_name": "user_emails",
+        "column_name": "user_id",
+        "foreign_table_schema": "public",
+        "foreign_table_name": "users",
+        "foreign_column_name": "id",
+        "constraint_name": "user_emails_user_id_fkey",
+        "update_rule": "NO ACTION",
+        "delete_rule": "RESTRICT"
+      }
+    ]
+  },
+  "users": {
+    "columns": [
+      {
+        "table_name": "users",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "role",
+        "ordinal_position": 2,
+        "data_type": "USER-DEFINED",
+        "udt_name": "user_role",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "account_status",
+        "ordinal_position": 3,
+        "data_type": "USER-DEFINED",
+        "udt_name": "account_status",
+        "is_nullable": "NO",
+        "column_default": "'PENDING_EMAIL_VERIFICATION'::account_status"
+      },
+      {
+        "table_name": "users",
+        "column_name": "full_name",
+        "ordinal_position": 4,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "email",
+        "ordinal_position": 5,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "phone_number",
+        "ordinal_position": 6,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "avatar_storage_path",
+        "ordinal_position": 7,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "bio",
+        "ordinal_position": 8,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "headline",
+        "ordinal_position": 9,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "linkedin_url",
+        "ordinal_position": 10,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "github_url",
+        "ordinal_position": 11,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "portfolio_url",
+        "ordinal_position": 12,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "timezone",
+        "ordinal_position": 13,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": "'Asia/Kolkata'::character varying"
+      },
+      {
+        "table_name": "users",
+        "column_name": "directory_visibility_consent",
+        "ordinal_position": 14,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "users",
+        "column_name": "contact_sharing_default",
+        "ordinal_position": 15,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "users",
+        "column_name": "is_active",
+        "ordinal_position": 16,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false"
+      },
+      {
+        "table_name": "users",
+        "column_name": "created_at",
+        "ordinal_position": 17,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "users",
+        "column_name": "updated_at",
+        "ordinal_position": 18,
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "table_name": "users",
+        "column_name": "current_city",
+        "ordinal_position": 19,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "location_visibility_consent",
+        "ordinal_position": 20,
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "YES",
+        "column_default": "true"
+      },
+      {
+        "table_name": "users",
+        "column_name": "company",
+        "ordinal_position": 21,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "degree",
+        "ordinal_position": 22,
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "projects",
+        "ordinal_position": 23,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "experience",
+        "ordinal_position": 24,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "achievements",
+        "ordinal_position": 25,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "table_name": "users",
+        "column_name": "mentorship_interests",
+        "ordinal_position": 26,
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "fks": []
+  }
+}
